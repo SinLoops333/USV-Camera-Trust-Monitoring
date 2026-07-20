@@ -1,0 +1,5 @@
+target_level,n,derived_positive_rate,predicted_positive_rate_at_0p5,tp,fp,tn,fn,precision_at_0p5,recall_at_0p5,f1_at_0p5
+useful_clear,23,1.0,1.0,23,0,0,0,1.0,1.0,1.0
+useful_degraded,759,1.0,0.9459815546772069,718,0,0,41,1.0,0.9459815546772069,0.972241029113067
+ambiguous,457,0.0,0.5951859956236324,0,272,185,0,0.0,0.0,0.0
+not_useful,362,0.0,0.9779005524861878,0,354,8,0,0.0,0.0,0.0

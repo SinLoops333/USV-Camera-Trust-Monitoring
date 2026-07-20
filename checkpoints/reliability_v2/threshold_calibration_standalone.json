@@ -1,0 +1,59 @@
+{
+  "checkpoint": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/phase5_reliability/run_interactfeat_v20_20260416/checkpoint_best_pr_auc.pt",
+  "selection": "max_val_pr_auc",
+  "epoch": 6,
+  "val_classification_threshold_0p5": {
+    "accuracy": 0.7582760774515928,
+    "precision_pos": 0.11682242990654206,
+    "recall_pos": 0.847457627118644,
+    "f1_pos": 0.2053388090349076,
+    "pr_auc": 0.48081638877061184,
+    "n_val_pos": 59,
+    "n_val_neg": 1542,
+    "decision_threshold": 0.5
+  },
+  "val_threshold_calibration": {
+    "criterion_notes": {
+      "max_val_f1": "threshold maximizing binary F1 on validation",
+      "max_min_precision_recall": "threshold maximizing min(precision_pos, recall_pos) (balanced P/R)",
+      "min_precision_0.5_max_recall": "among thresholds with precision_pos >= 0.5, maximize recall; null if infeasible"
+    },
+    "n_thresholds_evaluated": 3260,
+    "score_min": 0.3776237368583679,
+    "score_max": 1.0,
+    "score_median": 0.48090264201164246,
+    "threshold_max_val_f1": 0.98,
+    "metrics_at_threshold_max_val_f1": {
+      "accuracy": 0.9756402248594629,
+      "precision_pos": 1.0,
+      "recall_pos": 0.3389830508474576,
+      "f1_pos": 0.5063291139240507,
+      "pr_auc": 0.48081638877061184,
+      "n_val_pos": 59,
+      "n_val_neg": 1542,
+      "decision_threshold": 0.98
+    },
+    "threshold_max_min_precision_recall": 0.8823032379150391,
+    "metrics_at_threshold_max_min_precision_recall": {
+      "accuracy": 0.9569019362898189,
+      "precision_pos": 0.421875,
+      "recall_pos": 0.4576271186440678,
+      "f1_pos": 0.43902439024390244,
+      "pr_auc": 0.48081638877061184,
+      "n_val_pos": 59,
+      "n_val_neg": 1542,
+      "decision_threshold": 0.8823032379150391
+    },
+    "threshold_min_precision_0p5_max_recall": 0.9084693491458893,
+    "metrics_at_min_precision_0p5_max_recall": {
+      "accuracy": 0.9631480324797002,
+      "precision_pos": 0.5,
+      "recall_pos": 0.3559322033898305,
+      "f1_pos": 0.4158415841584159,
+      "pr_auc": 0.48081638877061184,
+      "n_val_pos": 59,
+      "n_val_neg": 1542,
+      "decision_threshold": 0.9084693491458893
+    }
+  }
+}

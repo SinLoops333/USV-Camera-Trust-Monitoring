@@ -1,0 +1,279 @@
+{
+  "task": "reliability_primary",
+  "run_id": "run_v3_enriched_v1_20260420",
+  "best_val_bce": 0.6902018154368681,
+  "best_checkpoint_epoch": 10,
+  "checkpoint": "./checkpoints/reliability_v3_inactive/checkpoint_best.pt",
+  "n_train": 2855,
+  "n_val": 1601,
+  "val_bags": [
+    "move_pass_launch",
+    "night_tanker"
+  ],
+  "branch_stack": {
+    "proposal_branch_impl": "grounding_dino",
+    "context_branch_impl": "mask2former_swin_tiny_ade",
+    "paired_stack_config_resolved": "./configs/paired_stack.yaml"
+  },
+  "label_artifact": "data/labels/reliability_proxy_v3_dino_mask2former_enriched_v1.jsonl",
+  "label_spec_path": "configs/label_spec_reliability_v3.yaml",
+  "label_mode": "soft_v3",
+  "target_source": "target_value",
+  "metric_target_source": "derived_binary_from_target_value_gte_0p5",
+  "derived_binary_threshold": 0.5,
+  "label_mode_details": {
+    "n_labels": 4456,
+    "label_mode": "soft_v3",
+    "mode_counts": {
+      "soft_v3": 4456,
+      "binary_v2": 0
+    },
+    "target_level_counts": {
+      "useful_degraded": 1813,
+      "not_useful": 1155,
+      "ambiguous": 1320,
+      "useful_clear": 168
+    },
+    "target_source": "target_value",
+    "metric_target_source": "derived_binary_from_target_value_gte_0p5"
+  },
+  "val_classification_at_best": {
+    "accuracy": 0.5115552779512804,
+    "precision_pos": 0.0,
+    "recall_pos": 0.0,
+    "f1_pos": 0.0,
+    "pr_auc": 0.4884447220487195,
+    "n_val_pos": 782,
+    "n_val_neg": 819,
+    "decision_threshold": 0.5
+  },
+  "val_threshold_calibration_at_best": {
+    "criterion_notes": {
+      "max_val_f1": "threshold maximizing binary F1 on validation",
+      "max_min_precision_recall": "threshold maximizing min(precision_pos, recall_pos) (balanced P/R)",
+      "min_precision_0.5_max_recall": "among thresholds with precision_pos >= 0.5, maximize recall; null if infeasible"
+    },
+    "n_thresholds_evaluated": 104,
+    "score_min": 0.461320161819458,
+    "score_max": 0.461320161819458,
+    "score_median": 0.461320161819458,
+    "threshold_max_val_f1": 0.0,
+    "metrics_at_threshold_max_val_f1": {
+      "accuracy": 0.4884447220487195,
+      "precision_pos": 0.4884447220487195,
+      "recall_pos": 1.0,
+      "f1_pos": 0.6563155686109945,
+      "pr_auc": 0.4884447220487195,
+      "n_val_pos": 782,
+      "n_val_neg": 819,
+      "decision_threshold": 0.0
+    },
+    "threshold_max_min_precision_recall": 0.0,
+    "metrics_at_threshold_max_min_precision_recall": {
+      "accuracy": 0.4884447220487195,
+      "precision_pos": 0.4884447220487195,
+      "recall_pos": 1.0,
+      "f1_pos": 0.6563155686109945,
+      "pr_auc": 0.4884447220487195,
+      "n_val_pos": 782,
+      "n_val_neg": 819,
+      "decision_threshold": 0.0
+    },
+    "threshold_min_precision_0p5_max_recall": null,
+    "metrics_at_min_precision_0p5_max_recall": null
+  },
+  "val_soft_target_at_best": {
+    "mse": 0.08036895428236013,
+    "mae": 0.2427038314899454,
+    "n": 1601
+  },
+  "mc_dropout": {
+    "n_samples": 30,
+    "at_best_checkpoint_val": {
+      "mc_mean_prob_mu": 0.5083013772964478,
+      "mc_pred_var_mean": 0.03946474567055702,
+      "mc_pred_var_p90": 0.061874039471149445
+    }
+  },
+  "checkpoint_best_pr_auc": "./checkpoints/reliability_v3_inactive/checkpoint_best_pr_auc.pt",
+  "best_val_pr_auc": 0.6205957166748821,
+  "best_pr_auc_checkpoint_epoch": 3,
+  "val_classification_at_best_pr_auc": {
+    "accuracy": 0.5833853841349157,
+    "precision_pos": 0.5420629114850036,
+    "recall_pos": 0.9475703324808185,
+    "f1_pos": 0.6896230805025593,
+    "pr_auc": 0.6205957166748821,
+    "n_val_pos": 782,
+    "n_val_neg": 819,
+    "decision_threshold": 0.5
+  },
+  "val_threshold_calibration_at_best_pr_auc": {
+    "criterion_notes": {
+      "max_val_f1": "threshold maximizing binary F1 on validation",
+      "max_min_precision_recall": "threshold maximizing min(precision_pos, recall_pos) (balanced P/R)",
+      "min_precision_0.5_max_recall": "among thresholds with precision_pos >= 0.5, maximize recall; null if infeasible"
+    },
+    "n_thresholds_evaluated": 3260,
+    "score_min": 1.3312520422914531e-05,
+    "score_max": 1.0,
+    "score_median": 0.8296098113059998,
+    "threshold_max_val_f1": 0.8169719874858856,
+    "metrics_at_threshold_max_val_f1": {
+      "accuracy": 0.745159275452842,
+      "precision_pos": 0.7286063569682152,
+      "recall_pos": 0.7621483375959079,
+      "f1_pos": 0.7450000000000001,
+      "pr_auc": 0.6205957166748821,
+      "n_val_pos": 782,
+      "n_val_neg": 819,
+      "decision_threshold": 0.8169719874858856
+    },
+    "threshold_max_min_precision_recall": 0.825395256280899,
+    "metrics_at_threshold_max_min_precision_recall": {
+      "accuracy": 0.745159275452842,
+      "precision_pos": 0.7308641975308642,
+      "recall_pos": 0.7570332480818415,
+      "f1_pos": 0.7437185929648241,
+      "pr_auc": 0.6205957166748821,
+      "n_val_pos": 782,
+      "n_val_neg": 819,
+      "decision_threshold": 0.825395256280899
+    },
+    "threshold_min_precision_0p5_max_recall": 0.08799833431839943,
+    "metrics_at_min_precision_0p5_max_recall": {
+      "accuracy": 0.5115552779512804,
+      "precision_pos": 0.5,
+      "recall_pos": 0.9846547314578005,
+      "f1_pos": 0.6632213608957795,
+      "pr_auc": 0.6205957166748821,
+      "n_val_pos": 782,
+      "n_val_neg": 819,
+      "decision_threshold": 0.08799833431839943
+    }
+  },
+  "val_soft_target_at_best_pr_auc": {
+    "mse": 0.1876069090468098,
+    "mae": 0.3434460628996731,
+    "n": 1601
+  },
+  "mc_dropout_at_best_pr_auc": {
+    "n_samples": 30,
+    "at_checkpoint_val": {
+      "mc_mean_prob_mu": 0.30622202157974243,
+      "mc_pred_var_mean": 0.1874544620513916,
+      "mc_pred_var_p90": 0.22733233869075775
+    }
+  },
+  "checkpoint_comparison": {
+    "min_val_bce": {
+      "epoch": 10,
+      "val_bce": 0.6902018154368681,
+      "val_pr_auc_at_epoch_select": 0.4884447220487195,
+      "metrics_at_selection_metric": {
+        "accuracy": 0.5115552779512804,
+        "precision_pos": 0.0,
+        "recall_pos": 0.0,
+        "f1_pos": 0.0,
+        "pr_auc": 0.4884447220487195,
+        "n_val_pos": 782,
+        "n_val_neg": 819,
+        "decision_threshold": 0.5
+      },
+      "threshold_calibration": {
+        "criterion_notes": {
+          "max_val_f1": "threshold maximizing binary F1 on validation",
+          "max_min_precision_recall": "threshold maximizing min(precision_pos, recall_pos) (balanced P/R)",
+          "min_precision_0.5_max_recall": "among thresholds with precision_pos >= 0.5, maximize recall; null if infeasible"
+        },
+        "n_thresholds_evaluated": 104,
+        "score_min": 0.461320161819458,
+        "score_max": 0.461320161819458,
+        "score_median": 0.461320161819458,
+        "threshold_max_val_f1": 0.0,
+        "metrics_at_threshold_max_val_f1": {
+          "accuracy": 0.4884447220487195,
+          "precision_pos": 0.4884447220487195,
+          "recall_pos": 1.0,
+          "f1_pos": 0.6563155686109945,
+          "pr_auc": 0.4884447220487195,
+          "n_val_pos": 782,
+          "n_val_neg": 819,
+          "decision_threshold": 0.0
+        },
+        "threshold_max_min_precision_recall": 0.0,
+        "metrics_at_threshold_max_min_precision_recall": {
+          "accuracy": 0.4884447220487195,
+          "precision_pos": 0.4884447220487195,
+          "recall_pos": 1.0,
+          "f1_pos": 0.6563155686109945,
+          "pr_auc": 0.4884447220487195,
+          "n_val_pos": 782,
+          "n_val_neg": 819,
+          "decision_threshold": 0.0
+        },
+        "threshold_min_precision_0p5_max_recall": null,
+        "metrics_at_min_precision_0p5_max_recall": null
+      }
+    },
+    "max_val_pr_auc": {
+      "epoch": 3,
+      "val_bce_at_checkpoint": 3.543350529436972,
+      "val_pr_auc_at_epoch_select": 0.6205957166748821,
+      "metrics_at_selection_metric": {
+        "accuracy": 0.5833853841349157,
+        "precision_pos": 0.5420629114850036,
+        "recall_pos": 0.9475703324808185,
+        "f1_pos": 0.6896230805025593,
+        "pr_auc": 0.6205957166748821,
+        "n_val_pos": 782,
+        "n_val_neg": 819,
+        "decision_threshold": 0.5
+      },
+      "threshold_calibration": {
+        "criterion_notes": {
+          "max_val_f1": "threshold maximizing binary F1 on validation",
+          "max_min_precision_recall": "threshold maximizing min(precision_pos, recall_pos) (balanced P/R)",
+          "min_precision_0.5_max_recall": "among thresholds with precision_pos >= 0.5, maximize recall; null if infeasible"
+        },
+        "n_thresholds_evaluated": 3260,
+        "score_min": 1.3312520422914531e-05,
+        "score_max": 1.0,
+        "score_median": 0.8296098113059998,
+        "threshold_max_val_f1": 0.8169719874858856,
+        "metrics_at_threshold_max_val_f1": {
+          "accuracy": 0.745159275452842,
+          "precision_pos": 0.7286063569682152,
+          "recall_pos": 0.7621483375959079,
+          "f1_pos": 0.7450000000000001,
+          "pr_auc": 0.6205957166748821,
+          "n_val_pos": 782,
+          "n_val_neg": 819,
+          "decision_threshold": 0.8169719874858856
+        },
+        "threshold_max_min_precision_recall": 0.825395256280899,
+        "metrics_at_threshold_max_min_precision_recall": {
+          "accuracy": 0.745159275452842,
+          "precision_pos": 0.7308641975308642,
+          "recall_pos": 0.7570332480818415,
+          "f1_pos": 0.7437185929648241,
+          "pr_auc": 0.6205957166748821,
+          "n_val_pos": 782,
+          "n_val_neg": 819,
+          "decision_threshold": 0.825395256280899
+        },
+        "threshold_min_precision_0p5_max_recall": 0.08799833431839943,
+        "metrics_at_min_precision_0p5_max_recall": {
+          "accuracy": 0.5115552779512804,
+          "precision_pos": 0.5,
+          "recall_pos": 0.9846547314578005,
+          "f1_pos": 0.6632213608957795,
+          "pr_auc": 0.6205957166748821,
+          "n_val_pos": 782,
+          "n_val_neg": 819,
+          "decision_threshold": 0.08799833431839943
+        }
+      }
+    }
+  }
+}

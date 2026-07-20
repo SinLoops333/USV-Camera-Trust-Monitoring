@@ -1,0 +1,85 @@
+{
+  "schema_version": "inactive_v3_eval_package_summary_v1",
+  "active": false,
+  "package_type": "inactive_v3_eval_only",
+  "metrics_suspicious": true,
+  "not_for_activation": true,
+  "do_not_copy_to_active_operating_point": true,
+  "packaged_at": "2026-04-20",
+  "package_dir": "checkpoints/reliability_v3_inactive/inactive_v3_eval_package/",
+  "source_run": "checkpoints/reliability_v3_inactive/",
+  "source_offline_eval_folder": "checkpoints/reliability_v3_inactive/offline_evaluation_calibration_prep/",
+  "artifacts": {
+    "readme": "INACTIVE_V3_EVAL_PACKAGE_README.md",
+    "summary_json": "inactive_v3_eval_package_summary.json",
+    "operating_point_candidates_json": "inactive_v3_operating_point_candidates.json",
+    "inactive_eval_config_yaml": "inactive_v3_eval_config.yaml",
+    "tables_dir": "tables/",
+    "tables": [
+      "tables/packaged_threshold_candidates.csv",
+      "tables/package_safety_checks.csv"
+    ]
+  },
+  "selected_checkpoint": {
+    "path": "checkpoints/reliability_v3_inactive/checkpoint_best_pr_auc.pt",
+    "sha256": "65487fedab58e6ea270cbbaf4059a9d9cb5b07aa41c4419a98fc10317923730f",
+    "selection_criterion": "max_val_pr_auc",
+    "epoch": 3,
+    "val_pr_auc_on_v3_derived_binary": 0.6205957166748821
+  },
+  "excluded_checkpoint": {
+    "path": "checkpoints/reliability_v3_inactive/checkpoint_best.pt",
+    "sha256": "6a8524b4c616c31de5033f37779f1ec6db1fe23d4b8ce21134f8e99af9befb66",
+    "reason": "degenerate min-BCE all-negative behavior (score collapsed)"
+  },
+  "candidate_thresholds_included": [
+    "max_f1@0.82",
+    "max_min_precision_recall@0.825",
+    "precision_ge_0p70_max_recall@0.815",
+    "recall_ge_0p80_max_precision@0.79",
+    "conservative_v2_like_recall_ge_0p50_max_threshold@0.855",
+    "precision_ge_0p80_max_recall@null(absent_on_sweep)"
+  ],
+  "default_eval_threshold_for_characterization": {
+    "candidate_label": "max_min_precision_recall",
+    "threshold": 0.825,
+    "usage": "characterization_in_inactive_bag_eval_only"
+  },
+  "suspicious_findings_reference": {
+    "findings_md": "checkpoints/reliability_v3_inactive/offline_evaluation_calibration_prep/V3_OFFLINE_EVALUATION_CALIBRATION_PREP_FINDINGS.md",
+    "offline_summary_json": "checkpoints/reliability_v3_inactive/offline_evaluation_calibration_prep/v3_offline_evaluation_calibration_prep_summary.json"
+  },
+  "active_runtime_invariants": {
+    "active_operating_point_path": "configs/active_reliability_operating_point.json",
+    "active_operating_point_sha256": "ff86da03da43ffe4233f3d58cbe42b18c838ae316fca1f2c216594af6695966f",
+    "active_decision_threshold": 0.8823032379150391,
+    "active_checkpoint_path": "outputs/phase5_reliability/run_interactfeat_v20_20260416/checkpoint_best_pr_auc.pt",
+    "active_checkpoint_sha256": "7459f410eb1f77cc0e3165f8b9979f35ec16de8ed074c469049ed731329b2425",
+    "paired_stack_path": "configs/paired_stack.yaml",
+    "paired_stack_sha256": "32b533706931cc7e973b23c21fa35e0ff4cff32c5ddb18021f275c4d80114b2f",
+    "all_unchanged": true
+  },
+  "safety_checks": {
+    "active_operating_point_written": false,
+    "paired_stack_modified": false,
+    "active_checkpoint_changed": false,
+    "runtime_threshold_changed": false,
+    "bag_benchmark_run": false,
+    "rosbag_replay_run": false,
+    "image_perturbation_run": false,
+    "active_deployment_artifact_created": false,
+    "v2_artifacts_modified": false,
+    "v3_labels_modified": false,
+    "v3_run_artifacts_modified": false
+  },
+  "readiness_label": "inactive_v3_package_ready_for_one_bag_eval",
+  "recommended_next_step": "controlled_inactive_v3_one_bag_evaluation_dry_run",
+  "explicit_do_nots": [
+    "Do NOT write configs/active_reliability_operating_point.json.",
+    "Do NOT replace the active v2 reliability checkpoint.",
+    "Do NOT modify configs/paired_stack.yaml.",
+    "Do NOT treat any candidate threshold as a runtime τ.",
+    "Do NOT run the full inactive six-bag benchmark before the one-bag dry run passes.",
+    "Do NOT run the premade real-world / image-level perturbation script yet; it is reserved for later robustness testing AFTER v3 model + calibration + bag evaluation."
+  ]
+}

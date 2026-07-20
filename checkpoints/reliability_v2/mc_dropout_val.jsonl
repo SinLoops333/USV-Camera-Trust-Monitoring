@@ -1,0 +1,6 @@
+{"epoch": 10, "mc_mean_prob_mu": 0.15381571650505066, "mc_pred_var_mean": 0.062179237604141235, "mc_pred_var_p90": 0.0952744111418724}
+{"epoch": 20, "mc_mean_prob_mu": 0.21061240136623383, "mc_pred_var_mean": 0.02368672750890255, "mc_pred_var_p90": 0.03968232870101929}
+{"epoch": 30, "mc_mean_prob_mu": 0.14694932103157043, "mc_pred_var_mean": 0.004048977512866259, "mc_pred_var_p90": 0.0071191731840372086}
+{"epoch": 40, "mc_mean_prob_mu": 0.1088852807879448, "mc_pred_var_mean": 0.0035803334321826696, "mc_pred_var_p90": 0.020013634115457535}
+{"epoch": 50, "mc_mean_prob_mu": 0.08842997252941132, "mc_pred_var_mean": 0.0017047910951077938, "mc_pred_var_p90": 0.0006656823097728193}
+{"epoch": 60, "mc_mean_prob_mu": 0.07998045533895493, "mc_pred_var_mean": 0.00023237918503582478, "mc_pred_var_p90": 0.0002109150809701532}

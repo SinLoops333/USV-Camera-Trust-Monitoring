@@ -1,0 +1,524 @@
+{
+  "schema_version": "v3_offline_evaluation_calibration_prep_v1",
+  "run_dir": "./outputs/phase5_reliability/run_v3_enriched_v1_20260420",
+  "out_dir": "./checkpoints/reliability_v3_inactive/offline_evaluation_calibration_prep",
+  "primary_checkpoint": "checkpoint_best_pr_auc.pt",
+  "checkpoint_comparison": [
+    {
+      "checkpoint": "checkpoint_best.pt",
+      "selection": "min_val_bce",
+      "epoch": 10,
+      "score_min": 0.461320161819458,
+      "score_max": 0.461320161819458,
+      "score_median": 0.461320161819458,
+      "val_pr_auc": 0.4884447220487195,
+      "val_accuracy_at_0p5": 0.5115552779512804,
+      "val_precision_at_0p5": 0.0,
+      "val_recall_at_0p5": 0.0,
+      "val_f1_at_0p5": 0.0,
+      "n_val_pos": 782,
+      "n_val_neg": 819,
+      "soft_mse": 0.08036895428236013,
+      "soft_mae": 0.2427038314899454,
+      "threshold_max_val_f1": 0.0,
+      "threshold_max_min_precision_recall": 0.0,
+      "threshold_min_precision_0p5_max_recall": null,
+      "mc_mean_prob_mu": 0.5090523958206177,
+      "mc_pred_var_mean": 0.04032266139984131,
+      "mc_pred_var_p90": 0.06258915364742279,
+      "degenerate_score_collapsed": true
+    },
+    {
+      "checkpoint": "checkpoint_best_pr_auc.pt",
+      "selection": "max_val_pr_auc",
+      "epoch": 3,
+      "score_min": 1.3312520422914531e-05,
+      "score_max": 1.0,
+      "score_median": 0.8296098113059998,
+      "val_pr_auc": 0.6205957166748821,
+      "val_accuracy_at_0p5": 0.5833853841349157,
+      "val_precision_at_0p5": 0.5420629114850036,
+      "val_recall_at_0p5": 0.9475703324808185,
+      "val_f1_at_0p5": 0.6896230805025593,
+      "n_val_pos": 782,
+      "n_val_neg": 819,
+      "soft_mse": 0.1876069090468098,
+      "soft_mae": 0.3434460628996731,
+      "threshold_max_val_f1": 0.8169719874858856,
+      "threshold_max_min_precision_recall": 0.825395256280899,
+      "threshold_min_precision_0p5_max_recall": 0.08799833431839943,
+      "mc_mean_prob_mu": 0.30746155977249146,
+      "mc_pred_var_mean": 0.1883322298526764,
+      "mc_pred_var_p90": 0.22857289016246796,
+      "degenerate_score_collapsed": false
+    }
+  ],
+  "primary_metrics_at_0p5": {
+    "accuracy": 0.5833853841349157,
+    "precision_pos": 0.5420629114850036,
+    "recall_pos": 0.9475703324808185,
+    "f1_pos": 0.6896230805025593,
+    "pr_auc": 0.6205957166748821,
+    "n_val_pos": 782,
+    "n_val_neg": 819,
+    "decision_threshold": 0.5
+  },
+  "primary_threshold_calibration": {
+    "criterion_notes": {
+      "max_val_f1": "threshold maximizing binary F1 on validation",
+      "max_min_precision_recall": "threshold maximizing min(precision_pos, recall_pos) (balanced P/R)",
+      "min_precision_0.5_max_recall": "among thresholds with precision_pos >= 0.5, maximize recall; null if infeasible"
+    },
+    "n_thresholds_evaluated": 3260,
+    "score_min": 1.3312520422914531e-05,
+    "score_max": 1.0,
+    "score_median": 0.8296098113059998,
+    "threshold_max_val_f1": 0.8169719874858856,
+    "metrics_at_threshold_max_val_f1": {
+      "accuracy": 0.745159275452842,
+      "precision_pos": 0.7286063569682152,
+      "recall_pos": 0.7621483375959079,
+      "f1_pos": 0.7450000000000001,
+      "pr_auc": 0.6205957166748821,
+      "n_val_pos": 782,
+      "n_val_neg": 819,
+      "decision_threshold": 0.8169719874858856
+    },
+    "threshold_max_min_precision_recall": 0.825395256280899,
+    "metrics_at_threshold_max_min_precision_recall": {
+      "accuracy": 0.745159275452842,
+      "precision_pos": 0.7308641975308642,
+      "recall_pos": 0.7570332480818415,
+      "f1_pos": 0.7437185929648241,
+      "pr_auc": 0.6205957166748821,
+      "n_val_pos": 782,
+      "n_val_neg": 819,
+      "decision_threshold": 0.825395256280899
+    },
+    "threshold_min_precision_0p5_max_recall": 0.08799833431839943,
+    "metrics_at_min_precision_0p5_max_recall": {
+      "accuracy": 0.5115552779512804,
+      "precision_pos": 0.5,
+      "recall_pos": 0.9846547314578005,
+      "f1_pos": 0.6632213608957795,
+      "pr_auc": 0.6205957166748821,
+      "n_val_pos": 782,
+      "n_val_neg": 819,
+      "decision_threshold": 0.08799833431839943
+    }
+  },
+  "primary_soft_target": {
+    "mse": 0.1876069090468098,
+    "mae": 0.3434460628996731,
+    "n": 1601
+  },
+  "primary_mc_dropout": {
+    "mc_mean_prob_mu": 0.30746155977249146,
+    "mc_pred_var_mean": 0.1883322298526764,
+    "mc_pred_var_p90": 0.22857289016246796
+  },
+  "primary_score_stats": {
+    "min": 1.3312520422914531e-05,
+    "max": 1.0,
+    "median": 0.8296098113059998,
+    "mean": 0.7238531112670898,
+    "std": 0.23375974595546722
+  },
+  "val_split": {
+    "n_val": 1601,
+    "n_val_pos_derived_binary": 782,
+    "n_val_neg_derived_binary": 819,
+    "val_bags": [
+      "move_pass_launch",
+      "night_tanker"
+    ]
+  },
+  "target_level_score_summary": [
+    {
+      "n": 23,
+      "mean": 0.7821786999702454,
+      "std": 0.0164631474763155,
+      "median": 0.7855106592178345,
+      "q10": 0.7592736482620239,
+      "q90": 0.8007640480995178,
+      "min": 0.735207736492157,
+      "max": 0.8056462407112122,
+      "target_level": "useful_clear"
+    },
+    {
+      "n": 759,
+      "mean": 0.8058791160583496,
+      "std": 0.16061119735240936,
+      "median": 0.8593306541442871,
+      "q10": 0.7321167945861816,
+      "q90": 0.872898519039154,
+      "min": 5.86974092584569e-05,
+      "max": 0.9256778359413147,
+      "target_level": "useful_degraded"
+    },
+    {
+      "n": 457,
+      "mean": 0.5517329573631287,
+      "std": 0.3082057535648346,
+      "median": 0.6645729541778564,
+      "q10": 0.08679953813552857,
+      "q90": 0.9169296979904175,
+      "min": 1.3312520422914531e-05,
+      "max": 1.0,
+      "target_level": "ambiguous"
+    },
+    {
+      "n": 362,
+      "mean": 0.7654541730880737,
+      "std": 0.11913594603538513,
+      "median": 0.8050671815872192,
+      "q10": 0.6464945852756501,
+      "q90": 0.8665526449680329,
+      "min": 0.018968012183904648,
+      "max": 0.9254319071769714,
+      "target_level": "not_useful"
+    }
+  ],
+  "class_group_join": {
+    "n_joined": 1601,
+    "n_rows": 1601,
+    "join_rate": 1.0
+  },
+  "class_group_score_summary": [
+    {
+      "n": 640,
+      "mean": 0.6635452508926392,
+      "std": 0.2523078918457031,
+      "median": 0.7442564964294434,
+      "q10": 0.171346652507782,
+      "q90": 0.8673326015472412,
+      "min": 0.017692919820547104,
+      "max": 1.0,
+      "class_group": "generic_other",
+      "derived_binary_positive_rate": 0.0,
+      "mean_target_value": 0.17375001311302185
+    },
+    {
+      "n": 39,
+      "mean": 0.9172929525375366,
+      "std": 0.0006292703910730779,
+      "median": 0.91739422082901,
+      "q10": 0.9166586518287658,
+      "q90": 0.9180148839950562,
+      "min": 0.915297269821167,
+      "max": 0.918407678604126,
+      "class_group": "human_or_dock_context",
+      "derived_binary_positive_rate": 0.2564102564102564,
+      "mean_target_value": 0.47692298889160156
+    },
+    {
+      "n": 603,
+      "mean": 0.8450139164924622,
+      "std": 0.03961416706442833,
+      "median": 0.8593306541442871,
+      "q10": 0.7851163387298584,
+      "q90": 0.8712590456008911,
+      "min": 0.6311929821968079,
+      "max": 0.9256778359413147,
+      "class_group": "shoreline_context",
+      "derived_binary_positive_rate": 1.0,
+      "mean_target_value": 0.6999999284744263
+    },
+    {
+      "n": 75,
+      "mean": 0.6738417744636536,
+      "std": 0.1484275758266449,
+      "median": 0.7702459692955017,
+      "q10": 0.4451316237449646,
+      "q90": 0.7880303740501404,
+      "min": 0.2928343415260315,
+      "max": 0.8077607154846191,
+      "class_group": "structure_over_water",
+      "derived_binary_positive_rate": 0.13333333333333333,
+      "mean_target_value": 0.440000057220459
+    },
+    {
+      "n": 70,
+      "mean": 0.8700348138809204,
+      "std": 0.029879940673708916,
+      "median": 0.8649113178253174,
+      "q10": 0.863942539691925,
+      "q90": 0.8990645110607147,
+      "min": 0.6640434861183167,
+      "max": 0.9000925421714783,
+      "class_group": "thin_structure",
+      "derived_binary_positive_rate": 1.0,
+      "mean_target_value": 0.699999988079071
+    },
+    {
+      "n": 174,
+      "mean": 0.4451804459095001,
+      "std": 0.3055649697780609,
+      "median": 0.597115159034729,
+      "q10": 0.08179348632693291,
+      "q90": 0.7879933536052703,
+      "min": 1.3312520422914531e-05,
+      "max": 0.8074319958686829,
+      "class_group": "watercraft",
+      "derived_binary_positive_rate": 0.5114942528735632,
+      "mean_target_value": 0.5931035280227661
+    }
+  ],
+  "error_slice_summary": [
+    {
+      "target_level": "useful_clear",
+      "n": 23,
+      "derived_positive_rate": 1.0,
+      "predicted_positive_rate_at_0p5": 1.0,
+      "tp": 23,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "precision_at_0p5": 1.0,
+      "recall_at_0p5": 1.0,
+      "f1_at_0p5": 1.0
+    },
+    {
+      "target_level": "useful_degraded",
+      "n": 759,
+      "derived_positive_rate": 1.0,
+      "predicted_positive_rate_at_0p5": 0.9459815546772069,
+      "tp": 718,
+      "fp": 0,
+      "tn": 0,
+      "fn": 41,
+      "precision_at_0p5": 1.0,
+      "recall_at_0p5": 0.9459815546772069,
+      "f1_at_0p5": 0.972241029113067
+    },
+    {
+      "target_level": "ambiguous",
+      "n": 457,
+      "derived_positive_rate": 0.0,
+      "predicted_positive_rate_at_0p5": 0.5951859956236324,
+      "tp": 0,
+      "fp": 272,
+      "tn": 185,
+      "fn": 0,
+      "precision_at_0p5": 0.0,
+      "recall_at_0p5": 0.0,
+      "f1_at_0p5": 0.0
+    },
+    {
+      "target_level": "not_useful",
+      "n": 362,
+      "derived_positive_rate": 0.0,
+      "predicted_positive_rate_at_0p5": 0.9779005524861878,
+      "tp": 0,
+      "fp": 354,
+      "tn": 8,
+      "fn": 0,
+      "precision_at_0p5": 0.0,
+      "recall_at_0p5": 0.0,
+      "f1_at_0p5": 0.0
+    }
+  ],
+  "reliability_bins": [
+    {
+      "bin_lo": 0.0,
+      "bin_hi": 0.1,
+      "n": 77,
+      "mean_predicted_prob": 0.05765022709965706,
+      "mean_target_value": 0.45714297890663147,
+      "derived_binary_positive_rate": 0.2077922077922078
+    },
+    {
+      "bin_lo": 0.1,
+      "bin_hi": 0.2,
+      "n": 53,
+      "mean_predicted_prob": 0.14289674162864685,
+      "mean_target_value": 0.43018871545791626,
+      "derived_binary_positive_rate": 0.1509433962264151
+    },
+    {
+      "bin_lo": 0.2,
+      "bin_hi": 0.3,
+      "n": 38,
+      "mean_predicted_prob": 0.24403491616249084,
+      "mean_target_value": 0.442105233669281,
+      "derived_binary_positive_rate": 0.21052631578947367
+    },
+    {
+      "bin_lo": 0.3,
+      "bin_hi": 0.4,
+      "n": 17,
+      "mean_predicted_prob": 0.3471603989601135,
+      "mean_target_value": 0.43529412150382996,
+      "derived_binary_positive_rate": 0.11764705882352941
+    },
+    {
+      "bin_lo": 0.4,
+      "bin_hi": 0.5,
+      "n": 49,
+      "mean_predicted_prob": 0.45208367705345154,
+      "mean_target_value": 0.4183673560619354,
+      "derived_binary_positive_rate": 0.14285714285714285
+    },
+    {
+      "bin_lo": 0.5,
+      "bin_hi": 0.6,
+      "n": 28,
+      "mean_predicted_prob": 0.5568903088569641,
+      "mean_target_value": 0.37857136130332947,
+      "derived_binary_positive_rate": 0.07142857142857142
+    },
+    {
+      "bin_lo": 0.6,
+      "bin_hi": 0.7,
+      "n": 157,
+      "mean_predicted_prob": 0.6521607637405396,
+      "mean_target_value": 0.1834394931793213,
+      "derived_binary_positive_rate": 0.15286624203821655
+    },
+    {
+      "bin_lo": 0.7,
+      "bin_hi": 0.8,
+      "n": 288,
+      "mean_predicted_prob": 0.7641156315803528,
+      "mean_target_value": 0.4454861283302307,
+      "derived_binary_positive_rate": 0.3645833333333333
+    },
+    {
+      "bin_lo": 0.8,
+      "bin_hi": 0.9,
+      "n": 820,
+      "mean_predicted_prob": 0.856067419052124,
+      "mean_target_value": 0.5290243029594421,
+      "derived_binary_positive_rate": 0.725609756097561
+    },
+    {
+      "bin_lo": 0.9,
+      "bin_hi": 1.0,
+      "n": 74,
+      "mean_predicted_prob": 0.9395434260368347,
+      "mean_target_value": 0.44459471106529236,
+      "derived_binary_positive_rate": 0.20270270270270271
+    }
+  ],
+  "calibration_candidates": [
+    {
+      "threshold": 0.82,
+      "tag": "",
+      "tp": 593,
+      "fp": 220,
+      "tn": 599,
+      "fn": 189,
+      "precision": 0.7293972939729397,
+      "recall": 0.7583120204603581,
+      "f1": 0.7435736677115988,
+      "fraction_accepted": 0.5078076202373517,
+      "n": 1601,
+      "candidate_label": "max_f1",
+      "offline_only": true
+    },
+    {
+      "threshold": 0.825,
+      "tag": "",
+      "tp": 592,
+      "fp": 219,
+      "tn": 600,
+      "fn": 190,
+      "precision": 0.7299630086313194,
+      "recall": 0.7570332480818415,
+      "f1": 0.7432517263025737,
+      "fraction_accepted": 0.5065584009993754,
+      "n": 1601,
+      "candidate_label": "max_min_precision_recall",
+      "offline_only": true
+    },
+    {
+      "threshold": 0.815,
+      "tag": "",
+      "tp": 597,
+      "fp": 241,
+      "tn": 578,
+      "fn": 185,
+      "precision": 0.7124105011933174,
+      "recall": 0.7634271099744245,
+      "f1": 0.7370370370370369,
+      "fraction_accepted": 0.523422860712055,
+      "n": 1601,
+      "candidate_label": "precision_ge_0p70_max_recall",
+      "offline_only": true
+    },
+    {
+      "threshold": 0.79,
+      "tag": "",
+      "tp": 626,
+      "fp": 305,
+      "tn": 514,
+      "fn": 156,
+      "precision": 0.6723952738990333,
+      "recall": 0.8005115089514067,
+      "f1": 0.7308814944541739,
+      "fraction_accepted": 0.5815115552779513,
+      "n": 1601,
+      "candidate_label": "recall_ge_0p80_max_precision",
+      "offline_only": true
+    },
+    {
+      "threshold": 0.855,
+      "tag": "",
+      "tp": 460,
+      "fp": 189,
+      "tn": 630,
+      "fn": 322,
+      "precision": 0.7087827426810478,
+      "recall": 0.5882352941176471,
+      "f1": 0.6429070580013977,
+      "fraction_accepted": 0.40537164272329795,
+      "n": 1601,
+      "candidate_label": "conservative_v2_like_recall_ge_0p50_max_threshold",
+      "offline_only": true
+    }
+  ],
+  "v2_reference_sanity": {
+    "path": "./outputs/phase5_reliability/run_interactfeat_v20_20260416/summary.json",
+    "exists": true,
+    "best_val_pr_auc": 0.48081638877061184,
+    "n_val_pos": 59,
+    "n_val_neg": 1542,
+    "label_artifact": "data/labels/reliability_proxy_v2_dino_mask2former.jsonl"
+  },
+  "v2_vs_v3_caveat": "v2 and v3 target definitions differ: v2 uses strict y_reliable (\u224859 pos/1542 neg); v3 uses derived-binary target_value>=0.5 (782 pos/819 neg). PR-AUC is NOT directly comparable. The only safe claim is that v3 training is healthy relative to a degenerate baseline; bag-level offline evaluation is required before any promotion claim.",
+  "readiness_checks": {
+    "pr_auc_ge_0p55": true,
+    "score_spread_ge_0p5": true,
+    "soft_mae_le_0p50": true,
+    "reliability_bins_roughly_monotonic": false,
+    "useful_clear_mean_gt_not_useful_mean": true,
+    "best_bce_checkpoint_degenerate_as_expected": true
+  },
+  "readiness_label": "v3_checkpoint_metrics_suspicious",
+  "offline_only": true,
+  "activation_invariants": {
+    "active_operating_point_written": false,
+    "paired_stack_modified": false,
+    "active_checkpoint_changed": false,
+    "runtime_threshold_changed": false,
+    "bag_benchmark_run": false,
+    "rosbag_replay_run": false,
+    "image_perturbation_run": false
+  },
+  "reminders": [
+    "Candidate thresholds are OFFLINE-ONLY; they are NOT the runtime \u03c4.",
+    "Runtime \u03c4 remains packaged v2 \u2248 0.8823 until a v3 calibration task is explicitly approved.",
+    "The user's premade real-world / image-level perturbation script is reserved for a LATER robustness step AFTER v3 inactive packaging and inactive bag benchmarking."
+  ],
+  "plots": {
+    "matplotlib_available": true,
+    "plots": [
+      "./checkpoints/reliability_v3_inactive/offline_evaluation_calibration_prep/plots/pr_curve.png",
+      "./checkpoints/reliability_v3_inactive/offline_evaluation_calibration_prep/plots/roc_curve.png",
+      "./checkpoints/reliability_v3_inactive/offline_evaluation_calibration_prep/plots/score_hist_by_derived_binary.png",
+      "./checkpoints/reliability_v3_inactive/offline_evaluation_calibration_prep/plots/score_hist_by_target_level.png",
+      "./checkpoints/reliability_v3_inactive/offline_evaluation_calibration_prep/plots/threshold_vs_prf1.png",
+      "./checkpoints/reliability_v3_inactive/offline_evaluation_calibration_prep/plots/calibration_reliability.png"
+    ]
+  }
+}
