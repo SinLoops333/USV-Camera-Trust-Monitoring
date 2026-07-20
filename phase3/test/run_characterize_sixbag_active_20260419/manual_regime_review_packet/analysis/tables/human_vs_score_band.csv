@@ -1,5 +1,0 @@
-score_stratum,n,n_reliable_useful,rate_reliable_useful,n_ambiguous,n_other
-packaged_reliable,4,4,1.0000,0,0
-high_midband,7,5,0.7143,2,0
-low_midband,6,6,1.0000,0,0
-low_score,8,8,1.0000,0,0

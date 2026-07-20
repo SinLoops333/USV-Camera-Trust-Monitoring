@@ -1,3 +1,0 @@
-per_bag_summary.json copied from raw/; aggregate_summary.json generated.
-Dual-threshold reporting: packaged τ = runtime policy; characterization τ = analysis only (see per_bag_summary / aggregate_summary schema v2).
-Overlays: selected scored-evidence panels, not full raw proposal fields (see overlays/README.txt).

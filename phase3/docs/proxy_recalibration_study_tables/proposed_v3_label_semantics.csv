@@ -1,5 +1,0 @@
-label_name,target_value_training,meaning_maritime_camera_trust,examples_from_manual_review
-useful_clear,1.0,Detection and context support confident use for navigation/situational awareness; segmentation and geometry align with the scene.,DPG pier bridge/bridge positives; many MPL building/person “perfect” notes
-useful_degraded,0.7,Still operationally informative: object/scene is right but night/glare/reflection or partial segmentation reduces confidence; not a discard.,NT_ROPE reflection note; NB_HI useful buildings; some rope with blur
-ambiguous,0.4,Reviewer cannot commit: conflicting cues or severe visibility limits; policy should not treat as high-trust positive.,NB_HI_01/02 tugboats (dark/incomplete segmentation)
-not_useful,0.0,Detector/context evidence is wrong, irrelevant, or would mislead without stronger cues (not observed in n=25 sample).,none in this packet; reserved for true failures
