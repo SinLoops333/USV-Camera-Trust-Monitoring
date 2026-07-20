@@ -1,0 +1,24 @@
+{
+  "schema_version": "reliability_label_run_report_v1",
+  "reliability_label_spec_version": "2.1",
+  "label_spec_sha256": "06854d0dbe144ed6bbce73b63f219087c9ad32d9d14c66cfd28cbd4d681cefb6",
+  "n_labels": 4456,
+  "manifest_path": "data/paired/dino_mask2former/proposal_paired_manifest.jsonl",
+  "y_hist": {
+    "1": 399,
+    "0": 4057
+  },
+  "bag_tier_hist": {
+    "nominal": 2541,
+    "degraded": 1915
+  },
+  "rules_fired_hist": {
+    "R7_nominal_moderate": 92,
+    "R2_hard_low_iou_and_water": 2468,
+    "R6_ambiguous_lean_unreliable": 1351,
+    "R3_high_consistency": 109,
+    "R5_ambiguous_lean_reliable": 198,
+    "R4_degraded_weak_pair": 238
+  },
+  "generator_script": "training/labels/generate_reliability_labels.py"
+}

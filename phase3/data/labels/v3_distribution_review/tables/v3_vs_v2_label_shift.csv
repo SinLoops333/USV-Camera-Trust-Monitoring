@@ -1,0 +1,9 @@
+v2_y_reliable,v3_target_level,n,share_of_all
+0,useful_degraded,1710,0.3838
+0,ambiguous,1160,0.2603
+0,not_useful,1154,0.259
+1,ambiguous,160,0.0359
+0,useful_clear,107,0.024
+1,useful_degraded,103,0.0231
+1,useful_clear,61,0.0137
+1,not_useful,1,0.0002

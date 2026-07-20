@@ -1,0 +1,27 @@
+{
+  "schema_version": "phase3_evidence_bundle_v1",
+  "run_directory": "test/run_v3_inactive_sixbag_benchmark_20260420",
+  "created_utc": "2026-04-20T05:00:43.555365Z",
+  "task": "inactive_v3_sixbag_benchmark",
+  "active": false,
+  "bags_ordered": [
+    "dusk_barge",
+    "dusk_mooring",
+    "dusk_party_glare",
+    "move_pass_launch",
+    "night_bridge",
+    "night_tanker"
+  ],
+  "bag_source_dir": "/home/sinloops/bags/usv/newbags_2021",
+  "command": "scripts/run_inactive_v3_sixbag_benchmark.sh --out <run>/raw --operating-point outputs/phase5_reliability/run_v3_enriched_v1_20260420/inactive_v3_eval_package/inactive_v3_operating_point_RUNTIME_SCHEMA.json --bag <each> --rate 0.5 --duration 60 --warmup 360 --max-rate-hz 1.0",
+  "eval_protocol": "characterize",
+  "max_rate_hz": 1.0,
+  "replay_rate": 0.5,
+  "bag_play_duration_bag_timeline_sec": 60,
+  "warmup_sec": 360,
+  "paired_stack_yaml": "configs/paired_stack.yaml",
+  "operating_point": "outputs/phase5_reliability/run_v3_enriched_v1_20260420/inactive_v3_eval_package/inactive_v3_operating_point_RUNTIME_SCHEMA.json",
+  "characterization_threshold": 0.825,
+  "v2_comparison_reference": "test/run_characterize_sixbag_active_20260419",
+  "collector_caveat": "events.jsonl decision_threshold/run_id hardcoded from active v2 operating-point JSON by collector node; prob_reliable + char threshold summaries are authoritative v3 metrics."
+}

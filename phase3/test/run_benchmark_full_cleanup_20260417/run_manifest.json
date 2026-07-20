@@ -1,0 +1,46 @@
+{
+  "schema_version": "phase3_evidence_bundle_v1",
+  "created_utc": "2026-04-17T05:12:52Z",
+  "phase3_project_root": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart",
+  "run_directory": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417",
+  "replay_rate": 0.5,
+  "bag_play_duration_bag_timeline_sec": 60.0,
+  "warmup_sec": 300.0,
+  "max_rate_hz": 0.2,
+  "proposal_policy": "best",
+  "image_topic": "/center_camera/image_color/compressed",
+  "bags": [
+    {
+      "bag_id": "dusk_barge",
+      "path": "/home/sinloops/bags/usv/newbags_2021/dusk_barge.bag"
+    },
+    {
+      "bag_id": "dusk_mooring",
+      "path": "/home/sinloops/bags/usv/newbags_2021/dusk_mooring.bag"
+    },
+    {
+      "bag_id": "dusk_party_glare",
+      "path": "/home/sinloops/bags/usv/newbags_2021/dusk_party_glare.bag"
+    },
+    {
+      "bag_id": "move_pass_launch",
+      "path": "/home/sinloops/bags/usv/newbags_2021/move_pass_launch.bag"
+    },
+    {
+      "bag_id": "night_bridge",
+      "path": "/home/sinloops/bags/usv/newbags_2021/night_bridge.bag"
+    },
+    {
+      "bag_id": "night_tanker",
+      "path": "/home/sinloops/bags/usv/newbags_2021/night_tanker.bag"
+    }
+  ],
+  "operating_point": {
+    "config_path": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/configs/active_reliability_operating_point.json",
+    "run_id": "run_interactfeat_v20_20260416",
+    "decision_threshold": 0.8823032379150391,
+    "threshold_criterion": "max_min_precision_recall",
+    "checkpoint_path_relative": "outputs/phase5_reliability/run_interactfeat_v20_20260416/checkpoint_best_pr_auc.pt"
+  },
+  "paired_stack_config_relative": "configs/paired_stack.yaml"
+}

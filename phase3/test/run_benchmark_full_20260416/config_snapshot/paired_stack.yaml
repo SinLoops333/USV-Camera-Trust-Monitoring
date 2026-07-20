@@ -1,0 +1,49 @@
+# Active paired stack: Grounding DINO (HF) + Mask2Former (ADE semantic → binary water mask).
+# DINO + legacy_waterseg baseline: configs/paired_stack_dino_legacy_waterseg_baseline.yaml
+# DINO + SegFormer baseline: configs/context_ablation/paired_stack_segformer.yaml
+# YOLO11 baseline: configs/paired_stack_yolo11_baseline.yaml
+
+project_root: "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart"
+
+frame_manifest: "data/frames/manifest.jsonl"
+benchmark_config: "configs/benchmark.yaml"
+
+proposal_branch:
+  impl: "grounding_dino"
+  weights_rel: "models/yolo_weights/yolo11n.pt"
+  conf: 0.25
+  iou: 0.45
+  imgsz: 640
+  grounding_dino:
+    model_id: "IDEA-Research/grounding-dino-tiny"
+    box_threshold: 0.25
+    text_threshold: 0.25
+    max_proposals_per_frame: 50
+    text_prompt: >-
+      boat . ship . vessel . hull . barge . tugboat . ferry . yacht . sailboat .
+      buoy . channel marker . navigation aid . dock . pier . wharf . jetty .
+      mast . antenna . crane . bridge . tower . building . lighthouse .
+      person . bird . wake . rope . fender .
+
+context_branch:
+  impl: "mask2former_swin_tiny_ade"
+  mask2former:
+    model_id: "facebook/mask2former-swin-tiny-ade-semantic"
+
+branch_output_dir: "data/branch_outputs"
+proposal_subdir: "proposal/grounding_dino"
+context_subdir: "context/mask2former_swin_tiny_ade"
+mask_subdir: "context/mask2former_swin_tiny_ade/masks"
+
+paired_dir: "data/paired/dino_mask2former"
+frame_paired_manifest: "data/paired/dino_mask2former/frame_paired_manifest.jsonl"
+proposal_paired_manifest: "data/paired/dino_mask2former/proposal_paired_manifest.jsonl"
+aligned_subdir: "data/paired/dino_mask2former/aligned"
+aligned_records_subdir: "data/paired/dino_mask2former/aligned/records"
+context_patch_subdir: "data/paired/dino_mask2former/aligned/context_patches"
+
+alignment:
+  expand_ratio: 1.35
+  save_context_patches: true
+
+max_frames: 0

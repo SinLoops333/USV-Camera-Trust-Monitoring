@@ -1,0 +1,313 @@
+WARNING: Package name "4WD_description" does not follow the naming conventions. It should start with a lower case letter and only contain lower case letters, digits, underscores, and dashes.
+/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/training/reliability_operating_point.py:69: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ck = torch.load(checkpoint_path, map_location=device)
+[phase3_reliability] PackagedReliabilityRuntime startup
+  operating_point: /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/configs/active_reliability_operating_point.json
+  checkpoint: /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/phase5_reliability/run_interactfeat_v20_20260416/checkpoint_best_pr_auc.pt
+  packaged_checkpoint_selection_criterion: max_val_pr_auc
+  checkpoint_file.selection: max_val_pr_auc
+  threshold_criterion: max_min_precision_recall
+  decision_threshold: 0.8823032379150391
+  run_id: run_interactfeat_v20_20260416
+[INFO] [1776402776.613595]: [phase3_live] subscribing CompressedImage: /center_camera/image_color/compressed
+[INFO] [1776402776.614206]: [phase3_live] phase3_project_root=/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart
+[INFO] [1776402776.614701]: [phase3_live] paired_stack=/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/configs/paired_stack.yaml
+[INFO] [1776402776.615186]: [phase3_live] stack proposal=grounding_dino context=mask2former_swin_tiny_ade (models load on first frame)
+[INFO] [1776402776.615849]: [phase3_live] runtime_root=/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime expand_ratio=1.350
+[INFO] [1776402776.616329]: [phase3_live] publish topic=/camera/phase3/aligned_record_path policy=best max_rate_hz=0.200
+[INFO] [1776403077.240467]: [phase3_live] loading proposal/context models (one-time, may take a while)...
+/home/sinloops/.local/lib/python3.8/site-packages/torch/utils/cpp_extension.py:1965: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+[INFO] [1776403083.812642]: [phase3_live] models ready: proposal=grounding_dino context=mask2former_swin_tiny_ade
+[INFO] [1776403084.612978]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456532.035781_000001_p000.json (infer 0.79s, score=0.421)
+[INFO] [1776403084.930139]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456534.287550_000002_p000.json (infer 0.30s, score=0.475)
+[INFO] [1776403090.064772]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456538.290126_000003_p000.json (infer 0.32s, score=0.545)
+[INFO] [1776403095.084501]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456540.792171_000004_p000.json (infer 0.33s, score=0.484)
+[INFO] [1776403100.236918]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456543.376622_000005_p000.json (infer 0.33s, score=0.395)
+[INFO] [1776403105.243978]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456545.878245_000006_p000.json (infer 0.33s, score=0.427)
+[INFO] [1776403110.249964]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456548.379901_000007_p000.json (infer 0.33s, score=0.440)
+[INFO] [1776403115.270623]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456550.881730_000008_p000.json (infer 0.35s, score=0.429)
+[INFO] [1776403120.252664]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456553.383278_000009_p000.json (infer 0.33s, score=0.413)
+[INFO] [1776403125.255370]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456555.884861_000010_p000.json (infer 0.33s, score=0.442)
+[INFO] [1776403130.262444]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456558.386560_000011_p000.json (infer 0.33s, score=0.517)
+[INFO] [1776403135.266342]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456560.888319_000012_p000.json (infer 0.33s, score=0.471)
+[INFO] [1776403140.271891]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456563.389930_000013_p000.json (infer 0.34s, score=0.499)
+[INFO] [1776403145.265960]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456565.891591_000014_p000.json (infer 0.33s, score=0.469)
+[INFO] [1776403150.282277]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456568.393204_000015_p000.json (infer 0.34s, score=0.429)
+[INFO] [1776403155.276902]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456570.894935_000016_p000.json (infer 0.33s, score=0.400)
+[INFO] [1776403160.283998]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456573.396528_000017_p000.json (infer 0.33s, score=0.492)
+[INFO] [1776403165.277322]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456575.898124_000018_p000.json (infer 0.33s, score=0.443)
+[INFO] [1776403170.280804]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456578.399797_000019_p000.json (infer 0.33s, score=0.417)
+[INFO] [1776403175.291861]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456580.901455_000020_p000.json (infer 0.33s, score=0.477)
+[INFO] [1776403180.283939]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456583.403090_000021_p000.json (infer 0.32s, score=0.420)
+[INFO] [1776403185.297811]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456585.904798_000022_p000.json (infer 0.33s, score=0.425)
+[INFO] [1776403190.287559]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456588.406395_000023_p000.json (infer 0.32s, score=0.506)
+[INFO] [1776403195.296917]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635456590.908056_000024_p000.json (infer 0.33s, score=0.470)
+[INFO] [1776403200.432708]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635457202.062337_000025_p000.json (infer 0.34s, score=0.486)
+[INFO] [1776403205.564134]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635457204.647205_000026_p000.json (infer 0.33s, score=0.489)
+[INFO] [1776403210.564815]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635457207.148866_000027_p000.json (infer 0.32s, score=0.440)
+[INFO] [1776403215.590504]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635457209.650515_000028_p000.json (infer 0.35s, score=0.408)
+[INFO] [1776403220.567471]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635457212.152136_000029_p000.json (infer 0.32s, score=0.407)
+[INFO] [1776403225.571167]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635457214.653864_000030_p000.json (infer 0.32s, score=0.392)
+[INFO] [1776403230.575939]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635457217.155511_000031_p000.json (infer 0.32s, score=0.376)
+[INFO] [1776403235.581263]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635457219.657166_000032_p000.json (infer 0.33s, score=0.485)
+[INFO] [1776403240.596323]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635457222.158831_000033_p000.json (infer 0.34s, score=0.559)
+[INFO] [1776403245.588129]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635457224.660430_000034_p000.json (infer 0.32s, score=0.449)
+[INFO] [1776403250.589100]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635457227.162108_000035_p000.json (infer 0.32s, score=0.476)
+[INFO] [1776403255.602497]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635457229.663728_000036_p000.json (infer 0.33s, score=0.541)
+[INFO] [1776403260.602524]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635457232.165474_000037_p000.json (infer 0.33s, score=0.588)
+[INFO] [1776403265.608826]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635457234.667161_000038_p000.json (infer 0.33s, score=0.623)
+[INFO] [1776403270.603113]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635457237.168867_000039_p000.json (infer 0.32s, score=0.610)
+[INFO] [1776403275.610075]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635457239.670408_000040_p000.json (infer 0.33s, score=0.594)
+[INFO] [1776403280.611320]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635457242.172052_000041_p000.json (infer 0.32s, score=0.544)
+[INFO] [1776403285.611914]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635457244.673794_000042_p000.json (infer 0.32s, score=0.478)
+[INFO] [1776403290.622127]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635457247.175434_000043_p000.json (infer 0.33s, score=0.475)
+[INFO] [1776403295.802878]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635457249.760432_000044_p000.json (infer 0.34s, score=0.537)
+[INFO] [1776403303.341803]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458466.064475_000045_p000.json (infer 0.35s, score=0.481)
+[INFO] [1776403308.510369]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458468.649616_000046_p000.json (infer 0.34s, score=0.488)
+[INFO] [1776403313.682716]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458471.234677_000047_p000.json (infer 0.34s, score=0.478)
+[INFO] [1776403318.836507]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458473.819523_000048_p000.json (infer 0.34s, score=0.462)
+[INFO] [1776403323.842217]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458476.321224_000049_p000.json (infer 0.34s, score=0.465)
+[INFO] [1776403328.831871]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458478.822816_000050_p000.json (infer 0.33s, score=0.464)
+[INFO] [1776403333.840514]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458481.324470_000051_p000.json (infer 0.33s, score=0.448)
+[INFO] [1776403338.848728]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458483.826133_000052_p000.json (infer 0.34s, score=0.444)
+[INFO] [1776403343.855705]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458486.327843_000053_p000.json (infer 0.34s, score=0.443)
+[INFO] [1776403348.853211]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458488.829633_000054_p000.json (infer 0.34s, score=0.449)
+[INFO] [1776403353.849844]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458491.331165_000055_p000.json (infer 0.33s, score=0.463)
+[INFO] [1776403358.917252]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458493.834661_000056_p000.json (infer 0.34s, score=0.457)
+[INFO] [1776403364.074454]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458496.418185_000057_p000.json (infer 0.34s, score=0.452)
+[INFO] [1776403369.212315]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458499.002905_000058_p000.json (infer 0.35s, score=0.451)
+[INFO] [1776403374.204938]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458501.504742_000059_p000.json (infer 0.33s, score=0.542)
+[INFO] [1776403379.367212]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458504.089552_000060_p000.json (infer 0.33s, score=0.465)
+[INFO] [1776403384.380914]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458506.591162_000061_p000.json (infer 0.34s, score=0.471)
+[INFO] [1776403389.372610]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458509.092849_000062_p000.json (infer 0.33s, score=0.475)
+[INFO] [1776403394.386887]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458511.594612_000063_p000.json (infer 0.34s, score=0.446)
+[INFO] [1776403399.377965]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458514.096207_000064_p000.json (infer 0.33s, score=0.576)
+[INFO] [1776403404.391825]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458516.597831_000065_p000.json (infer 0.34s, score=0.580)
+[INFO] [1776403409.393917]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458519.099503_000066_p000.json (infer 0.34s, score=0.592)
+[INFO] [1776403414.389858]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458521.601165_000067_p000.json (infer 0.34s, score=0.568)
+[INFO] [1776403419.389202]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635458524.102901_000068_p000.json (infer 0.33s, score=0.543)
+[INFO] [1776403426.170311]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682922.037088_000069_p000.json (infer 0.34s, score=0.435)
+[INFO] [1776403431.322971]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682924.622141_000070_p000.json (infer 0.33s, score=0.421)
+[INFO] [1776403436.327442]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682927.123815_000071_p000.json (infer 0.33s, score=0.423)
+[INFO] [1776403441.321958]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682929.625500_000072_p000.json (infer 0.32s, score=0.406)
+[INFO] [1776403446.341674]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682932.127193_000073_p000.json (infer 0.34s, score=0.483)
+[INFO] [1776403451.333608]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682934.628870_000074_p000.json (infer 0.33s, score=0.466)
+[INFO] [1776403456.348265]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682937.130562_000075_p000.json (infer 0.34s, score=0.468)
+[INFO] [1776403461.351862]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682939.632222_000076_p000.json (infer 0.34s, score=0.470)
+[INFO] [1776403466.343788]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682942.133860_000077_p000.json (infer 0.33s, score=0.466)
+[INFO] [1776403471.354095]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682944.635524_000078_p000.json (infer 0.34s, score=0.483)
+[INFO] [1776403476.348146]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682947.137147_000079_p000.json (infer 0.33s, score=0.505)
+[INFO] [1776403481.355219]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682949.638858_000080_p000.json (infer 0.33s, score=0.494)
+[INFO] [1776403486.359287]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682952.140498_000081_p000.json (infer 0.33s, score=0.474)
+[INFO] [1776403491.349557]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682954.642161_000082_p000.json (infer 0.32s, score=0.492)
+[INFO] [1776403496.364930]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682957.143835_000083_p000.json (infer 0.33s, score=0.488)
+[INFO] [1776403501.366874]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682959.645498_000084_p000.json (infer 0.33s, score=0.442)
+[INFO] [1776403506.374353]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682962.147188_000085_p000.json (infer 0.34s, score=0.456)
+[INFO] [1776403511.372444]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682964.648858_000086_p000.json (infer 0.33s, score=0.497)
+[INFO] [1776403516.381992]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682967.150538_000087_p000.json (infer 0.33s, score=0.461)
+[INFO] [1776403521.393138]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682969.652215_000088_p000.json (infer 0.34s, score=0.549)
+[INFO] [1776403526.398264]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682972.153848_000089_p000.json (infer 0.34s, score=0.642)
+[INFO] [1776403531.385607]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682974.655532_000090_p000.json (infer 0.33s, score=0.710)
+[INFO] [1776403536.397171]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682977.157201_000091_p000.json (infer 0.33s, score=0.775)
+[INFO] [1776403541.402184]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1604682979.658906_000092_p000.json (infer 0.34s, score=0.594)
+[INFO] [1776403549.137456]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461081.042662_000093_p000.json (infer 0.35s, score=0.556)
+[INFO] [1776403554.289619]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461083.627538_000094_p000.json (infer 0.33s, score=0.590)
+[INFO] [1776403559.445975]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461086.212676_000095_p000.json (infer 0.33s, score=0.569)
+[INFO] [1776403564.460742]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461088.714743_000096_p000.json (infer 0.33s, score=0.599)
+[INFO] [1776403569.614852]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461091.299287_000097_p000.json (infer 0.32s, score=0.576)
+[INFO] [1776403574.619711]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461093.800953_000098_p000.json (infer 0.33s, score=0.548)
+[INFO] [1776403579.633828]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461096.302593_000099_p000.json (infer 0.33s, score=0.584)
+[INFO] [1776403584.791997]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461098.887631_000100_p000.json (infer 0.33s, score=0.582)
+[INFO] [1776403589.794993]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461101.389303_000101_p000.json (infer 0.33s, score=0.586)
+[INFO] [1776403594.821479]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461103.890941_000102_p000.json (infer 0.35s, score=0.602)
+[INFO] [1776403599.807428]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461106.392648_000103_p000.json (infer 0.33s, score=0.513)
+[INFO] [1776403604.820052]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461108.894270_000104_p000.json (infer 0.33s, score=0.566)
+[INFO] [1776403609.969644]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461111.479338_000105_p000.json (infer 0.32s, score=0.416)
+[INFO] [1776403614.969240]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461113.981100_000106_p000.json (infer 0.32s, score=0.495)
+[INFO] [1776403619.981084]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461116.482690_000107_p000.json (infer 0.33s, score=0.374)
+[INFO] [1776403624.988365]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461118.984269_000108_p000.json (infer 0.33s, score=0.426)
+[INFO] [1776403629.992292]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461121.485964_000109_p000.json (infer 0.33s, score=0.463)
+[INFO] [1776403634.987969]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461123.987571_000110_p000.json (infer 0.32s, score=0.477)
+[INFO] [1776403639.993357]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461126.489189_000111_p000.json (infer 0.33s, score=0.424)
+[INFO] [1776403644.994602]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461128.990820_000112_p000.json (infer 0.32s, score=0.429)
+[INFO] [1776403650.013422]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461131.492475_000113_p000.json (infer 0.33s, score=0.455)
+[INFO] [1776403655.172629]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461134.077555_000114_p000.json (infer 0.32s, score=0.406)
+[INFO] [1776403660.182326]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461136.579344_000115_p000.json (infer 0.33s, score=0.421)
+[INFO] [1776403665.347126]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635461139.164227_000116_p000.json (infer 0.33s, score=0.416)
+[INFO] [1776403672.138690]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459171.030617_000117_p000.json (infer 0.34s, score=0.437)
+[INFO] [1776403677.291065]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459173.615519_000118_p000.json (infer 0.34s, score=0.420)
+[INFO] [1776403682.449636]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459176.200496_000119_p000.json (infer 0.34s, score=0.388)
+[INFO] [1776403687.438091]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459178.702126_000120_p000.json (infer 0.33s, score=0.434)
+[INFO] [1776402776.581362]: [phase3_bag_eval] logging to /home/sinloops/.ros/test/run_benchmark_full_cleanup_20260417/raw/events.jsonl
+[INFO] [1776403084.617862]: [phase3_bag_eval] event bag=dusk_barge prob=0.4471 reliable=False
+[INFO] [1776403095.087672]: [phase3_bag_eval] event bag=dusk_barge prob=0.4490 reliable=False
+[INFO] [1776403100.239860]: [phase3_bag_eval] event bag=dusk_barge prob=0.4753 reliable=False
+[INFO] [1776403105.246700]: [phase3_bag_eval] event bag=dusk_barge prob=0.6243 reliable=False
+[INFO] [1776403110.253445]: [phase3_bag_eval] event bag=dusk_barge prob=0.4474 reliable=False
+[INFO] [1776403120.255724]: [phase3_bag_eval] event bag=dusk_barge prob=0.4489 reliable=False
+[INFO] [1776403125.258566]: [phase3_bag_eval] event bag=dusk_barge prob=0.4828 reliable=False
+[INFO] [1776403140.275078]: [phase3_bag_eval] event bag=dusk_barge prob=0.4494 reliable=False
+[INFO] [1776403150.285615]: [phase3_bag_eval] event bag=dusk_barge prob=0.4511 reliable=False
+[INFO] [1776403180.286691]: [phase3_bag_eval] event bag=dusk_barge prob=0.4245 reliable=False
+[INFO] [1776403185.301100]: [phase3_bag_eval] event bag=dusk_barge prob=0.5814 reliable=False
+[INFO] [1776403195.298998]: [phase3_bag_eval] event bag=dusk_barge prob=0.4869 reliable=False
+[INFO] [1776403200.435863]: [phase3_bag_eval] event bag=dusk_mooring prob=0.4684 reliable=False
+[INFO] [1776403210.566983]: [phase3_bag_eval] event bag=dusk_mooring prob=0.4655 reliable=False
+[INFO] [1776403215.593467]: [phase3_bag_eval] event bag=dusk_mooring prob=0.8458 reliable=False
+[INFO] [1776403230.578308]: [phase3_bag_eval] event bag=dusk_mooring prob=0.4667 reliable=False
+[INFO] [1776403235.583801]: [phase3_bag_eval] event bag=dusk_mooring prob=0.4660 reliable=False
+[INFO] [1776403240.599085]: [phase3_bag_eval] event bag=dusk_mooring prob=0.4659 reliable=False
+[INFO] [1776403250.591806]: [phase3_bag_eval] event bag=dusk_mooring prob=0.4503 reliable=False
+[INFO] [1776403265.611530]: [phase3_bag_eval] event bag=dusk_mooring prob=0.4665 reliable=False
+[INFO] [1776403270.606126]: [phase3_bag_eval] event bag=dusk_mooring prob=0.4691 reliable=False
+[INFO] [1776403280.614253]: [phase3_bag_eval] event bag=dusk_mooring prob=0.4667 reliable=False
+[INFO] [1776403290.625062]: [phase3_bag_eval] event bag=dusk_mooring prob=0.4632 reliable=False
+[INFO] [1776403308.513358]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776403313.685758]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776403318.839687]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776403328.834461]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776403333.843401]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776403338.851690]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776403343.858702]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776403348.856632]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776403364.077466]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776403374.207812]: [phase3_bag_eval] event bag=dusk_party_glare prob=0.6651 reliable=False
+[INFO] [1776403379.370096]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776403384.383228]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776403389.374804]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776403399.380105]: [phase3_bag_eval] event bag=dusk_party_glare prob=0.7662 reliable=False
+[INFO] [1776403414.392093]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776403419.391358]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776403426.173250]: [phase3_bag_eval] event bag=move_pass_launch prob=0.4892 reliable=False
+[INFO] [1776403436.330630]: [phase3_bag_eval] event bag=move_pass_launch prob=0.4918 reliable=False
+[INFO] [1776403441.324409]: [phase3_bag_eval] event bag=move_pass_launch prob=0.4783 reliable=False
+[INFO] [1776403446.345001]: [phase3_bag_eval] event bag=move_pass_launch prob=0.5543 reliable=False
+[INFO] [1776403451.336083]: [phase3_bag_eval] event bag=move_pass_launch prob=0.5629 reliable=False
+[INFO] [1776403456.351275]: [phase3_bag_eval] event bag=move_pass_launch prob=0.5748 reliable=False
+[INFO] [1776403461.354981]: [phase3_bag_eval] event bag=move_pass_launch prob=0.5831 reliable=False
+[INFO] [1776403481.358364]: [phase3_bag_eval] event bag=move_pass_launch prob=0.4885 reliable=False
+[INFO] [1776403486.361516]: [phase3_bag_eval] event bag=move_pass_launch prob=0.6252 reliable=False
+[INFO] [1776403491.351897]: [phase3_bag_eval] event bag=move_pass_launch prob=0.4890 reliable=False
+[INFO] [1776403496.367171]: [phase3_bag_eval] event bag=move_pass_launch prob=0.4887 reliable=False
+[INFO] [1776403501.369234]: [phase3_bag_eval] event bag=move_pass_launch prob=0.4636 reliable=False
+[INFO] [1776403506.377377]: [phase3_bag_eval] event bag=move_pass_launch prob=0.5709 reliable=False
+[INFO] [1776403511.374756]: [phase3_bag_eval] event bag=move_pass_launch prob=0.4902 reliable=False
+[INFO] [1776403516.384670]: [phase3_bag_eval] event bag=move_pass_launch prob=0.5970 reliable=False
+[INFO] [1776403526.400661]: [phase3_bag_eval] event bag=move_pass_launch prob=0.4994 reliable=False
+[INFO] [1776403531.388434]: [phase3_bag_eval] event bag=move_pass_launch prob=0.4906 reliable=False
+[INFO] [1776403536.400134]: [phase3_bag_eval] event bag=move_pass_launch prob=0.4544 reliable=False
+[INFO] [1776403541.405263]: [phase3_bag_eval] event bag=move_pass_launch prob=0.4871 reliable=False
+[INFO] [1776403549.139927]: [phase3_bag_eval] event bag=night_bridge prob=0.0000 reliable=False
+[INFO] [1776403554.291704]: [phase3_bag_eval] event bag=night_bridge prob=0.0000 reliable=False
+[INFO] [1776403559.448397]: [phase3_bag_eval] event bag=night_bridge prob=0.0000 reliable=False
+[INFO] [1776403564.463860]: [phase3_bag_eval] event bag=night_bridge prob=0.0000 reliable=False
+[INFO] [1776403574.622716]: [phase3_bag_eval] event bag=night_bridge prob=0.0000 reliable=False
+[INFO] [1776403579.637032]: [phase3_bag_eval] event bag=night_bridge prob=0.0000 reliable=False
+[INFO] [1776403584.794141]: [phase3_bag_eval] event bag=night_bridge prob=0.0000 reliable=False
+[INFO] [1776403589.797775]: [phase3_bag_eval] event bag=night_bridge prob=0.0000 reliable=False
+[INFO] [1776403609.972768]: [phase3_bag_eval] event bag=night_bridge prob=1.0000 reliable=True
+[INFO] [1776403614.972147]: [phase3_bag_eval] event bag=night_bridge prob=1.0000 reliable=True
+[INFO] [1776403619.983954]: [phase3_bag_eval] event bag=night_bridge prob=0.4276 reliable=False
+[INFO] [1776403624.991181]: [phase3_bag_eval] event bag=night_bridge prob=0.5736 reliable=False
+[INFO] [1776403634.990963]: [phase3_bag_eval] event bag=night_bridge prob=0.7955 reliable=False
+[INFO] [1776403639.996416]: [phase3_bag_eval] event bag=night_bridge prob=0.7363 reliable=False
+[INFO] [1776403644.997442]: [phase3_bag_eval] event bag=night_bridge prob=0.7203 reliable=False
+[INFO] [1776403655.175499]: [phase3_bag_eval] event bag=night_bridge prob=0.4507 reliable=False
+[INFO] [1776403660.184944]: [phase3_bag_eval] event bag=night_bridge prob=0.7938 reliable=False
+[INFO] [1776403672.141580]: [phase3_bag_eval] event bag=night_tanker prob=0.5023 reliable=False
+[INFO] [1776403692.445722]: [phase3_bag_eval] event bag=night_tanker prob=0.5202 reliable=False
+[INFO] [1776403727.654520]: [phase3_bag_eval] event bag=night_tanker prob=0.4645 reliable=False
+[INFO] [1776403732.648708]: [phase3_bag_eval] event bag=night_tanker prob=0.4142 reliable=False
+[INFO] [1776403737.665893]: [phase3_bag_eval] event bag=night_tanker prob=0.4157 reliable=False
+[INFO] [1776403742.809397]: [phase3_bag_eval] event bag=night_tanker prob=0.4152 reliable=False
+[INFO] [1776403747.821527]: [phase3_bag_eval] event bag=night_tanker prob=0.5052 reliable=False
+[INFO] [1776403752.826311]: [phase3_bag_eval] event bag=night_tanker prob=0.4152 reliable=False
+[INFO] [1776403768.004767]: [phase3_bag_eval] event bag=night_tanker prob=0.4174 reliable=False
+[INFO] [1776403772.996541]: [phase3_bag_eval] event bag=night_tanker prob=0.4160 reliable=False
+[INFO] [1776403778.011185]: [phase3_bag_eval] event bag=night_tanker prob=0.4185 reliable=False
+[INFO] [1776403783.014796]: [phase3_bag_eval] event bag=night_tanker prob=0.4160 reliable=False
+/home/sinloops/.local/lib/python3.8/site-packages/transformers/utils/deprecation.py:165: UserWarning: The following named arguments are not valid for `Mask2FormerImageProcessor.__init__` and were ignored: '_max_size'
+  return func(*args, **kwargs)
+[INFO] [1776402777.529577]: [phase3_reliability] === packaged policy (see also stderr banner) ===
+[INFO] [1776402777.531129]: [phase3_reliability] operating_point: /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/configs/active_reliability_operating_point.json
+[INFO] [1776402777.532212]: [phase3_reliability] checkpoint: /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/phase5_reliability/run_interactfeat_v20_20260416/checkpoint_best_pr_auc.pt
+[INFO] [1776402777.533319]: [phase3_reliability] packaged_checkpoint_selection_criterion: max_val_pr_auc
+[INFO] [1776402777.534343]: [phase3_reliability] checkpoint_file.selection: max_val_pr_auc
+[INFO] [1776402777.535402]: [phase3_reliability] threshold_criterion: max_min_precision_recall
+[INFO] [1776402777.536425]: [phase3_reliability] decision_threshold: 0.8823032379150391
+[INFO] [1776402777.537473]: [phase3_reliability] run_id: run_interactfeat_v20_20260416
+[INFO] [1776402777.542210]: [phase3_reliability] subscribed: /camera/phase3/aligned_record_path
+[INFO] [1776403692.442664]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459181.203758_000121_p000.json (infer 0.32s, score=0.422)
+[INFO] [1776403697.453301]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459183.705505_000122_p000.json (infer 0.33s, score=0.453)
+[INFO] [1776403702.458814]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459186.207102_000123_p000.json (infer 0.33s, score=0.444)
+[INFO] [1776403707.451595]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459188.708792_000124_p000.json (infer 0.33s, score=0.484)
+[INFO] [1776403712.463690]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459191.210432_000125_p000.json (infer 0.33s, score=0.391)
+[INFO] [1776403717.462702]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459193.712194_000126_p000.json (infer 0.32s, score=0.394)
+[INFO] [1776403722.636855]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459196.297098_000127_p000.json (infer 0.32s, score=0.422)
+[INFO] [1776403727.651452]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459198.798826_000128_p000.json (infer 0.33s, score=0.399)
+[INFO] [1776403732.646274]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459201.300444_000129_p000.json (infer 0.32s, score=0.447)
+[INFO] [1776403737.662615]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459203.802116_000130_p000.json (infer 0.34s, score=0.443)
+[INFO] [1776403742.806654]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459206.387065_000131_p000.json (infer 0.32s, score=0.459)
+[INFO] [1776403747.818469]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459208.888783_000132_p000.json (infer 0.33s, score=0.409)
+[INFO] [1776403752.823251]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459211.390468_000133_p000.json (infer 0.33s, score=0.427)
+[INFO] [1776403757.835219]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459213.892078_000134_p000.json (infer 0.33s, score=0.412)
+[INFO] [1776403762.997617]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459216.477072_000135_p000.json (infer 0.34s, score=0.434)
+[INFO] [1776403768.001748]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459218.978734_000136_p000.json (infer 0.34s, score=0.463)
+[INFO] [1776403772.993800]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459221.480383_000137_p000.json (infer 0.32s, score=0.482)
+[INFO] [1776403778.008260]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459223.982018_000138_p000.json (infer 0.34s, score=0.457)
+[INFO] [1776403783.012068]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459226.483829_000139_p000.json (infer 0.33s, score=0.497)
+[INFO] [1776403788.001416]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_cleanup_20260417/raw/ros_live_runtime/aligned/live_1635459228.985358_000140_p000.json (infer 0.32s, score=0.429)
+WARNING: Package name "4WD_description" does not follow the naming conventions. It should start with a lower case letter and only contain lower case letters, digits, underscores, and dashes.
+WARNING: Package name "4WD_description" does not follow the naming conventions. It should start with a lower case letter and only contain lower case letters, digits, underscores, and dashes.
+... logging to /home/sinloops/.ros/log/16498540-3a1c-11f1-ac24-c568c9764199/roslaunch-mo-pc-2075813.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/sinloops/catkin_ws/src/4WD_description/launch/camera_phase3_bag_eval_session.launch
+[1mstarted roslaunch server http://mo-pc:42041/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /camera_phase3_bag_eval_collector/output_dir: test/run_benchmar...
+ * /camera_phase3_bag_eval_collector/phase3_project_root: /home/sinloops/ca...
+ * /camera_phase3_live_aligned_producer_node/aligned_record_path_topic: /camera/phase3/al...
+ * /camera_phase3_live_aligned_producer_node/image_topic: /center_camera/im...
+ * /camera_phase3_live_aligned_producer_node/image_transport: compressed
+ * /camera_phase3_live_aligned_producer_node/inference_device: 
+ * /camera_phase3_live_aligned_producer_node/live_bag_id: bag_eval_session
+ * /camera_phase3_live_aligned_producer_node/max_rate_hz: 0.2
+ * /camera_phase3_live_aligned_producer_node/paired_stack_yaml: configs/paired_st...
+ * /camera_phase3_live_aligned_producer_node/phase3_project_root: /home/sinloops/ca...
+ * /camera_phase3_live_aligned_producer_node/proposal_policy: best
+ * /camera_phase3_live_aligned_producer_node/runtime_subdir: test/run_benchmar...
+ * /camera_phase3_live_aligned_producer_node/save_context_patches: False
+ * /camera_phase3_reliability_node/aligned_record_path_topic: /camera/phase3/al...
+ * /camera_phase3_reliability_node/device: cpu
+ * /camera_phase3_reliability_node/operating_point: 
+ * /camera_phase3_reliability_node/phase3_project_root: /home/sinloops/ca...
+ * /camera_phase3_reliability_node/prob_topic: /camera/phase3/pr...
+ * /camera_phase3_reliability_node/reliable_topic: /camera/phase3/re...
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    camera_phase3_bag_eval_collector (4WD_description/camera_phase3_bag_eval_collector_node.py)
+    camera_phase3_live_aligned_producer_node (4WD_description/camera_phase3_live_aligned_producer_node.py)
+    camera_phase3_reliability_node (4WD_description/camera_phase3_reliability_node.py)
+
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/home/sinloops/catkin_ws/src/4WD_description/launch/camera_phase3_bag_eval_session.launch http://localhost:11311
+[1mprocess[camera_phase3_reliability_node-1]: started with pid [2075879][0m
+[1mprocess[camera_phase3_live_aligned_producer_node-2]: started with pid [2075930][0m
+[1mprocess[camera_phase3_bag_eval_collector-3]: started with pid [2075984][0m
+[camera_phase3_bag_eval_collector-3] killing on exit
+[camera_phase3_live_aligned_producer_node-2] killing on exit
+[camera_phase3_reliability_node-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

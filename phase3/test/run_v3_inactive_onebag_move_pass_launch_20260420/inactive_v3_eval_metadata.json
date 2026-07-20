@@ -1,0 +1,35 @@
+{
+  "schema_version": "inactive_v3_eval_metadata_v1",
+  "active": false,
+  "package_type": "inactive_v3_eval_only",
+  "not_for_activation": true,
+  "do_not_copy_to_active_operating_point": true,
+  "metrics_suspicious": true,
+  "created_utc": "2026-04-20",
+  "run_description": "Inactive v3 one-bag dry run on move_pass_launch using inactive v3 package. Purpose: verify plumbing and see whether offline suspicious over-scoring shows up on bag evidence.",
+  "checkpoint_path": "outputs/phase5_reliability/run_v3_enriched_v1_20260420/checkpoint_best_pr_auc.pt",
+  "checkpoint_sha256": "65487fedab58e6ea270cbbaf4059a9d9cb5b07aa41c4419a98fc10317923730f",
+  "inactive_operating_point_runtime_shim": "outputs/phase5_reliability/run_v3_enriched_v1_20260420/inactive_v3_eval_package/inactive_v3_operating_point_RUNTIME_SCHEMA.json",
+  "inactive_eval_config_path": "outputs/phase5_reliability/run_v3_enriched_v1_20260420/inactive_v3_eval_package/inactive_v3_eval_config.yaml",
+  "characterization_threshold": 0.825,
+  "characterization_threshold_role": "offline max_min_precision_recall candidate, NOT runtime tau, NOT active",
+  "threshold_source_file": "outputs/phase5_reliability/run_v3_enriched_v1_20260420/offline_evaluation_calibration_prep/tables/calibration_candidates.csv",
+  "explicit_warning": "decision_threshold 0.825 is a characterization-only value; it is NOT runtime tau; it is NOT an active operating point; v3 is metrics_suspicious offline and was not promoted.",
+  "active_operating_point_reference": {
+    "path": "configs/active_reliability_operating_point.json",
+    "sha256_before": "ff86da03da43ffe4233f3d58cbe42b18c838ae316fca1f2c216594af6695966f",
+    "sha256_after":  "ff86da03da43ffe4233f3d58cbe42b18c838ae316fca1f2c216594af6695966f",
+    "unchanged": true
+  },
+  "paired_stack_reference": {
+    "path": "configs/paired_stack.yaml",
+    "sha256_before": "32b533706931cc7e973b23c21fa35e0ff4cff32c5ddb18021f275c4d80114b2f",
+    "sha256_after":  "32b533706931cc7e973b23c21fa35e0ff4cff32c5ddb18021f275c4d80114b2f",
+    "unchanged": true
+  },
+  "inactive_package_reference": {
+    "eval_config_sha256_before_and_after": "5ced9a985924fcb753d7e30318edcca8e0c9ac7ad1e4e4d73dda3c959b566405",
+    "op_candidates_sha256_before_and_after": "d96503361f97d07b20d3a308c4579e5e3e688b195f2fca7d4612b6b70529410a",
+    "unchanged": true
+  }
+}

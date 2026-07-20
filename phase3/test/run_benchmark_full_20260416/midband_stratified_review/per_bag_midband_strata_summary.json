@@ -1,0 +1,150 @@
+{
+  "schema_version": "phase3_midband_stratified_v1",
+  "run_directory": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_20260416",
+  "characterization_threshold": 0.5,
+  "packaged_threshold": 0.8823032379150391,
+  "low_high_probability_cut": 0.65,
+  "n_low_midband": 16,
+  "n_high_midband": 9,
+  "n_midband_total": 25,
+  "per_bag": {
+    "dusk_barge": {
+      "low_midband": {
+        "n": 1,
+        "prob_min": 0.581434965133667,
+        "prob_max": 0.581434965133667,
+        "prob_mean": 0.581434965133667,
+        "prob_median": 0.581434965133667,
+        "proposal_class_counts": {
+          "tower lighthouse": 1
+        },
+        "water_area_frac_mean": 0.5518638610839843
+      },
+      "high_midband": {
+        "n": 0,
+        "prob_min": null,
+        "prob_max": null,
+        "prob_mean": null,
+        "prob_median": null,
+        "proposal_class_counts": {},
+        "water_area_frac_mean": null
+      }
+    },
+    "dusk_mooring": {
+      "low_midband": {
+        "n": 1,
+        "prob_min": 0.6480244398117065,
+        "prob_max": 0.6480244398117065,
+        "prob_mean": 0.6480244398117065,
+        "prob_median": 0.6480244398117065,
+        "proposal_class_counts": {
+          "building": 1
+        },
+        "water_area_frac_mean": 0.5909095764160156
+      },
+      "high_midband": {
+        "n": 1,
+        "prob_min": 0.7713051438331604,
+        "prob_max": 0.7713051438331604,
+        "prob_mean": 0.7713051438331604,
+        "prob_median": 0.7713051438331604,
+        "proposal_class_counts": {
+          "tugboat": 1
+        },
+        "water_area_frac_mean": 0.5557945251464844
+      }
+    },
+    "dusk_party_glare": {
+      "low_midband": {
+        "n": 2,
+        "prob_min": 0.5757409334182739,
+        "prob_max": 0.6305447220802307,
+        "prob_mean": 0.6031428277492523,
+        "prob_median": 0.6031428277492523,
+        "proposal_class_counts": {
+          "pier bridge": 2
+        },
+        "water_area_frac_mean": 0.5883914947509765
+      },
+      "high_midband": {
+        "n": 1,
+        "prob_min": 0.829257607460022,
+        "prob_max": 0.829257607460022,
+        "prob_mean": 0.829257607460022,
+        "prob_median": 0.829257607460022,
+        "proposal_class_counts": {
+          "pier bridge": 1
+        },
+        "water_area_frac_mean": 0.5846153259277344
+      }
+    },
+    "move_pass_launch": {
+      "low_midband": {
+        "n": 5,
+        "prob_min": 0.5020017623901367,
+        "prob_max": 0.6251856088638306,
+        "prob_mean": 0.5698939800262451,
+        "prob_median": 0.5709415078163147,
+        "proposal_class_counts": {
+          "building": 4,
+          "person": 1
+        },
+        "water_area_frac_mean": 0.4849185180664063
+      },
+      "high_midband": {
+        "n": 0,
+        "prob_min": null,
+        "prob_max": null,
+        "prob_mean": null,
+        "prob_median": null,
+        "proposal_class_counts": {},
+        "water_area_frac_mean": null
+      }
+    },
+    "night_bridge": {
+      "low_midband": {
+        "n": 0,
+        "prob_min": null,
+        "prob_max": null,
+        "prob_mean": null,
+        "prob_median": null,
+        "proposal_class_counts": {},
+        "water_area_frac_mean": null
+      },
+      "high_midband": {
+        "n": 7,
+        "prob_min": 0.7168937921524048,
+        "prob_max": 0.7975706458091736,
+        "prob_mean": 0.7763622743742806,
+        "prob_median": 0.7951205968856812,
+        "proposal_class_counts": {
+          "tugboat": 5,
+          "building": 2
+        },
+        "water_area_frac_mean": 0.5340082441057478
+      }
+    },
+    "night_tanker": {
+      "low_midband": {
+        "n": 7,
+        "prob_min": 0.5022681355476379,
+        "prob_max": 0.5285239815711975,
+        "prob_mean": 0.51552586044584,
+        "prob_median": 0.5171465873718262,
+        "proposal_class_counts": {
+          "building": 7
+        },
+        "water_area_frac_mean": 0.6026841299874443
+      },
+      "high_midband": {
+        "n": 0,
+        "prob_min": null,
+        "prob_max": null,
+        "prob_mean": null,
+        "prob_median": null,
+        "proposal_class_counts": {},
+        "water_area_frac_mean": null
+      }
+    }
+  }
+}

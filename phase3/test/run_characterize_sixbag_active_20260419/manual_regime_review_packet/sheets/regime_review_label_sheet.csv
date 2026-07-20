@@ -1,0 +1,26 @@
+review_id,bag_id,stratum,proposal_class_name,prob_reliable,reviewer_label,reviewer_confidence,reviewer_notes
+DPG_POS_01,dusk_party_glare,packaged_reliable,pier bridge,0.8984156847000122,reliable_useful,,good
+DPG_POS_02,dusk_party_glare,packaged_reliable,pier bridge,1.0,reliable_useful,,good
+DPG_POS_03,dusk_party_glare,packaged_reliable,bridge,1.0,reliable_useful,,good
+DPG_POS_04,dusk_party_glare,packaged_reliable,bridge,1.0,reliable_useful,,good
+NB_HI_01,night_bridge,high_midband,tugboat,0.7927430272102356,ambiguous,,so the glare of the night mades the segmentations incomplete but this is behavior we need to expect and recoginze and a decrease in trust
+NB_HI_02,night_bridge,high_midband,tugboat,0.7945569157600403,ambiguous,,similar to the previosu one we see less things with the detector and the segmenation is cut off in places since its dark at night
+NB_HI_03,night_bridge,high_midband,tugboat,0.7973597645759583,reliable_useful,,This night one is much better the ngiht dosent affect segmentation and the detector can see more features dude to how the light and scene are shown
+NB_HI_04,night_bridge,high_midband,building,0.6938601136207581,reliable_useful,,good 
+NB_HI_05,night_bridge,high_midband,building,0.7392939925193787,reliable_useful,,good segmetnation and enough useful detections
+NB_HI_06,night_bridge,high_midband,building,0.8655567169189453,reliable_useful,,good
+MPL_LOW_01,move_pass_launch,low_midband,building,0.5521439909934998,reliable_useful,,clear labels and segmantion this is almsot a perfect image
+MPL_LOW_02,move_pass_launch,low_midband,person,0.5009422898292542,reliable_useful,,this is good but i see a couple boxes around the boat so fix that and its a good scene
+MPL_LOW_03,move_pass_launch,low_midband,building,0.5694785714149475,reliable_useful,,perfect
+MPL_LOW_04,move_pass_launch,low_midband,person,0.5009498596191406,reliable_useful,,good 2 boxes on the boat but i see the usfuless so this one is great
+MPL_LOW_05,move_pass_launch,low_midband,building,0.5772037506103516,reliable_useful,,perfect
+DB_ROPE_01,dusk_barge,low_score,rope,0.44207534193992615,reliable_useful,,perfect
+DB_ROPE_02,dusk_barge,low_score,rope,0.44755780696868896,reliable_useful,,great image is kind of blurry but we still do good detection and segmetnation
+DB_ROPE_03,dusk_barge,low_score,rope,0.4492102563381195,reliable_useful,,great
+DB_ROPE_04,dusk_barge,low_score,rope,0.45308566093444824,reliable_useful,,great
+NT_ROPE_01,night_tanker,low_score,rope,0.4139236807823181,reliable_useful,,fantastic detection and sefmenation is pretty good hust a bit of watter missed die to light reflection but htis is somthing we need to notice and address and some small drop in trust due to the reflction of lights
+NT_ROPE_02,night_tanker,low_score,rope,0.4186861515045166,reliable_useful,,perfect
+NT_BLD_01,night_tanker,low_score,building,0.43237921595573425,reliable_useful,,perfect
+NT_BLD_02,night_tanker,low_score,building,0.4936167597770691,reliable_useful,,great
+DM_TAIL_01,dusk_mooring,high_midband,tugboat,0.8457538485527039,reliable_useful,,pretty good some boats missed but there are many and we se enought so overall very good
+DM_TAIL_02,dusk_mooring,low_midband,building,0.5958521366119385,reliable_useful,,great

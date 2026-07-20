@@ -1,0 +1,25 @@
+project_root: "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart"
+
+paired_stack_config: "configs/context_ablation/paired_stack_mask2former.yaml"
+
+proposal_paired_manifest: null
+# Same artifact as active default Phase 5 (configs/phase5_reliability_train.yaml).
+label_artifact: "data/labels/reliability_proxy_v2_dino_mask2former.jsonl"
+label_spec_path: "configs/label_spec_reliability_v2.yaml"
+
+val_bags:
+  - night_tanker
+  - move_pass_launch
+
+seed: 42
+batch_size: 32
+epochs: 60
+lr: 0.001
+hidden: 64
+dropout: 0.2
+device: "cpu"
+
+mc_samples: 30
+mc_eval_every_epochs: 10
+
+output_dir: "outputs/phase5_context_ablation/mask2former"

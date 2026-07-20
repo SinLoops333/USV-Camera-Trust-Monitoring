@@ -1,0 +1,45 @@
+# Phase 1 stream-aware trust defaults (edit paths via ROS params).
+# Metric names must match /camera/ai_metrics_schema fields.
+
+streams:
+  segmentation:
+    id: segmentation
+    metrics:
+      - mask_iou_prev
+      - mask_flip_frac
+      - shore_std_ema
+      - water_edge_density
+  detection:
+    id: detection
+    metrics:
+      - boat_best_conf
+      - boat_track_iou_prev
+  runtime_health:
+    id: runtime_health
+    metrics:
+      - frame_dt_ms
+      - mask_ms
+      - yolo_ms
+
+# Uncertainty derived from per-stream bad_mean (same directional badness as legacy engine).
+uncertainty:
+  # mode: bad_mean_raw | one_minus_exp
+  mode: bad_mean_raw
+  k: 2.5
+
+# Confidence from uncertainty (Phase 2 can recalibrate via YAML only).
+confidence:
+  # mode: one_minus_linear | exp_tau
+  mode: one_minus_linear
+  scale: 2.5
+  tau: 1.0
+
+# trust_curve_s = exp(-bad_mean_s / curve_k_stream); then blend with stream confidences.
+stream_curve:
+  use_per_stream_k: false
+  curve_k_by_stream: {}
+  # Fused curve before ML blend: sum_s (w_s * conf_s * trust_curve_s) / sum_s (w_s * conf_s), with eps if denom0 -> 1.0
+  fusion_weights:
+    segmentation: 1.0
+    detection: 1.0
+    runtime_health: 0.6

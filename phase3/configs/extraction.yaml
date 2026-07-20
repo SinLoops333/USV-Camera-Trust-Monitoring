@@ -1,0 +1,24 @@
+# Shared bag → frame extraction defaults
+
+bags_dir: "/home/sinloops/bags/usv/newbags_2021"
+
+# Basename list (.bag added automatically if omitted)
+bags:
+  - dusk_barge.bag
+  - dusk_mooring.bag
+  - dusk_party_glare.bag
+  - move_pass_launch.bag
+  - night_bridge.bag
+  - night_tanker.bag
+
+image_topic: "/center_camera/image_color/compressed"
+
+# First-pass: subsample to keep runs lightweight. stride=1 → all messages.
+stride: 15
+max_frames_per_bag: 40
+
+# Output tree (under this project root if relative)
+out_dir: "data/frames"
+
+# Written by inspect_bags.py
+inspect_report: "reference_notes/bag_inspect_report.json"

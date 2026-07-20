@@ -1,0 +1,12 @@
+2026-04-17T07:07:18+00:00
+canonical_protocol_reference_night_bridge
+
+Exact command (from camera_phase3_restart/scripts):
+  ./run_phase3_bag_eval.sh \
+    --out /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_night_bridge_characterize_reference_20260417/raw \
+    --rate 0.5 --duration 60 --warmup 360 \
+    /home/sinloops/bags/usv/newbags_2021/night_bridge.bag
+
+Defaults: protocol characterize (no flag), paired_stack configs/paired_stack.yaml, no --max-rate-hz (effective 1.0 Hz).
+
+Prior diagnostic on same host: --warmup 300 produced 33 scored events; launch.log showed models ready ~368s after producer subscribe — see protocol_reference_manifest.json warmup_note.

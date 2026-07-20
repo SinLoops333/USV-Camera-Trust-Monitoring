@@ -1,0 +1,28 @@
+{
+  "schema_version": "phase3_per_bag_summary_v2",
+  "source_events_jsonl": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_cleanup_ab_night_bridge_20260416/dusk_mooring_before_cleanup/events.jsonl",
+  "total_events": 15,
+  "dual_threshold_reporting": {
+    "packaged_threshold_role": "actual runtime decision policy (matches events.reliable)",
+    "characterization_threshold": 0.5,
+    "characterization_role": "analysis/reporting only; not used by live reliability node"
+  },
+  "bags": {
+    "dusk_mooring": {
+      "n_scored_events": 15,
+      "mean_prob_reliable": 0.4845768630504608,
+      "median_prob_reliable": 0.46691277623176575,
+      "fraction_reliable": 0.0,
+      "decision_threshold": 0.8823032379150391,
+      "run_id": "run_interactfeat_v20_20260416",
+      "mean_event_interval_wall_s": 6.46511025088174,
+      "median_event_interval_wall_s": 5.0041385889053345,
+      "packaged_threshold": 0.8823032379150391,
+      "packaged_n_reliable": 0,
+      "packaged_fraction_reliable": 0.0,
+      "characterization_threshold": 0.5,
+      "characterization_n_reliable": 1,
+      "characterization_fraction_reliable": 0.06666666666666667
+    }
+  }
+}

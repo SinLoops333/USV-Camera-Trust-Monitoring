@@ -1,0 +1,14 @@
+<launch>
+
+  <!--arg default="true" name="gui"/>
+  <arg default="$(find 4WD_description)/launch/camera.rviz" name="rvizconfig"/>
+    <node args="-d $(arg rvizconfig)" name="rviz" pkg="rviz" required="true" type="rviz"/-->
+  
+  
+  <include file="$(find realsense2_camera)/launch/opensource_tracking.launch">
+  </include>
+  
+
+   
+</launch>
+

@@ -1,0 +1,315 @@
+WARNING: Package name "4WD_description" does not follow the naming conventions. It should start with a lower case letter and only contain lower case letters, digits, underscores, and dashes.
+/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/training/reliability_operating_point.py:69: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ck = torch.load(checkpoint_path, map_location=device)
+[phase3_reliability] PackagedReliabilityRuntime startup
+  operating_point: /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/configs/active_reliability_operating_point.json
+  checkpoint: /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/phase5_reliability/run_interactfeat_v20_20260416/checkpoint_best_pr_auc.pt
+  packaged_checkpoint_selection_criterion: max_val_pr_auc
+  checkpoint_file.selection: max_val_pr_auc
+  threshold_criterion: max_min_precision_recall
+  decision_threshold: 0.8823032379150391
+  run_id: run_interactfeat_v20_20260416
+[INFO] [1776382177.539737]: [phase3_live] subscribing CompressedImage: /center_camera/image_color/compressed
+[INFO] [1776382177.540736]: [phase3_live] phase3_project_root=/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart
+[INFO] [1776382177.541363]: [phase3_live] paired_stack=/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/configs/paired_stack.yaml
+[INFO] [1776382177.541880]: [phase3_live] stack proposal=grounding_dino context=mask2former_swin_tiny_ade (models load on first frame)
+[INFO] [1776382177.542388]: [phase3_live] runtime_root=/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime expand_ratio=1.350
+[INFO] [1776382177.542895]: [phase3_live] publish topic=/camera/phase3/aligned_record_path policy=best max_rate_hz=0.200
+[INFO] [1776382478.215406]: [phase3_live] loading proposal/context models (one-time, may take a while)...
+/home/sinloops/.local/lib/python3.8/site-packages/torch/utils/cpp_extension.py:1965: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+[INFO] [1776382484.444005]: [phase3_live] models ready: proposal=grounding_dino context=mask2former_swin_tiny_ade
+[INFO] [1776382485.279179]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456532.035781_000001_p000.json (infer 0.83s, score=0.421)
+[INFO] [1776382485.602593]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456534.287550_000002_p000.json (infer 0.31s, score=0.475)
+[INFO] [1776382490.710909]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456538.123172_000003_p000.json (infer 0.33s, score=0.427)
+[INFO] [1776382495.721320]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456540.624977_000004_p000.json (infer 0.34s, score=0.413)
+[INFO] [1776382500.708144]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456543.126617_000005_p000.json (infer 0.32s, score=0.402)
+[INFO] [1776382505.718507]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456545.628142_000006_p000.json (infer 0.33s, score=0.412)
+[INFO] [1776382510.718873]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456548.129789_000007_p000.json (infer 0.33s, score=0.440)
+[INFO] [1776382515.718959]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456550.631428_000008_p000.json (infer 0.32s, score=0.475)
+[INFO] [1776382520.726386]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456553.133095_000009_p000.json (infer 0.33s, score=0.455)
+[INFO] [1776382525.776661]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456555.634767_000010_p000.json (infer 0.33s, score=0.439)
+[INFO] [1776382530.969759]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456558.219892_000011_p000.json (infer 0.34s, score=0.470)
+[INFO] [1776382536.108018]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456560.805246_000012_p000.json (infer 0.34s, score=0.500)
+[INFO] [1776382541.239157]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456563.389930_000013_p000.json (infer 0.32s, score=0.499)
+[INFO] [1776382546.246855]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456565.891591_000014_p000.json (infer 0.33s, score=0.469)
+[INFO] [1776382551.247870]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456568.393204_000015_p000.json (infer 0.33s, score=0.429)
+[INFO] [1776382556.253390]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456570.894935_000016_p000.json (infer 0.33s, score=0.400)
+[INFO] [1776382561.266489]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456573.396528_000017_p000.json (infer 0.34s, score=0.492)
+[INFO] [1776382566.260528]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456575.898124_000018_p000.json (infer 0.33s, score=0.443)
+[INFO] [1776382571.270054]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456578.399797_000019_p000.json (infer 0.33s, score=0.417)
+[INFO] [1776382576.270842]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456580.901455_000020_p000.json (infer 0.33s, score=0.477)
+[INFO] [1776382581.277421]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456583.403090_000021_p000.json (infer 0.34s, score=0.420)
+[INFO] [1776382586.288264]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456585.904798_000022_p000.json (infer 0.34s, score=0.425)
+[INFO] [1776382591.291299]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456588.406395_000023_p000.json (infer 0.34s, score=0.506)
+[INFO] [1776382596.281971]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635456590.908056_000024_p000.json (infer 0.33s, score=0.470)
+[INFO] [1776382601.365815]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635457202.062337_000025_p000.json (infer 0.34s, score=0.486)
+[INFO] [1776382606.498886]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635457204.647205_000026_p000.json (infer 0.33s, score=0.489)
+[INFO] [1776382611.507523]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635457207.148866_000027_p000.json (infer 0.34s, score=0.440)
+[INFO] [1776382616.501003]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635457209.650515_000028_p000.json (infer 0.32s, score=0.408)
+[INFO] [1776382621.504022]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635457212.152136_000029_p000.json (infer 0.33s, score=0.407)
+[INFO] [1776382626.507653]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635457214.653864_000030_p000.json (infer 0.32s, score=0.392)
+[INFO] [1776382631.516457]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635457217.155511_000031_p000.json (infer 0.33s, score=0.376)
+[INFO] [1776382636.516584]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635457219.657166_000032_p000.json (infer 0.33s, score=0.485)
+[INFO] [1776382641.521984]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635457222.158831_000033_p000.json (infer 0.33s, score=0.559)
+[INFO] [1776382646.699393]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635457224.743939_000034_p000.json (infer 0.33s, score=0.461)
+[INFO] [1776382651.700858]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635457227.245545_000035_p000.json (infer 0.33s, score=0.447)
+[INFO] [1776382656.705467]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635457229.747215_000036_p000.json (infer 0.33s, score=0.529)
+[INFO] [1776382661.699508]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635457232.248856_000037_p000.json (infer 0.32s, score=0.559)
+[INFO] [1776382666.710239]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635457234.750542_000038_p000.json (infer 0.33s, score=0.628)
+[INFO] [1776382671.715105]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635457237.252244_000039_p000.json (infer 0.33s, score=0.611)
+[INFO] [1776382676.883775]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635457239.837217_000040_p000.json (infer 0.33s, score=0.595)
+[INFO] [1776382681.888907]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635457242.339108_000041_p000.json (infer 0.32s, score=0.541)
+[INFO] [1776382687.052020]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635457244.923886_000042_p000.json (infer 0.33s, score=0.464)
+[INFO] [1776382692.052752]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635457247.425513_000043_p000.json (infer 0.33s, score=0.520)
+[INFO] [1776382697.060018]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635457249.927149_000044_p000.json (infer 0.33s, score=0.523)
+[INFO] [1776382704.522181]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458466.064475_000045_p000.json (infer 0.34s, score=0.481)
+[INFO] [1776382709.698120]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458468.649616_000046_p000.json (infer 0.33s, score=0.488)
+[INFO] [1776382714.866309]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458471.234677_000047_p000.json (infer 0.34s, score=0.478)
+[INFO] [1776382720.013509]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458473.819523_000048_p000.json (infer 0.33s, score=0.462)
+[INFO] [1776382725.024568]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458476.321224_000049_p000.json (infer 0.34s, score=0.465)
+[INFO] [1776382730.022364]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458478.822816_000050_p000.json (infer 0.33s, score=0.464)
+[INFO] [1776382735.026526]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458481.324470_000051_p000.json (infer 0.33s, score=0.448)
+[INFO] [1776382740.033776]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458483.826133_000052_p000.json (infer 0.33s, score=0.444)
+[INFO] [1776382745.212363]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458486.411389_000053_p000.json (infer 0.33s, score=0.445)
+[INFO] [1776382750.389061]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458488.996509_000054_p000.json (infer 0.34s, score=0.445)
+[INFO] [1776382755.543786]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458491.581235_000055_p000.json (infer 0.33s, score=0.469)
+[INFO] [1776382760.557750]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458494.082899_000056_p000.json (infer 0.34s, score=0.449)
+[INFO] [1776382765.711505]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458496.667960_000057_p000.json (infer 0.33s, score=0.458)
+[INFO] [1776382770.720170]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458499.169646_000058_p000.json (infer 0.33s, score=0.488)
+[INFO] [1776382775.888422]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458501.754656_000059_p000.json (infer 0.33s, score=0.469)
+[INFO] [1776382780.894316]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458504.256342_000060_p000.json (infer 0.33s, score=0.472)
+[INFO] [1776382785.884180]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458506.757995_000061_p000.json (infer 0.32s, score=0.474)
+[INFO] [1776382790.896240]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458509.259685_000062_p000.json (infer 0.33s, score=0.454)
+[INFO] [1776382795.911950]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458511.761470_000063_p000.json (infer 0.33s, score=0.444)
+[INFO] [1776382801.063719]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458514.346300_000064_p000.json (infer 0.33s, score=0.589)
+[INFO] [1776382806.078888]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458516.847946_000065_p000.json (infer 0.34s, score=0.573)
+[INFO] [1776382811.081196]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458519.349572_000066_p000.json (infer 0.34s, score=0.608)
+[INFO] [1776382816.074306]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458521.851299_000067_p000.json (infer 0.33s, score=0.570)
+[INFO] [1776382821.080611]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635458524.352898_000068_p000.json (infer 0.33s, score=0.534)
+[INFO] [1776382827.399188]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682922.037088_000069_p000.json (infer 0.33s, score=0.435)
+[INFO] [1776382832.563168]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682924.622141_000070_p000.json (infer 0.33s, score=0.421)
+[INFO] [1776382837.567989]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682927.123815_000071_p000.json (infer 0.33s, score=0.423)
+[INFO] [1776382842.561885]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682929.625500_000072_p000.json (infer 0.32s, score=0.406)
+[INFO] [1776382847.575681]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682932.127193_000073_p000.json (infer 0.33s, score=0.483)
+[INFO] [1776382852.574684]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682934.628870_000074_p000.json (infer 0.33s, score=0.466)
+[INFO] [1776382857.578892]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682937.130562_000075_p000.json (infer 0.33s, score=0.468)
+[INFO] [1776382862.573424]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682939.632222_000076_p000.json (infer 0.32s, score=0.470)
+[INFO] [1776382867.585635]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682942.133860_000077_p000.json (infer 0.33s, score=0.466)
+[INFO] [1776382872.577760]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682944.635524_000078_p000.json (infer 0.32s, score=0.483)
+[INFO] [1776382877.591864]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682947.137147_000079_p000.json (infer 0.33s, score=0.505)
+[INFO] [1776382882.591958]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682949.638858_000080_p000.json (infer 0.33s, score=0.494)
+[INFO] [1776382887.605921]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682952.140498_000081_p000.json (infer 0.34s, score=0.474)
+[INFO] [1776382892.604968]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682954.642161_000082_p000.json (infer 0.33s, score=0.492)
+[INFO] [1776382897.606202]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682957.143835_000083_p000.json (infer 0.33s, score=0.488)
+[INFO] [1776382902.626878]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682959.645498_000084_p000.json (infer 0.35s, score=0.442)
+[INFO] [1776382907.612404]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682962.147188_000085_p000.json (infer 0.33s, score=0.456)
+[INFO] [1776382912.614534]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682964.648858_000086_p000.json (infer 0.33s, score=0.497)
+[INFO] [1776382917.622010]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682967.150538_000087_p000.json (infer 0.33s, score=0.461)
+[INFO] [1776382922.622082]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682969.652215_000088_p000.json (infer 0.33s, score=0.549)
+[INFO] [1776382927.621561]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682972.153848_000089_p000.json (infer 0.32s, score=0.642)
+[INFO] [1776382932.623481]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682974.655532_000090_p000.json (infer 0.32s, score=0.710)
+[INFO] [1776382937.630045]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682977.157201_000091_p000.json (infer 0.33s, score=0.775)
+[INFO] [1776382942.645655]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1604682979.658906_000092_p000.json (infer 0.34s, score=0.594)
+[INFO] [1776382950.358796]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461081.042662_000093_p000.json (infer 0.34s, score=0.556)
+[INFO] [1776382955.506253]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461083.627538_000094_p000.json (infer 0.32s, score=0.590)
+[INFO] [1776382960.668481]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461086.212676_000095_p000.json (infer 0.32s, score=0.569)
+[INFO] [1776382965.678248]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461088.714743_000096_p000.json (infer 0.32s, score=0.599)
+[INFO] [1776382970.841070]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461091.299287_000097_p000.json (infer 0.32s, score=0.576)
+[INFO] [1776382975.844245]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461093.800953_000098_p000.json (infer 0.32s, score=0.548)
+[INFO] [1776382980.846541]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461096.302593_000099_p000.json (infer 0.32s, score=0.584)
+[INFO] [1776382986.014375]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461098.887631_000100_p000.json (infer 0.32s, score=0.582)
+[INFO] [1776382991.013996]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461101.389303_000101_p000.json (infer 0.31s, score=0.586)
+[INFO] [1776382996.018058]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461103.890941_000102_p000.json (infer 0.32s, score=0.602)
+[INFO] [1776383001.021316]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461106.392648_000103_p000.json (infer 0.31s, score=0.513)
+[INFO] [1776383006.036280]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461108.894270_000104_p000.json (infer 0.31s, score=0.566)
+[INFO] [1776383011.209084]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461111.479338_000105_p000.json (infer 0.32s, score=0.416)
+[INFO] [1776382177.581769]: [phase3_bag_eval] logging to /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_20260416/raw/events.jsonl
+[INFO] [1776382485.283940]: [phase3_bag_eval] event bag=dusk_barge prob=0.4471 reliable=False
+[INFO] [1776382490.714332]: [phase3_bag_eval] event bag=dusk_barge prob=0.4824 reliable=False
+[INFO] [1776382510.722388]: [phase3_bag_eval] event bag=dusk_barge prob=0.4707 reliable=False
+[INFO] [1776382520.729943]: [phase3_bag_eval] event bag=dusk_barge prob=0.4486 reliable=False
+[INFO] [1776382530.973429]: [phase3_bag_eval] event bag=dusk_barge prob=0.4460 reliable=False
+[INFO] [1776382546.250781]: [phase3_bag_eval] event bag=dusk_barge prob=0.4463 reliable=False
+[INFO] [1776382551.251126]: [phase3_bag_eval] event bag=dusk_barge prob=0.4511 reliable=False
+[INFO] [1776382566.263489]: [phase3_bag_eval] event bag=dusk_barge prob=0.4497 reliable=False
+[INFO] [1776382571.273201]: [phase3_bag_eval] event bag=dusk_barge prob=0.4489 reliable=False
+[INFO] [1776382576.273896]: [phase3_bag_eval] event bag=dusk_barge prob=0.4479 reliable=False
+[INFO] [1776382581.280533]: [phase3_bag_eval] event bag=dusk_barge prob=0.4245 reliable=False
+[INFO] [1776382586.291331]: [phase3_bag_eval] event bag=dusk_barge prob=0.5814 reliable=False
+[INFO] [1776382591.294599]: [phase3_bag_eval] event bag=dusk_barge prob=0.4483 reliable=False
+[INFO] [1776382596.285086]: [phase3_bag_eval] event bag=dusk_barge prob=0.4869 reliable=False
+[INFO] [1776382601.369034]: [phase3_bag_eval] event bag=dusk_mooring prob=0.4684 reliable=False
+[INFO] [1776382611.510592]: [phase3_bag_eval] event bag=dusk_mooring prob=0.4655 reliable=False
+[INFO] [1776382626.510845]: [phase3_bag_eval] event bag=dusk_mooring prob=0.7713 reliable=False
+[INFO] [1776382631.519379]: [phase3_bag_eval] event bag=dusk_mooring prob=0.4667 reliable=False
+[INFO] [1776382646.702527]: [phase3_bag_eval] event bag=dusk_mooring prob=0.6480 reliable=False
+[INFO] [1776382661.702584]: [phase3_bag_eval] event bag=dusk_mooring prob=0.4691 reliable=False
+[INFO] [1776382671.718097]: [phase3_bag_eval] event bag=dusk_mooring prob=0.4661 reliable=False
+[INFO] [1776382676.886840]: [phase3_bag_eval] event bag=dusk_mooring prob=0.4682 reliable=False
+[INFO] [1776382681.892041]: [phase3_bag_eval] event bag=dusk_mooring prob=0.4672 reliable=False
+[INFO] [1776382692.055774]: [phase3_bag_eval] event bag=dusk_mooring prob=0.4638 reliable=False
+[INFO] [1776382709.701070]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776382714.869263]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776382720.016513]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776382745.215410]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776382755.546709]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776382765.714361]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776382770.722905]: [phase3_bag_eval] event bag=dusk_party_glare prob=0.5757 reliable=False
+[INFO] [1776382775.891099]: [phase3_bag_eval] event bag=dusk_party_glare prob=0.6305 reliable=False
+[INFO] [1776382780.897039]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776382785.886705]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776382806.081897]: [phase3_bag_eval] event bag=dusk_party_glare prob=0.8293 reliable=False
+[INFO] [1776382811.084071]: [phase3_bag_eval] event bag=dusk_party_glare prob=0.8862 reliable=True
+[INFO] [1776382816.076885]: [phase3_bag_eval] event bag=dusk_party_glare prob=1.0000 reliable=True
+[INFO] [1776382837.570101]: [phase3_bag_eval] event bag=move_pass_launch prob=0.4918 reliable=False
+[INFO] [1776382847.579322]: [phase3_bag_eval] event bag=move_pass_launch prob=0.5543 reliable=False
+[INFO] [1776382872.580644]: [phase3_bag_eval] event bag=move_pass_launch prob=0.4906 reliable=False
+[INFO] [1776382877.595048]: [phase3_bag_eval] event bag=move_pass_launch prob=0.4891 reliable=False
+[INFO] [1776382887.609218]: [phase3_bag_eval] event bag=move_pass_launch prob=0.6252 reliable=False
+[INFO] [1776382892.608126]: [phase3_bag_eval] event bag=move_pass_launch prob=0.4890 reliable=False
+[INFO] [1776382907.615502]: [phase3_bag_eval] event bag=move_pass_launch prob=0.5709 reliable=False
+[INFO] [1776382912.617729]: [phase3_bag_eval] event bag=move_pass_launch prob=0.4902 reliable=False
+[INFO] [1776382917.625347]: [phase3_bag_eval] event bag=move_pass_launch prob=0.5970 reliable=False
+[INFO] [1776382922.625470]: [phase3_bag_eval] event bag=move_pass_launch prob=0.5020 reliable=False
+[INFO] [1776382937.633559]: [phase3_bag_eval] event bag=move_pass_launch prob=0.4544 reliable=False
+[INFO] [1776382942.649038]: [phase3_bag_eval] event bag=move_pass_launch prob=0.4871 reliable=False
+[INFO] [1776382955.508879]: [phase3_bag_eval] event bag=night_bridge prob=0.0000 reliable=False
+[INFO] [1776382960.671076]: [phase3_bag_eval] event bag=night_bridge prob=0.0000 reliable=False
+[INFO] [1776382965.680854]: [phase3_bag_eval] event bag=night_bridge prob=0.0000 reliable=False
+[INFO] [1776382970.843698]: [phase3_bag_eval] event bag=night_bridge prob=0.0000 reliable=False
+[INFO] [1776382975.846825]: [phase3_bag_eval] event bag=night_bridge prob=0.0000 reliable=False
+[INFO] [1776382980.849580]: [phase3_bag_eval] event bag=night_bridge prob=0.0000 reliable=False
+[INFO] [1776382986.017921]: [phase3_bag_eval] event bag=night_bridge prob=0.0000 reliable=False
+[INFO] [1776382991.017333]: [phase3_bag_eval] event bag=night_bridge prob=0.0000 reliable=False
+[INFO] [1776382996.021054]: [phase3_bag_eval] event bag=night_bridge prob=1.0000 reliable=True
+[INFO] [1776383001.024326]: [phase3_bag_eval] event bag=night_bridge prob=1.0000 reliable=True
+[INFO] [1776383006.038821]: [phase3_bag_eval] event bag=night_bridge prob=0.9999 reliable=True
+[INFO] [1776383011.212183]: [phase3_bag_eval] event bag=night_bridge prob=1.0000 reliable=True
+[INFO] [1776383016.379619]: [phase3_bag_eval] event bag=night_bridge prob=1.0000 reliable=True
+[INFO] [1776383021.384975]: [phase3_bag_eval] event bag=night_bridge prob=0.7976 reliable=False
+[INFO] [1776383026.384390]: [phase3_bag_eval] event bag=night_bridge prob=0.7961 reliable=False
+[INFO] [1776383031.381944]: [phase3_bag_eval] event bag=night_bridge prob=0.9962 reliable=True
+[INFO] [1776383036.401373]: [phase3_bag_eval] event bag=night_bridge prob=0.7963 reliable=False
+[INFO] [1776383041.384281]: [phase3_bag_eval] event bag=night_bridge prob=0.7393 reliable=False
+[INFO] [1776383046.392307]: [phase3_bag_eval] event bag=night_bridge prob=0.7169 reliable=False
+[INFO] [1776383051.404372]: [phase3_bag_eval] event bag=night_bridge prob=0.7933 reliable=False
+[INFO] [1776383056.570976]: [phase3_bag_eval] event bag=night_bridge prob=0.4502 reliable=False
+[INFO] [1776383061.736142]: [phase3_bag_eval] event bag=night_bridge prob=0.7951 reliable=False
+[INFO] [1776383066.750271]: [phase3_bag_eval] event bag=night_bridge prob=0.4258 reliable=False
+[INFO] [1776383073.329478]: [phase3_bag_eval] event bag=night_tanker prob=0.5023 reliable=False
+[INFO] [1776383078.473474]: [phase3_bag_eval] event bag=night_tanker prob=0.5060 reliable=False
+[INFO] [1776383083.641326]: [phase3_bag_eval] event bag=night_tanker prob=0.5082 reliable=False
+[INFO] [1776383088.636647]: [phase3_bag_eval] event bag=night_tanker prob=0.5171 reliable=False
+[INFO] [1776383093.641323]: [phase3_bag_eval] event bag=night_tanker prob=0.5202 reliable=False
+[INFO] [1776383103.817288]: [phase3_bag_eval] event bag=night_tanker prob=0.4893 reliable=False
+[INFO] [1776383108.814693]: [phase3_bag_eval] event bag=night_tanker prob=0.5285 reliable=False
+[INFO] [1776383113.988819]: [phase3_bag_eval] event bag=night_tanker prob=0.5263 reliable=False
+[INFO] [1776383119.163769]: [phase3_bag_eval] event bag=night_tanker prob=0.4133 reliable=False
+[INFO] [1776383129.168311]: [phase3_bag_eval] event bag=night_tanker prob=0.4132 reliable=False
+[INFO] [1776383139.174471]: [phase3_bag_eval] event bag=night_tanker prob=0.4157 reliable=False
+[INFO] [1776383144.181401]: [phase3_bag_eval] event bag=night_tanker prob=0.4152 reliable=False
+[INFO] [1776383159.179983]: [phase3_bag_eval] event bag=night_tanker prob=0.4177 reliable=False
+[INFO] [1776383164.183351]: [phase3_bag_eval] event bag=night_tanker prob=0.4172 reliable=False
+[INFO] [1776383174.192063]: [phase3_bag_eval] event bag=night_tanker prob=0.4160 reliable=False
+[INFO] [1776383179.194537]: [phase3_bag_eval] event bag=night_tanker prob=0.4185 reliable=False
+[INFO] [1776383184.203480]: [phase3_bag_eval] event bag=night_tanker prob=0.4160 reliable=False
+[INFO] [1776383189.217806]: [phase3_bag_eval] event bag=night_tanker prob=0.4151 reliable=False
+[INFO] [1776382178.482455]: [phase3_reliability] === packaged policy (see also stderr banner) ===
+[INFO] [1776382178.483870]: [phase3_reliability] operating_point: /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/configs/active_reliability_operating_point.json
+[INFO] [1776382178.484947]: [phase3_reliability] checkpoint: /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/phase5_reliability/run_interactfeat_v20_20260416/checkpoint_best_pr_auc.pt
+[INFO] [1776382178.485808]: [phase3_reliability] packaged_checkpoint_selection_criterion: max_val_pr_auc
+[INFO] [1776382178.486642]: [phase3_reliability] checkpoint_file.selection: max_val_pr_auc
+[INFO] [1776382178.487755]: [phase3_reliability] threshold_criterion: max_min_precision_recall
+[INFO] [1776382178.488724]: [phase3_reliability] decision_threshold: 0.8823032379150391
+[INFO] [1776382178.489832]: [phase3_reliability] run_id: run_interactfeat_v20_20260416
+[INFO] [1776382178.495056]: [phase3_reliability] subscribed: /camera/phase3/aligned_record_path
+/home/sinloops/.local/lib/python3.8/site-packages/transformers/utils/deprecation.py:165: UserWarning: The following named arguments are not valid for `Mask2FormerImageProcessor.__init__` and were ignored: '_max_size'
+  return func(*args, **kwargs)
+[INFO] [1776383016.376682]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461114.064346_000106_p000.json (infer 0.32s, score=0.495)
+[INFO] [1776383021.382071]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461116.565940_000107_p000.json (infer 0.33s, score=0.445)
+[INFO] [1776383026.381354]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461119.067714_000108_p000.json (infer 0.32s, score=0.433)
+[INFO] [1776383031.378956]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461121.569297_000109_p000.json (infer 0.32s, score=0.436)
+[INFO] [1776383036.398388]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461124.070934_000110_p000.json (infer 0.33s, score=0.464)
+[INFO] [1776383041.381273]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461126.572561_000111_p000.json (infer 0.31s, score=0.444)
+[INFO] [1776383046.389233]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461129.074196_000112_p000.json (infer 0.31s, score=0.404)
+[INFO] [1776383051.401310]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461131.575912_000113_p000.json (infer 0.32s, score=0.410)
+[INFO] [1776383056.567868]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461134.160943_000114_p000.json (infer 0.31s, score=0.389)
+[INFO] [1776383061.733294]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461136.746232_000115_p000.json (infer 0.32s, score=0.409)
+[INFO] [1776383066.747373]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635461139.247777_000116_p000.json (infer 0.33s, score=0.451)
+[INFO] [1776383073.326858]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459171.030617_000117_p000.json (infer 0.33s, score=0.437)
+[INFO] [1776383078.470328]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459173.615519_000118_p000.json (infer 0.32s, score=0.420)
+[INFO] [1776383083.638270]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459176.200496_000119_p000.json (infer 0.33s, score=0.388)
+[INFO] [1776383088.633365]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459178.702126_000120_p000.json (infer 0.32s, score=0.434)
+[INFO] [1776383093.638042]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459181.203758_000121_p000.json (infer 0.32s, score=0.422)
+[INFO] [1776383098.652370]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459183.705505_000122_p000.json (infer 0.33s, score=0.453)
+[INFO] [1776383103.814048]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459186.290457_000123_p000.json (infer 0.33s, score=0.545)
+[INFO] [1776383108.811448]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459188.792178_000124_p000.json (infer 0.31s, score=0.477)
+[INFO] [1776383113.985573]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459191.377177_000125_p000.json (infer 0.32s, score=0.385)
+[INFO] [1776383119.160414]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459193.962185_000126_p000.json (infer 0.33s, score=0.456)
+[INFO] [1776383124.161225]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459196.463814_000127_p000.json (infer 0.32s, score=0.429)
+[INFO] [1776383129.165068]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459198.965586_000128_p000.json (infer 0.33s, score=0.468)
+[INFO] [1776383134.170657]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459201.467281_000129_p000.json (infer 0.33s, score=0.401)
+[INFO] [1776383139.171127]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459203.968790_000130_p000.json (infer 0.32s, score=0.461)
+[INFO] [1776383144.178073]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459206.470497_000131_p000.json (infer 0.33s, score=0.458)
+[INFO] [1776383149.172607]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459208.972205_000132_p000.json (infer 0.32s, score=0.471)
+[INFO] [1776383154.174644]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459211.473938_000133_p000.json (infer 0.32s, score=0.391)
+[INFO] [1776383159.176630]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459213.975528_000134_p000.json (infer 0.32s, score=0.464)
+[INFO] [1776383164.179954]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459216.477072_000135_p000.json (infer 0.32s, score=0.434)
+[INFO] [1776383169.184685]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459218.978734_000136_p000.json (infer 0.32s, score=0.463)
+[INFO] [1776383174.188913]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459221.480383_000137_p000.json (infer 0.32s, score=0.482)
+[INFO] [1776383179.191234]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459223.982018_000138_p000.json (infer 0.32s, score=0.457)
+[INFO] [1776383184.200271]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459226.483829_000139_p000.json (infer 0.32s, score=0.497)
+[INFO] [1776383189.214628]: [phase3_live] published /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/ros_live_runtime/aligned/live_1635459228.985358_000140_p000.json (infer 0.33s, score=0.429)
+WARNING: Package name "4WD_description" does not follow the naming conventions. It should start with a lower case letter and only contain lower case letters, digits, underscores, and dashes.
+WARNING: Package name "4WD_description" does not follow the naming conventions. It should start with a lower case letter and only contain lower case letters, digits, underscores, and dashes.
+... logging to /home/sinloops/.ros/log/204cd48c-39ec-11f1-ac24-c568c9764199/roslaunch-mo-pc-2015152.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/sinloops/catkin_ws/src/4WD_description/launch/camera_phase3_bag_eval_session.launch
+[1mstarted roslaunch server http://mo-pc:42831/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /camera_phase3_bag_eval_collector/output_dir: /home/sinloops/ca...
+ * /camera_phase3_bag_eval_collector/phase3_project_root: /home/sinloops/ca...
+ * /camera_phase3_live_aligned_producer_node/aligned_record_path_topic: /camera/phase3/al...
+ * /camera_phase3_live_aligned_producer_node/image_topic: /center_camera/im...
+ * /camera_phase3_live_aligned_producer_node/image_transport: compressed
+ * /camera_phase3_live_aligned_producer_node/inference_device: 
+ * /camera_phase3_live_aligned_producer_node/live_bag_id: bag_eval_session
+ * /camera_phase3_live_aligned_producer_node/max_rate_hz: 0.2
+ * /camera_phase3_live_aligned_producer_node/paired_stack_yaml: configs/paired_st...
+ * /camera_phase3_live_aligned_producer_node/phase3_project_root: /home/sinloops/ca...
+ * /camera_phase3_live_aligned_producer_node/proposal_policy: best
+ * /camera_phase3_live_aligned_producer_node/save_context_patches: False
+ * /camera_phase3_reliability_node/aligned_record_path_topic: /camera/phase3/al...
+ * /camera_phase3_reliability_node/device: cpu
+ * /camera_phase3_reliability_node/operating_point: 
+ * /camera_phase3_reliability_node/phase3_project_root: /home/sinloops/ca...
+ * /camera_phase3_reliability_node/prob_topic: /camera/phase3/pr...
+ * /camera_phase3_reliability_node/reliable_topic: /camera/phase3/re...
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    camera_phase3_bag_eval_collector (4WD_description/camera_phase3_bag_eval_collector_node.py)
+    camera_phase3_live_aligned_producer_node (4WD_description/camera_phase3_live_aligned_producer_node.py)
+    camera_phase3_reliability_node (4WD_description/camera_phase3_reliability_node.py)
+
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/home/sinloops/catkin_ws/src/4WD_description/launch/camera_phase3_bag_eval_session.launch http://localhost:11311
+[1mprocess[camera_phase3_reliability_node-1]: started with pid [2015218][0m
+[1mprocess[camera_phase3_live_aligned_producer_node-2]: started with pid [2015266][0m
+[1mprocess[camera_phase3_bag_eval_collector-3]: started with pid [2015317][0m
+[camera_phase3_bag_eval_collector-3] killing on exit
+[camera_phase3_live_aligned_producer_node-2] killing on exit
+[camera_phase3_reliability_node-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

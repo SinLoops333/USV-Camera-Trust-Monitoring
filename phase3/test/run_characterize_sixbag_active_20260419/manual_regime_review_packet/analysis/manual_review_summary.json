@@ -1,0 +1,265 @@
+{
+  "schema_version": "phase3_manual_regime_review_summary_v1",
+  "n_reviewed": 25,
+  "packaged_threshold": 0.8823032379150391,
+  "overall_label_counts": {
+    "reliable_useful": 23,
+    "ambiguous": 2
+  },
+  "by_regime_prefix": {
+    "DB_ROPE": {
+      "reliable_useful": 4
+    },
+    "DM_TAIL": {
+      "reliable_useful": 2
+    },
+    "DPG_POS": {
+      "reliable_useful": 4
+    },
+    "MPL_LOW": {
+      "reliable_useful": 5
+    },
+    "NB_HI": {
+      "ambiguous": 2,
+      "reliable_useful": 4
+    },
+    "NT_BLD": {
+      "reliable_useful": 2
+    },
+    "NT_ROPE": {
+      "reliable_useful": 2
+    }
+  },
+  "by_stratum": {
+    "high_midband": {
+      "ambiguous": 2,
+      "reliable_useful": 5
+    },
+    "low_midband": {
+      "reliable_useful": 6
+    },
+    "low_score": {
+      "reliable_useful": 8
+    },
+    "packaged_reliable": {
+      "reliable_useful": 4
+    }
+  },
+  "by_bag": {
+    "dusk_barge": {
+      "reliable_useful": 4
+    },
+    "dusk_mooring": {
+      "reliable_useful": 2
+    },
+    "dusk_party_glare": {
+      "reliable_useful": 4
+    },
+    "move_pass_launch": {
+      "reliable_useful": 5
+    },
+    "night_bridge": {
+      "ambiguous": 2,
+      "reliable_useful": 4
+    },
+    "night_tanker": {
+      "reliable_useful": 4
+    }
+  },
+  "by_class": {
+    "bridge": {
+      "reliable_useful": 2
+    },
+    "building": {
+      "reliable_useful": 9
+    },
+    "person": {
+      "reliable_useful": 2
+    },
+    "pier bridge": {
+      "reliable_useful": 2
+    },
+    "rope": {
+      "reliable_useful": 6
+    },
+    "tugboat": {
+      "ambiguous": 2,
+      "reliable_useful": 2
+    }
+  },
+  "human_reliable_useful_rate_by_score_stratum": {
+    "packaged_reliable": {
+      "reliable_useful": 4,
+      "n": 4
+    },
+    "high_midband": {
+      "reliable_useful": 5,
+      "n": 7
+    },
+    "low_midband": {
+      "reliable_useful": 6,
+      "n": 6
+    },
+    "low_score": {
+      "reliable_useful": 8,
+      "n": 8
+    }
+  },
+  "human_reliable_useful_but_packaged_runtime_unreliable": {
+    "count": 19,
+    "rows": [
+      {
+        "review_id": "NB_HI_03",
+        "bag_id": "night_bridge",
+        "stratum": "high_midband",
+        "prob_reliable": 0.7973597645759583,
+        "proposal_class_name": "tugboat",
+        "reviewer_label": "reliable_useful"
+      },
+      {
+        "review_id": "NB_HI_04",
+        "bag_id": "night_bridge",
+        "stratum": "high_midband",
+        "prob_reliable": 0.6938601136207581,
+        "proposal_class_name": "building",
+        "reviewer_label": "reliable_useful"
+      },
+      {
+        "review_id": "NB_HI_05",
+        "bag_id": "night_bridge",
+        "stratum": "high_midband",
+        "prob_reliable": 0.7392939925193787,
+        "proposal_class_name": "building",
+        "reviewer_label": "reliable_useful"
+      },
+      {
+        "review_id": "NB_HI_06",
+        "bag_id": "night_bridge",
+        "stratum": "high_midband",
+        "prob_reliable": 0.8655567169189453,
+        "proposal_class_name": "building",
+        "reviewer_label": "reliable_useful"
+      },
+      {
+        "review_id": "MPL_LOW_01",
+        "bag_id": "move_pass_launch",
+        "stratum": "low_midband",
+        "prob_reliable": 0.5521439909934998,
+        "proposal_class_name": "building",
+        "reviewer_label": "reliable_useful"
+      },
+      {
+        "review_id": "MPL_LOW_02",
+        "bag_id": "move_pass_launch",
+        "stratum": "low_midband",
+        "prob_reliable": 0.5009422898292542,
+        "proposal_class_name": "person",
+        "reviewer_label": "reliable_useful"
+      },
+      {
+        "review_id": "MPL_LOW_03",
+        "bag_id": "move_pass_launch",
+        "stratum": "low_midband",
+        "prob_reliable": 0.5694785714149475,
+        "proposal_class_name": "building",
+        "reviewer_label": "reliable_useful"
+      },
+      {
+        "review_id": "MPL_LOW_04",
+        "bag_id": "move_pass_launch",
+        "stratum": "low_midband",
+        "prob_reliable": 0.5009498596191406,
+        "proposal_class_name": "person",
+        "reviewer_label": "reliable_useful"
+      },
+      {
+        "review_id": "MPL_LOW_05",
+        "bag_id": "move_pass_launch",
+        "stratum": "low_midband",
+        "prob_reliable": 0.5772037506103516,
+        "proposal_class_name": "building",
+        "reviewer_label": "reliable_useful"
+      },
+      {
+        "review_id": "DB_ROPE_01",
+        "bag_id": "dusk_barge",
+        "stratum": "low_score",
+        "prob_reliable": 0.44207534193992615,
+        "proposal_class_name": "rope",
+        "reviewer_label": "reliable_useful"
+      },
+      {
+        "review_id": "DB_ROPE_02",
+        "bag_id": "dusk_barge",
+        "stratum": "low_score",
+        "prob_reliable": 0.44755780696868896,
+        "proposal_class_name": "rope",
+        "reviewer_label": "reliable_useful"
+      },
+      {
+        "review_id": "DB_ROPE_03",
+        "bag_id": "dusk_barge",
+        "stratum": "low_score",
+        "prob_reliable": 0.4492102563381195,
+        "proposal_class_name": "rope",
+        "reviewer_label": "reliable_useful"
+      },
+      {
+        "review_id": "DB_ROPE_04",
+        "bag_id": "dusk_barge",
+        "stratum": "low_score",
+        "prob_reliable": 0.45308566093444824,
+        "proposal_class_name": "rope",
+        "reviewer_label": "reliable_useful"
+      },
+      {
+        "review_id": "NT_ROPE_01",
+        "bag_id": "night_tanker",
+        "stratum": "low_score",
+        "prob_reliable": 0.4139236807823181,
+        "proposal_class_name": "rope",
+        "reviewer_label": "reliable_useful"
+      },
+      {
+        "review_id": "NT_ROPE_02",
+        "bag_id": "night_tanker",
+        "stratum": "low_score",
+        "prob_reliable": 0.4186861515045166,
+        "proposal_class_name": "rope",
+        "reviewer_label": "reliable_useful"
+      },
+      {
+        "review_id": "NT_BLD_01",
+        "bag_id": "night_tanker",
+        "stratum": "low_score",
+        "prob_reliable": 0.43237921595573425,
+        "proposal_class_name": "building",
+        "reviewer_label": "reliable_useful"
+      },
+      {
+        "review_id": "NT_BLD_02",
+        "bag_id": "night_tanker",
+        "stratum": "low_score",
+        "prob_reliable": 0.4936167597770691,
+        "proposal_class_name": "building",
+        "reviewer_label": "reliable_useful"
+      },
+      {
+        "review_id": "DM_TAIL_01",
+        "bag_id": "dusk_mooring",
+        "stratum": "high_midband",
+        "prob_reliable": 0.8457538485527039,
+        "proposal_class_name": "tugboat",
+        "reviewer_label": "reliable_useful"
+      },
+      {
+        "review_id": "DM_TAIL_02",
+        "bag_id": "dusk_mooring",
+        "stratum": "low_midband",
+        "prob_reliable": 0.5958521366119385,
+        "proposal_class_name": "building",
+        "reviewer_label": "reliable_useful"
+      }
+    ]
+  }
+}

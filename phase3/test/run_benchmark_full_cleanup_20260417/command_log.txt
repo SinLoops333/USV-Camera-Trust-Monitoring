@@ -1,0 +1,4 @@
+2026-04-17T01:12:52-04:00
+command: ./scripts/run_phase3_benchmark_bundle.sh /home/sinloops/bags/usv/newbags_2021/dusk_barge.bag /home/sinloops/bags/usv/newbags_2021/dusk_mooring.bag /home/sinloops/bags/usv/newbags_2021/dusk_party_glare.bag /home/sinloops/bags/usv/newbags_2021/move_pass_launch.bag /home/sinloops/bags/usv/newbags_2021/night_bridge.bag /home/sinloops/bags/usv/newbags_2021/night_tanker.bag
+phase3_root: /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart
+run_dir: test/run_benchmark_full_cleanup_20260417

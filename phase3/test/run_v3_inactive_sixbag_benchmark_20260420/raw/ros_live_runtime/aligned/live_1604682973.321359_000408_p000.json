@@ -1,0 +1,155 @@
+{
+  "frame_id": "live_1604682973.321359_000408",
+  "proposal_index": 0,
+  "bbox": {
+    "xyxy": [
+      381.8162536621094,
+      525.5311889648438,
+      403.685546875,
+      555.0502319335938
+    ],
+    "score": 0.6252073049545288,
+    "class_id": 905796,
+    "class_name": "person",
+    "logits": null,
+    "track_id": null,
+    "prev_frame_ref": null
+  },
+  "context": {
+    "schema_version": "1.0",
+    "branch_impl": "mask2former_swin_tiny_ade",
+    "frame_id": "live_1604682973.321359_000408",
+    "bag_id": "inactive_v3_sixbag",
+    "timestamp_sec": 1604682973.3213592,
+    "source_frame_path": "ros_live",
+    "mask": {
+      "path": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_v3_inactive_sixbag_benchmark_20260420/raw/ros_live_runtime/masks/live_1604682973.321359_000408_water.png",
+      "format": "png_u8",
+      "encoding": "mono8_water_255"
+    },
+    "summary": {
+      "water_area_frac": 0.5035072326660156,
+      "otsu_thr": null,
+      "shoreline_row_approx": 503,
+      "dominant_non_water_frac": null,
+      "extra": {
+        "ade_top_class_fracs": [
+          [
+            21,
+            0.5025543212890625
+          ],
+          [
+            2,
+            0.40906295776367185
+          ],
+          [
+            1,
+            0.06678085327148438
+          ],
+          [
+            4,
+            0.0143157958984375
+          ],
+          [
+            76,
+            0.00316314697265625
+          ],
+          [
+            6,
+            0.002082061767578125
+          ],
+          [
+            12,
+            0.00108642578125
+          ],
+          [
+            60,
+            0.000952911376953125
+          ]
+        ]
+      }
+    },
+    "branch_meta": {
+      "hf_model_id": "facebook/mask2former-swin-tiny-ade-semantic",
+      "backend": "mask2former",
+      "ade_water_class_ids": [
+        21,
+        26,
+        60,
+        104,
+        109,
+        113,
+        128
+      ],
+      "mask_encoding": "mono8_water_255"
+    },
+    "semantic_class_histogram": [
+      [
+        21,
+        0.5025543212890625
+      ],
+      [
+        2,
+        0.40906295776367185
+      ],
+      [
+        1,
+        0.06678085327148438
+      ],
+      [
+        4,
+        0.0143157958984375
+      ],
+      [
+        76,
+        0.00316314697265625
+      ],
+      [
+        6,
+        0.002082061767578125
+      ],
+      [
+        12,
+        0.00108642578125
+      ],
+      [
+        60,
+        0.000952911376953125
+      ]
+    ]
+  },
+  "aligned": {
+    "water_frac_inside_box": 0.219435736677116,
+    "water_frac_in_expanded_roi": 0.37583333333333335,
+    "iou_water_mask_box": 0.000211975077787283,
+    "expanded_roi_xyxy": [
+      378.0,
+      520.0,
+      408.0,
+      560.0
+    ],
+    "shoreline_distance_px": 37.5,
+    "context_patch_path": null,
+    "tensor_placeholder_uri": null,
+    "feature_dict": {
+      "box_area_frac_of_frame": 0.00048675537109375
+    }
+  },
+  "pair_meta": {
+    "live_ros_producer": true,
+    "proposal_branch": "grounding_dino",
+    "context_branch": "mask2former_swin_tiny_ade",
+    "dino_proposal_cleanup_stats": {
+      "enabled": true,
+      "n_raw": 23,
+      "n_kept": 21,
+      "n_suppressed": 2,
+      "config": {
+        "require_same_class": true,
+        "contain_min_ratio": 0.92,
+        "duplicate_iou_min": 0.65,
+        "contain_min_area_px": 400.0
+      }
+    }
+  }
+}

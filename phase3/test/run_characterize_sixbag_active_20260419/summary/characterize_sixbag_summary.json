@@ -1,0 +1,173 @@
+{
+  "schema_version": "phase3_characterize_sixbag_summary_v1",
+  "created_utc": "2026-04-19T22:47:27Z",
+  "run_directory": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_characterize_sixbag_active_20260419",
+  "active_stack": {
+    "proposal_branch": "grounding_dino",
+    "context_branch": "mask2former",
+    "labels": "proxy_v2.0",
+    "feature_set": "14D_handcrafted_interaction",
+    "checkpoint_relative": "outputs/phase5_reliability/run_interactfeat_v20_20260416/checkpoint_best_pr_auc.pt",
+    "packaged_threshold": 0.8823032379150391,
+    "paired_stack": "configs/paired_stack.yaml",
+    "proposal_cleanup": "ON"
+  },
+  "protocol": {
+    "eval_protocol": "characterize",
+    "effective_max_rate_hz": 1.0,
+    "replay_rate": 0.5,
+    "bag_timeline_duration_sec": 60,
+    "warmup_wall_sec": 360
+  },
+  "bags_ordered": [
+    "dusk_barge",
+    "dusk_mooring",
+    "dusk_party_glare",
+    "move_pass_launch",
+    "night_bridge",
+    "night_tanker"
+  ],
+  "per_bag": {
+    "dusk_barge": {
+      "n_scored_events": 57,
+      "mean_prob_reliable": 0.4626374809365523,
+      "median_prob_reliable": 0.4492102563381195,
+      "packaged_n_reliable": 0,
+      "packaged_fraction_reliable": 0.0,
+      "characterization_threshold": 0.5,
+      "characterization_n_reliable": 5,
+      "characterization_fraction_reliable": 0.08771929824561403,
+      "low_midband_count": 5,
+      "high_midband_count": 0,
+      "midband_convention": "Unreliable events only; low_midband: [tau_char, 0.65), high_midband: [0.65, tau_packaged); exclusive of tau_packaged.",
+      "cleanup": {
+        "mean_n_raw": 20.771929824561404,
+        "mean_n_kept": 17.771929824561404,
+        "mean_n_suppressed": 3,
+        "total_suppressed": 171,
+        "n_events_with_cleanup_stats": 57
+      },
+      "notes": "very_few_packaged_reliable"
+    },
+    "dusk_mooring": {
+      "n_scored_events": 41,
+      "mean_prob_reliable": 0.5016384684458012,
+      "median_prob_reliable": 0.46702584624290466,
+      "packaged_n_reliable": 2,
+      "packaged_fraction_reliable": 0.04878048780487805,
+      "characterization_threshold": 0.5,
+      "characterization_n_reliable": 4,
+      "characterization_fraction_reliable": 0.0975609756097561,
+      "low_midband_count": 1,
+      "high_midband_count": 1,
+      "midband_convention": "Unreliable events only; low_midband: [tau_char, 0.65), high_midband: [0.65, tau_packaged); exclusive of tau_packaged.",
+      "cleanup": {
+        "mean_n_raw": 22.365853658536587,
+        "mean_n_kept": 21.634146341463413,
+        "mean_n_suppressed": 0.7317073170731707,
+        "total_suppressed": 30,
+        "n_events_with_cleanup_stats": 41
+      },
+      "notes": "very_few_packaged_reliable"
+    },
+    "dusk_party_glare": {
+      "n_scored_events": 41,
+      "mean_prob_reliable": 0.9679732947814755,
+      "median_prob_reliable": 1.0,
+      "packaged_n_reliable": 35,
+      "packaged_fraction_reliable": 0.8536585365853658,
+      "characterization_threshold": 0.5,
+      "characterization_n_reliable": 41,
+      "characterization_fraction_reliable": 1.0,
+      "low_midband_count": 1,
+      "high_midband_count": 5,
+      "midband_convention": "Unreliable events only; low_midband: [tau_char, 0.65), high_midband: [0.65, tau_packaged); exclusive of tau_packaged.",
+      "cleanup": {
+        "mean_n_raw": 18.975609756097562,
+        "mean_n_kept": 16.341463414634145,
+        "mean_n_suppressed": 2.6341463414634148,
+        "total_suppressed": 108,
+        "n_events_with_cleanup_stats": 41
+      },
+      "notes": "high_packaged_fraction; score_ceiling_like_mean"
+    },
+    "move_pass_launch": {
+      "n_scored_events": 50,
+      "mean_prob_reliable": 0.5353125435113907,
+      "median_prob_reliable": 0.5003920495510101,
+      "packaged_n_reliable": 0,
+      "packaged_fraction_reliable": 0.0,
+      "characterization_threshold": 0.5,
+      "characterization_n_reliable": 25,
+      "characterization_fraction_reliable": 0.5,
+      "low_midband_count": 24,
+      "high_midband_count": 1,
+      "midband_convention": "Unreliable events only; low_midband: [tau_char, 0.65), high_midband: [0.65, tau_packaged); exclusive of tau_packaged.",
+      "cleanup": {
+        "mean_n_raw": 21.86,
+        "mean_n_kept": 20.08,
+        "mean_n_suppressed": 1.78,
+        "total_suppressed": 89,
+        "n_events_with_cleanup_stats": 50
+      },
+      "notes": "very_few_packaged_reliable; midband_heavy"
+    },
+    "night_bridge": {
+      "n_scored_events": 90,
+      "mean_prob_reliable": 0.42796989977359773,
+      "median_prob_reliable": 0.4633830040693283,
+      "packaged_n_reliable": 17,
+      "packaged_fraction_reliable": 0.18888888888888888,
+      "characterization_threshold": 0.5,
+      "characterization_n_reliable": 42,
+      "characterization_fraction_reliable": 0.4666666666666667,
+      "low_midband_count": 6,
+      "high_midband_count": 19,
+      "midband_convention": "Unreliable events only; low_midband: [tau_char, 0.65), high_midband: [0.65, tau_packaged); exclusive of tau_packaged.",
+      "cleanup": {
+        "mean_n_raw": 10.044444444444444,
+        "mean_n_kept": 7.944444444444445,
+        "mean_n_suppressed": 2.1,
+        "total_suppressed": 189,
+        "n_events_with_cleanup_stats": 90
+      },
+      "notes": "healthy"
+    },
+    "night_tanker": {
+      "n_scored_events": 100,
+      "mean_prob_reliable": 0.45112228363752366,
+      "median_prob_reliable": 0.4178799241781235,
+      "packaged_n_reliable": 0,
+      "packaged_fraction_reliable": 0.0,
+      "characterization_threshold": 0.5,
+      "characterization_n_reliable": 21,
+      "characterization_fraction_reliable": 0.21,
+      "low_midband_count": 21,
+      "high_midband_count": 0,
+      "midband_convention": "Unreliable events only; low_midband: [tau_char, 0.65), high_midband: [0.65, tau_packaged); exclusive of tau_packaged.",
+      "cleanup": {
+        "mean_n_raw": 19.47,
+        "mean_n_kept": 14.81,
+        "mean_n_suppressed": 4.66,
+        "total_suppressed": 466,
+        "n_events_with_cleanup_stats": 100
+      },
+      "notes": "very_few_packaged_reliable"
+    }
+  },
+  "aggregate": {
+    "n_scored_events_total": 379,
+    "packaged_n_reliable_total": 54,
+    "packaged_fraction_reliable_weighted": 0.1424802110817942,
+    "characterization_n_reliable_total": 138,
+    "characterization_fraction_reliable_weighted": 0.3641160949868074,
+    "low_midband_count_total": 58,
+    "high_midband_count_total": 26,
+    "mean_of_per_bag_mean_n_suppressed": 2.484308943089431
+  },
+  "notes_and_caveats": [
+    "Warmup 360s; launch may still log 'models ready not seen' \u2014 producer loads on first image (see docs/EVAL_PROTOCOL.md).",
+    "Do not diff event counts directly against light-protocol (0.2 Hz) bundles; regime-level trends only.",
+    "Midband strata: unreliable events only; low [0.5,0.65), high [0.65, tau_packaged)."
+  ]
+}

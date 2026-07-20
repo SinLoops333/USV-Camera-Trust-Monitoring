@@ -1,0 +1,54 @@
+{
+  "schema_version": "phase3_protocol_reference_run_v1",
+  "role": "canonical single-bag characterization baseline (night_bridge, characterize protocol)",
+  "created_utc": "2026-04-17T07:07:18Z",
+  "phase3_project_root": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart",
+  "run_directory": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_night_bridge_characterize_reference_20260417",
+  "command_invoked": [
+    "./run_phase3_bag_eval.sh",
+    "--out",
+    "test/run_night_bridge_characterize_reference_20260417/raw",
+    "--rate",
+    "0.5",
+    "--duration",
+    "60",
+    "--warmup",
+    "360",
+    "/home/sinloops/bags/usv/newbags_2021/night_bridge.bag"
+  ],
+  "protocol": {
+    "eval_protocol": "characterize",
+    "effective_max_rate_hz": 1.0,
+    "custom_max_rate_hz_passed": false,
+    "replay_rate": 0.5,
+    "bag_timeline_duration_sec": 60,
+    "warmup_wall_sec": 360,
+    "warmup_note": "Evidence handoff targets 300s wall before rosbag play. This reference used 360s after a 300s attempt on the same host yielded 33 scored events: model init finishes on first frame ~368s after producer start (see raw/launch.log). Prefer >=300s; extend if summaries look sparse versus launch.log timing."
+  },
+  "bag": {
+    "path": "/home/sinloops/bags/usv/newbags_2021/night_bridge.bag",
+    "bag_id": "night_bridge"
+  },
+  "paired_stack": {
+    "path_relative": "configs/paired_stack.yaml",
+    "proposal_cleanup": "ON (default repo stack; conservative Grounding DINO cleanup enabled)"
+  },
+  "artifacts": {
+    "events_jsonl": "raw/events.jsonl",
+    "per_bag_summary_json": "raw/per_bag_summary.json",
+    "events_csv": "raw/events.csv",
+    "launch_log": "raw/launch.log",
+    "ros_live_runtime": "raw/ros_live_runtime/"
+  },
+  "results_snapshot": {
+    "n_scored_events": 83,
+    "mean_prob_reliable": 0.5332582553768677,
+    "median_prob_reliable": 0.7168937921524048,
+    "packaged_n_reliable": 15,
+    "packaged_fraction_reliable": 0.18072289156626506,
+    "mean_event_interval_wall_s": 1.3661648703784477
+  },
+  "comparison_note": {
+    "stabilization_run_20260417": "test/run_night_bridge_eval_maxrate1hz_20260417/stabilization_summary.json reported n_scored_events=69 on a different host/session. This baseline records protocol settings and artifacts for diffing; absolute counts are expected to vary slightly with hardware and cache."
+  }
+}

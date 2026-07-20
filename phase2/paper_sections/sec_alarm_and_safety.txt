@@ -1,0 +1,183 @@
+% ==========================================================================
+%  SECTION: Alarm Logic, Persistence, and Safety Policy
+%  Ready for copy-paste into Overleaf.
+% ==========================================================================
+
+\subsection{Multi-Tier Alarm System}
+\label{sec:alarm_system}
+
+The alarm system maps the scalar trust score to discrete operational
+tiers through a two-stage process: per-frame threshold classification
+followed by temporal persistence filtering.
+
+% ------------------------------------------------------------------
+\subsubsection{Per-Frame Alarm Classification}
+\label{sec:alarm_raw}
+
+Each frame is classified into one of four alarm tiers based on the
+current $\mathit{trust\_final}$ value:
+
+\begin{equation}
+  \ell_{\mathrm{raw}} =
+  \begin{cases}
+    0 & \text{if } \mathit{trust\_final} \geq \theta_{\mathrm{warn}} \\
+    1 & \text{if } \theta_{\mathrm{alert}} \leq \mathit{trust\_final} < \theta_{\mathrm{warn}} \\
+    2 & \text{if } \theta_{\mathrm{hard}} \leq \mathit{trust\_final} < \theta_{\mathrm{alert}} \\
+    3 & \text{if } \mathit{trust\_final} < \theta_{\mathrm{hard}}
+  \end{cases}
+  \label{eq:alarm_raw}
+\end{equation}
+
+The default global thresholds are
+$\theta_{\mathrm{warn}} = 0.70$,
+$\theta_{\mathrm{alert}} = 0.68$, and
+$\theta_{\mathrm{hard}} = 0.60$.
+These can be overridden per environment profile
+(Section~\ref{sec:profile_thresholds}).
+
+Additionally, a 7-bit diagnostic reason bitmask $R$ is computed to
+identify which trust components are contributing to the alarm:
+
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Bit & Condition \\
+\midrule
+0 & $\mathit{trust\_final} < \theta_{\mathrm{warn}}$ \\
+1 & $\mathit{trust\_final} < \theta_{\mathrm{alert}}$ \\
+2 & $\mathit{trust\_final} < \theta_{\mathrm{hard}}$ \\
+3 & $\mathit{trust\_curve} < 0.70$ \\
+4 & $\mathit{trust\_ml} < 0.65$ \\
+5 & $\mathit{trust\_conf} < 0.50$ \\
+6 & $\bar{b} > 1.25$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Bits 0--2 encode the alarm tier; bits 3--6 identify the contributing
+components, enabling operators to diagnose \emph{why} the system
+is alarming (e.g., mask instability vs.\ poor ML prediction vs.\
+high prediction variance).
+
+% ------------------------------------------------------------------
+\subsubsection{Temporal Alarm Persistence (N-of-M Hysteresis)}
+\label{sec:alarm_persistence}
+
+To suppress single-frame alarm chatter while maintaining detection
+responsiveness, we apply an asymmetric N-of-M persistence filter
+with hysteresis.  This was introduced in Phase~3 of development.
+
+Let $W = 5$ be the persistence window size, $N_{\mathrm{esc}} = 3$
+the escalation threshold, and $N_{\mathrm{de}} = 2$ the de-escalation
+threshold ($N_{\mathrm{de}} \leq N_{\mathrm{esc}}$).  For each
+candidate alarm level $L \in \{1, 2, 3\}$, define:
+
+\begin{equation}
+  C_L = \#\{i \in \text{window} : \ell_{\mathrm{raw},i} \geq L\}
+  \label{eq:count_l}
+\end{equation}
+
+The persistence threshold for level $L$ depends on whether the system
+is currently at or above that level (creating a hysteresis band):
+
+\begin{equation}
+  N^*_L =
+  \begin{cases}
+    N_{\mathrm{de}}  & \text{if } \ell_{\mathrm{persist}} \geq L \quad (\text{de-escalation: harder to leave}) \\
+    N_{\mathrm{esc}} & \text{otherwise} \quad (\text{escalation: harder to enter})
+  \end{cases}
+  \label{eq:persist_threshold}
+\end{equation}
+
+The persisted alarm level is the maximum level that meets its threshold:
+
+\begin{equation}
+  \ell_{\mathrm{persist}} = \max\{L : C_L \geq N^*_L\} \cup \{0\}
+  \label{eq:persist_level}
+\end{equation}
+
+This design provides three desirable properties:
+\begin{enumerate}
+  \item \textbf{Chatter suppression}: A single anomalous frame cannot
+        trigger an alarm; at least $N_{\mathrm{esc}} = 3$ of the last
+        5 frames must agree.
+  \item \textbf{Sticky alarms}: Once an alarm is active, it requires
+        fewer frames ($N_{\mathrm{de}} = 2$) to maintain than to
+        initiate, preventing rapid on/off oscillation.
+  \item \textbf{Fast detection}: With a window of only 5 frames at
+        typical frame rates (10--15\,fps), the worst-case detection
+        latency is under 0.5\,s.
+\end{enumerate}
+
+The ablation study in Section~\ref{sec:ablation_persistence}
+quantifies the alarm transition reduction achieved by this mechanism
+compared to frame-wise alarming.
+
+% ------------------------------------------------------------------
+\subsubsection{Per-Profile Alarm Thresholds}
+\label{sec:profile_thresholds}
+
+Different operating environments exhibit different baseline trust
+distributions; a threshold appropriate for well-lit harbour
+conditions may be too aggressive for nighttime operation, where
+reduced scene contrast naturally lowers trust scores.
+
+Each environment profile stores a set of alarm thresholds that
+override the global defaults when that profile is active.
+Table~\ref{tab:profile_thresholds} shows the current configuration:
+
+\begin{table}[htbp]
+\centering
+\caption{Per-profile alarm thresholds.  Sunset and night profiles
+         use lower thresholds to accommodate reduced-visibility
+         conditions.  Basin, ferry, and launch converge to global
+         defaults.}
+\label{tab:profile_thresholds}
+\begin{tabular}{lcccc}
+\toprule
+Profile & $\theta_{\mathrm{warn}}$ & $\theta_{\mathrm{alert}}$
+        & $\theta_{\mathrm{hard}}$ & $\theta_{\mathrm{alarm}}$ \\
+\midrule
+basin   & 0.70 & 0.68 & 0.60 & 0.68 \\
+ferry   & 0.70 & 0.68 & 0.60 & 0.68 \\
+launch  & 0.70 & 0.68 & 0.60 & 0.68 \\
+sunset  & 0.66 & 0.63 & 0.55 & 0.63 \\
+night   & 0.62 & 0.58 & 0.50 & 0.58 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The threshold loading is event-driven: when the profile manager
+publishes a new \texttt{active\_profile}, the trust node immediately
+applies the corresponding thresholds and updates the engine's alarm
+threshold used for adaptation gating.
+
+% ------------------------------------------------------------------
+\subsubsection{Safety Tier Policy}
+\label{sec:safety_policy}
+
+The final stage maps the persisted alarm level to operational
+constraints published for the vessel's autopilot:
+
+\begin{equation}
+  v_{\mathrm{scale}} =
+  \begin{cases}
+    1.00 & \ell = 0 \\
+    0.80 & \ell = 1 \\
+    0.40 & \ell = 2 \\
+    0.00 & \ell = 3
+  \end{cases}
+  \qquad
+  f_{\mathrm{fallback}} =
+  \begin{cases}
+    \text{false} & \ell \leq 1 \\
+    \text{true}  & \ell \geq 2
+  \end{cases}
+  \label{eq:safety_policy}
+\end{equation}
+
+where $v_{\mathrm{scale}}$ is a multiplicative speed limit and
+$f_{\mathrm{fallback}}$ requests a switch to conservative navigation
+mode.  The monotonic mapping ensures that higher alarm levels always
+produce more restrictive responses, and a level-3 alarm immediately
+commands an emergency stop ($v_{\mathrm{scale}} = 0$).

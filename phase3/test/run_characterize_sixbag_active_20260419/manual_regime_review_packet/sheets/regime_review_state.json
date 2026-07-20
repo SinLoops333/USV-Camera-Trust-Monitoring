@@ -1,0 +1,32 @@
+{
+  "schema_version": "regime_review_state_v1",
+  "updated_utc": "2026-04-19T23:38:28.256624+00:00",
+  "current_index": 24,
+  "ordered_review_ids": [
+    "DPG_POS_01",
+    "DPG_POS_02",
+    "DPG_POS_03",
+    "DPG_POS_04",
+    "NB_HI_01",
+    "NB_HI_02",
+    "NB_HI_03",
+    "NB_HI_04",
+    "NB_HI_05",
+    "NB_HI_06",
+    "MPL_LOW_01",
+    "MPL_LOW_02",
+    "MPL_LOW_03",
+    "MPL_LOW_04",
+    "MPL_LOW_05",
+    "DB_ROPE_01",
+    "DB_ROPE_02",
+    "DB_ROPE_03",
+    "DB_ROPE_04",
+    "NT_ROPE_01",
+    "NT_ROPE_02",
+    "NT_BLD_01",
+    "NT_BLD_02",
+    "DM_TAIL_01",
+    "DM_TAIL_02"
+  ]
+}

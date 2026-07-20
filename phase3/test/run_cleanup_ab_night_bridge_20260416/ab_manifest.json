@@ -1,0 +1,20 @@
+{
+  "schema_version": "phase3_cleanup_ab_manifest_v1",
+  "created_for": "Grounding DINO proposal_cleanup before/after on real bag slice",
+  "bag_primary": {
+    "bag_id": "night_bridge",
+    "path": "/home/sinloops/bags/usv/newbags_2021/night_bridge.bag"
+  },
+  "bag_secondary_optional": {
+    "bag_id": "dusk_mooring",
+    "path": "/home/sinloops/bags/usv/newbags_2021/dusk_mooring.bag"
+  },
+  "replay_rate": 0.5,
+  "bag_play_duration_sec": 60,
+  "warmup_sec": 240,
+  "max_rate_hz": 0.2,
+  "proposal_policy": "best",
+  "before_config": "configs/paired_stack_cleanup_ab_off.yaml",
+  "after_config": "configs/paired_stack.yaml",
+  "tau_packaged": 0.8823032379150391
+}

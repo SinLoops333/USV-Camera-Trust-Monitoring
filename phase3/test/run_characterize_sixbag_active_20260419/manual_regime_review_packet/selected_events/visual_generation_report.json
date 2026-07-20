@@ -1,0 +1,156 @@
+{
+  "schema_version": "regime_review_visual_report_v1",
+  "device": "cuda",
+  "events": [
+    {
+      "review_id": "DPG_POS_01",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 13
+    },
+    {
+      "review_id": "DPG_POS_02",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 16
+    },
+    {
+      "review_id": "DPG_POS_03",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 16
+    },
+    {
+      "review_id": "DPG_POS_04",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 17
+    },
+    {
+      "review_id": "NB_HI_01",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 6
+    },
+    {
+      "review_id": "NB_HI_02",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 9
+    },
+    {
+      "review_id": "NB_HI_03",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 10
+    },
+    {
+      "review_id": "NB_HI_04",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 13
+    },
+    {
+      "review_id": "NB_HI_05",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 12
+    },
+    {
+      "review_id": "NB_HI_06",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 13
+    },
+    {
+      "review_id": "MPL_LOW_01",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 19
+    },
+    {
+      "review_id": "MPL_LOW_02",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 23
+    },
+    {
+      "review_id": "MPL_LOW_03",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 16
+    },
+    {
+      "review_id": "MPL_LOW_04",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 20
+    },
+    {
+      "review_id": "MPL_LOW_05",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 19
+    },
+    {
+      "review_id": "DB_ROPE_01",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 18
+    },
+    {
+      "review_id": "DB_ROPE_02",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 18
+    },
+    {
+      "review_id": "DB_ROPE_03",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 17
+    },
+    {
+      "review_id": "DB_ROPE_04",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 17
+    },
+    {
+      "review_id": "NT_ROPE_01",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 12
+    },
+    {
+      "review_id": "NT_ROPE_02",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 13
+    },
+    {
+      "review_id": "NT_BLD_01",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 16
+    },
+    {
+      "review_id": "NT_BLD_02",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 14
+    },
+    {
+      "review_id": "DM_TAIL_01",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 18
+    },
+    {
+      "review_id": "DM_TAIL_02",
+      "status": "ok",
+      "errors": [],
+      "n_dino_proposals": 20
+    }
+  ]
+}

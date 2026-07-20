@@ -1,0 +1,23 @@
+{
+  "schema_version": "phase3_cleanup_ab_slice_summary_v1",
+  "source_events_jsonl": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_cleanup_ab_night_bridge_20260416/dusk_mooring_before_cleanup/events.jsonl",
+  "tau_characterization": 0.5,
+  "tau_packaged": 0.8823032379150391,
+  "low_high_cut": 0.65,
+  "n_scored_events": 15,
+  "prob_reliable_mean": 0.4845768630504608,
+  "prob_reliable_median": 0.46691277623176575,
+  "prob_reliable_min": 0.46431437134742737,
+  "prob_reliable_max": 0.7307690382003784,
+  "n_packaged_reliable": 0,
+  "n_suppressed_low_midband": 0,
+  "n_suppressed_high_midband": 1,
+  "midband_convention": "Unreliable events only; low_midband: [tau_char, 0.65), high_midband: [0.65, tau_packaged); exclusive of tau_packaged.",
+  "dino_cleanup_from_aligned_pair_meta": {
+    "n_events_with_stats": 15,
+    "mean_n_raw": 21.533333333333335,
+    "mean_n_kept": 21.533333333333335,
+    "mean_n_suppressed": 0,
+    "total_suppressed": 0
+  }
+}

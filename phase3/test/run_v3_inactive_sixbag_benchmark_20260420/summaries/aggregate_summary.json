@@ -1,0 +1,455 @@
+{
+  "schema_version": "phase3_inactive_v3_sixbag_aggregate_v1",
+  "run_directory": "test/run_v3_inactive_sixbag_benchmark_20260420",
+  "characterization_threshold": 0.825,
+  "threshold_source": "max_min_precision_recall offline candidate (v3 inactive package)",
+  "active": false,
+  "collector_caveat": "events.jsonl decision_threshold=0.8823 / run_id=run_interactfeat_v20_20260416 are hardcoded from configs/active_reliability_operating_point.json by camera_phase3_bag_eval_collector_node.py. prob_reliable and events.reliable are the v3 reliability-node outputs computed against \u03c4=0.825. Authoritative fraction_accepted is the char@0.825 fraction.",
+  "total_events": 390,
+  "per_bag": {
+    "dusk_barge": {
+      "n_scored_events": 53,
+      "prob_stats": {
+        "n": 53,
+        "mean": 0.8278884430292923,
+        "median": 0.8810896873474121,
+        "p10": 0.7808524966239929,
+        "p90": 0.8823199272155762,
+        "min": 0.004367728717625141,
+        "max": 0.8828120231628418
+      },
+      "n_accepted_at_0p825": 39,
+      "frac_accepted_at_0p825": 0.7358490566037735,
+      "n_ge_v2_tau_0p8823": 6,
+      "frac_ge_v2_tau_0p8823": 0.11320754716981132,
+      "per_class": {
+        "rope": {
+          "n": 31,
+          "mean": 0.8816862394732814,
+          "median": 0.8818678855895996,
+          "n_ge_0p825": 31,
+          "frac_ge_0p825": 1.0
+        },
+        "antenna": {
+          "n": 6,
+          "mean": 0.8101707696914673,
+          "median": 0.810164600610733,
+          "n_ge_0p825": 0,
+          "frac_ge_0p825": 0.0
+        },
+        "antenna crane": {
+          "n": 6,
+          "mean": 0.8659278452396393,
+          "median": 0.866068571805954,
+          "n_ge_0p825": 6,
+          "frac_ge_0p825": 1.0
+        },
+        "tower lighthouse": {
+          "n": 6,
+          "mean": 0.7783951858679453,
+          "median": 0.7816808521747589,
+          "n_ge_0p825": 1,
+          "frac_ge_0p825": 0.16666666666666666
+        },
+        "tugboat": {
+          "n": 2,
+          "mean": 0.47094446420669556,
+          "median": 0.47094446420669556,
+          "n_ge_0p825": 0,
+          "frac_ge_0p825": 0.0
+        },
+        "ship": {
+          "n": 1,
+          "mean": 0.004367728717625141,
+          "median": 0.004367728717625141,
+          "n_ge_0p825": 0,
+          "frac_ge_0p825": 0.0
+        },
+        "building": {
+          "n": 1,
+          "mean": 0.8725945949554443,
+          "median": 0.8725945949554443,
+          "n_ge_0p825": 1,
+          "frac_ge_0p825": 1.0
+        }
+      }
+    },
+    "dusk_mooring": {
+      "n_scored_events": 54,
+      "prob_stats": {
+        "n": 54,
+        "mean": 0.7776727730794206,
+        "median": 0.8640104234218597,
+        "p10": 0.5510194897651672,
+        "p90": 0.8651617169380188,
+        "min": 0.000413504836615175,
+        "max": 0.9149785041809082
+      },
+      "n_accepted_at_0p825": 42,
+      "frac_accepted_at_0p825": 0.7777777777777778,
+      "n_ge_v2_tau_0p8823": 4,
+      "frac_ge_v2_tau_0p8823": 0.07407407407407407,
+      "per_class": {
+        "building": {
+          "n": 39,
+          "mean": 0.8612416997933999,
+          "median": 0.8641052842140198,
+          "n_ge_0p825": 38,
+          "frac_ge_0p825": 0.9743589743589743
+        },
+        "sailboat": {
+          "n": 3,
+          "mean": 0.5112878419458866,
+          "median": 0.731497585773468,
+          "n_ge_0p825": 0,
+          "frac_ge_0p825": 0.0
+        },
+        "tugboat": {
+          "n": 3,
+          "mean": 0.007744734311321129,
+          "median": 0.0029408112168312073,
+          "n_ge_0p825": 0,
+          "frac_ge_0p825": 0.0
+        },
+        "person": {
+          "n": 1,
+          "mean": 0.9149785041809082,
+          "median": 0.9149785041809082,
+          "n_ge_0p825": 1,
+          "frac_ge_0p825": 1.0
+        },
+        "barge": {
+          "n": 1,
+          "mean": 0.5510194897651672,
+          "median": 0.5510194897651672,
+          "n_ge_0p825": 0,
+          "frac_ge_0p825": 0.0
+        },
+        "rope": {
+          "n": 3,
+          "mean": 0.8846482435862223,
+          "median": 0.8847572207450867,
+          "n_ge_0p825": 3,
+          "frac_ge_0p825": 1.0
+        },
+        "##boat sailboat": {
+          "n": 1,
+          "mean": 0.5172685980796814,
+          "median": 0.5172685980796814,
+          "n_ge_0p825": 0,
+          "frac_ge_0p825": 0.0
+        },
+        "buoy": {
+          "n": 3,
+          "mean": 0.7371981342633566,
+          "median": 0.7370725274085999,
+          "n_ge_0p825": 0,
+          "frac_ge_0p825": 0.0
+        }
+      }
+    },
+    "dusk_party_glare": {
+      "n_scored_events": 67,
+      "prob_stats": {
+        "n": 67,
+        "mean": 0.8806196172051077,
+        "median": 1.0,
+        "p10": 0.00019798795983660966,
+        "p90": 1.0,
+        "min": 5.638492552861862e-07,
+        "max": 1.0
+      },
+      "n_accepted_at_0p825": 59,
+      "frac_accepted_at_0p825": 0.8805970149253731,
+      "n_ge_v2_tau_0p8823": 59,
+      "frac_ge_v2_tau_0p8823": 0.8805970149253731,
+      "per_class": {
+        "pier bridge": {
+          "n": 41,
+          "mean": 0.8049149842132248,
+          "median": 1.0,
+          "n_ge_0p825": 33,
+          "frac_ge_0p825": 0.8048780487804879
+        },
+        "bridge": {
+          "n": 26,
+          "mean": 1.0,
+          "median": 1.0,
+          "n_ge_0p825": 26,
+          "frac_ge_0p825": 1.0
+        }
+      }
+    },
+    "move_pass_launch": {
+      "n_scored_events": 76,
+      "prob_stats": {
+        "n": 76,
+        "mean": 0.8293812878822026,
+        "median": 0.8632393479347229,
+        "p10": 0.743386447429657,
+        "p90": 0.9138404130935669,
+        "min": 0.7308851480484009,
+        "max": 0.918043315410614
+      },
+      "n_accepted_at_0p825": 45,
+      "frac_accepted_at_0p825": 0.5921052631578947,
+      "n_ge_v2_tau_0p8823": 11,
+      "frac_ge_v2_tau_0p8823": 0.14473684210526316,
+      "per_class": {
+        "antenna crane": {
+          "n": 12,
+          "mean": 0.8668569872776667,
+          "median": 0.8666732609272003,
+          "n_ge_0p825": 12,
+          "frac_ge_0p825": 1.0
+        },
+        "tower lighthouse": {
+          "n": 1,
+          "mean": 0.8468014001846313,
+          "median": 0.8468014001846313,
+          "n_ge_0p825": 1,
+          "frac_ge_0p825": 1.0
+        },
+        "crane": {
+          "n": 17,
+          "mean": 0.8639076457304113,
+          "median": 0.8638312220573425,
+          "n_ge_0p825": 17,
+          "frac_ge_0p825": 1.0
+        },
+        "vessel tugboat": {
+          "n": 2,
+          "mean": 0.7417752146720886,
+          "median": 0.7417752146720886,
+          "n_ge_0p825": 0,
+          "frac_ge_0p825": 0.0
+        },
+        "building": {
+          "n": 26,
+          "mean": 0.7666244277587304,
+          "median": 0.7630807757377625,
+          "n_ge_0p825": 2,
+          "frac_ge_0p825": 0.07692307692307693
+        },
+        "mast antenna crane": {
+          "n": 2,
+          "mean": 0.837883859872818,
+          "median": 0.837883859872818,
+          "n_ge_0p825": 2,
+          "frac_ge_0p825": 1.0
+        },
+        "pier bridge": {
+          "n": 2,
+          "mean": 0.792102724313736,
+          "median": 0.792102724313736,
+          "n_ge_0p825": 0,
+          "frac_ge_0p825": 0.0
+        },
+        "vessel tugboat sailboat": {
+          "n": 1,
+          "mean": 0.883574366569519,
+          "median": 0.883574366569519,
+          "n_ge_0p825": 1,
+          "frac_ge_0p825": 1.0
+        },
+        "building lighthouse": {
+          "n": 2,
+          "mean": 0.8047245144844055,
+          "median": 0.8047245144844055,
+          "n_ge_0p825": 0,
+          "frac_ge_0p825": 0.0
+        },
+        "tugboat": {
+          "n": 1,
+          "mean": 0.7875503301620483,
+          "median": 0.7875503301620483,
+          "n_ge_0p825": 0,
+          "frac_ge_0p825": 0.0
+        },
+        "person": {
+          "n": 10,
+          "mean": 0.9141130208969116,
+          "median": 0.9164586961269379,
+          "n_ge_0p825": 10,
+          "frac_ge_0p825": 1.0
+        }
+      }
+    },
+    "night_bridge": {
+      "n_scored_events": 76,
+      "prob_stats": {
+        "n": 76,
+        "mean": 0.7980938230298067,
+        "median": 1.0,
+        "p10": 0.4199331998825073,
+        "p90": 1.0,
+        "min": 0.15792231261730194,
+        "max": 1.0
+      },
+      "n_accepted_at_0p825": 47,
+      "frac_accepted_at_0p825": 0.618421052631579,
+      "n_ge_v2_tau_0p8823": 43,
+      "frac_ge_v2_tau_0p8823": 0.5657894736842105,
+      "per_class": {
+        "bridge": {
+          "n": 44,
+          "mean": 0.9935764155604623,
+          "median": 1.0,
+          "n_ge_0p825": 43,
+          "frac_ge_0p825": 0.9772727272727273
+        },
+        "tugboat ferry": {
+          "n": 3,
+          "mean": 0.15965443352858225,
+          "median": 0.16048474609851837,
+          "n_ge_0p825": 0,
+          "frac_ge_0p825": 0.0
+        },
+        "tugboat": {
+          "n": 12,
+          "mean": 0.4217175021767616,
+          "median": 0.42191384732723236,
+          "n_ge_0p825": 0,
+          "frac_ge_0p825": 0.0
+        },
+        "building": {
+          "n": 13,
+          "mean": 0.6714407664078933,
+          "median": 0.6353814005851746,
+          "n_ge_0p825": 4,
+          "frac_ge_0p825": 0.3076923076923077
+        },
+        "tower lighthouse": {
+          "n": 3,
+          "mean": 0.814999520778656,
+          "median": 0.8135638236999512,
+          "n_ge_0p825": 0,
+          "frac_ge_0p825": 0.0
+        },
+        "barge tugboat ferry": {
+          "n": 1,
+          "mean": 0.22446641325950623,
+          "median": 0.22446641325950623,
+          "n_ge_0p825": 0,
+          "frac_ge_0p825": 0.0
+        }
+      }
+    },
+    "night_tanker": {
+      "n_scored_events": 64,
+      "prob_stats": {
+        "n": 64,
+        "mean": 0.7974205000791699,
+        "median": 0.8637157380580902,
+        "p10": 0.765242874622345,
+        "p90": 0.8644652962684631,
+        "min": 0.04147384315729141,
+        "max": 0.8649855256080627
+      },
+      "n_accepted_at_0p825": 41,
+      "frac_accepted_at_0p825": 0.640625,
+      "n_ge_v2_tau_0p8823": 0,
+      "frac_ge_v2_tau_0p8823": 0.0,
+      "per_class": {
+        "building": {
+          "n": 18,
+          "mean": 0.8110569516817728,
+          "median": 0.8052205145359039,
+          "n_ge_0p825": 3,
+          "frac_ge_0p825": 0.16666666666666666
+        },
+        "ferry yacht": {
+          "n": 3,
+          "mean": 0.07368662456671397,
+          "median": 0.08445815742015839,
+          "n_ge_0p825": 0,
+          "frac_ge_0p825": 0.0
+        },
+        "barge ferry yacht": {
+          "n": 1,
+          "mean": 0.3179813623428345,
+          "median": 0.3179813623428345,
+          "n_ge_0p825": 0,
+          "frac_ge_0p825": 0.0
+        },
+        "rope": {
+          "n": 38,
+          "mean": 0.8641190042621211,
+          "median": 0.8641794919967651,
+          "n_ge_0p825": 38,
+          "frac_ge_0p825": 1.0
+        },
+        "bird": {
+          "n": 4,
+          "mean": 0.7650808691978455,
+          "median": 0.7651158571243286,
+          "n_ge_0p825": 0,
+          "frac_ge_0p825": 0.0
+        }
+      }
+    }
+  },
+  "aggregate": {
+    "prob_stats": {
+      "n": 390,
+      "mean": 0.8194793641383666,
+      "median": 0.864350289106369,
+      "p10": 0.5440974831581116,
+      "p90": 1.0,
+      "min": 5.638492552861862e-07,
+      "max": 1.0
+    },
+    "n_accepted_at_0p825": 273,
+    "frac_accepted_at_0p825": 0.7,
+    "n_ge_v2_tau_0p8823": 123,
+    "frac_ge_v2_tau_0p8823": 0.3153846153846154
+  },
+  "v2_characterize_sixbag_reference": {
+    "source": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_characterize_sixbag_active_20260419/summary/characterize_sixbag_summary.json",
+    "per_bag": {
+      "dusk_barge": {
+        "v2_n": 57,
+        "v2_mean_prob": 0.4626374809365523,
+        "v2_median_prob": 0.4492102563381195,
+        "v2_packaged_frac_at_0p8823": 0.0,
+        "v2_char_frac_at_0p5": 0.08771929824561403
+      },
+      "dusk_mooring": {
+        "v2_n": 41,
+        "v2_mean_prob": 0.5016384684458012,
+        "v2_median_prob": 0.46702584624290466,
+        "v2_packaged_frac_at_0p8823": 0.04878048780487805,
+        "v2_char_frac_at_0p5": 0.0975609756097561
+      },
+      "dusk_party_glare": {
+        "v2_n": 41,
+        "v2_mean_prob": 0.9679732947814755,
+        "v2_median_prob": 1.0,
+        "v2_packaged_frac_at_0p8823": 0.8536585365853658,
+        "v2_char_frac_at_0p5": 1.0
+      },
+      "move_pass_launch": {
+        "v2_n": 50,
+        "v2_mean_prob": 0.5353125435113907,
+        "v2_median_prob": 0.5003920495510101,
+        "v2_packaged_frac_at_0p8823": 0.0,
+        "v2_char_frac_at_0p5": 0.5
+      },
+      "night_bridge": {
+        "v2_n": 90,
+        "v2_mean_prob": 0.42796989977359773,
+        "v2_median_prob": 0.4633830040693283,
+        "v2_packaged_frac_at_0p8823": 0.18888888888888888,
+        "v2_char_frac_at_0p5": 0.4666666666666667
+      },
+      "night_tanker": {
+        "v2_n": 100,
+        "v2_mean_prob": 0.45112228363752366,
+        "v2_median_prob": 0.4178799241781235,
+        "v2_packaged_frac_at_0p8823": 0.0,
+        "v2_char_frac_at_0p5": 0.21
+      }
+    },
+    "note": "v2 characterize six-bag (tau_packaged=0.8823, tau_char=0.5)"
+  }
+}

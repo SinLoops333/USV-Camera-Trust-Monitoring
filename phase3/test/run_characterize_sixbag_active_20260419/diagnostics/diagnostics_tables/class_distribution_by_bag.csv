@@ -1,0 +1,36 @@
+bag_id,class_name,count,fraction_within_bag
+dusk_barge,rope,43,0.7543859649122807
+dusk_barge,tower lighthouse,5,0.08771929824561403
+dusk_barge,antenna,4,0.07017543859649122
+dusk_barge,boat,1,0.017543859649122806
+dusk_barge,building lighthouse,1,0.017543859649122806
+dusk_barge,tugboat,1,0.017543859649122806
+dusk_barge,antenna crane,1,0.017543859649122806
+dusk_barge,mast antenna,1,0.017543859649122806
+dusk_mooring,building,32,0.7804878048780488
+dusk_mooring,buoy,3,0.07317073170731707
+dusk_mooring,rope,2,0.04878048780487805
+dusk_mooring,tugboat sailboat,2,0.04878048780487805
+dusk_mooring,tugboat,1,0.024390243902439025
+dusk_mooring,sailboat,1,0.024390243902439025
+dusk_party_glare,pier bridge,27,0.6585365853658537
+dusk_party_glare,bridge,13,0.3170731707317073
+dusk_party_glare,ship,1,0.024390243902439025
+move_pass_launch,building,18,0.36
+move_pass_launch,person,15,0.3
+move_pass_launch,antenna crane,6,0.12
+move_pass_launch,crane,6,0.12
+move_pass_launch,vessel tugboat,3,0.06
+move_pass_launch,mast antenna crane,2,0.04
+night_bridge,bridge,58,0.6444444444444445
+night_bridge,tugboat,12,0.13333333333333333
+night_bridge,building,12,0.13333333333333333
+night_bridge,tower lighthouse,5,0.05555555555555555
+night_bridge,barge,1,0.011111111111111112
+night_bridge,tugboat ferry,1,0.011111111111111112
+night_bridge,barge tugboat ferry,1,0.011111111111111112
+night_tanker,rope,54,0.54
+night_tanker,building,36,0.36
+night_tanker,bird,5,0.05
+night_tanker,ferry yacht,4,0.04
+night_tanker,tower lighthouse,1,0.01

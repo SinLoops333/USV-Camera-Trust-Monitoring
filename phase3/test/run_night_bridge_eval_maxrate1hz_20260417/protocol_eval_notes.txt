@@ -1,0 +1,4 @@
+Evaluation-only protocol change (does not alter configs/paired_stack.yaml or live defaults):
+- run_phase3_bag_eval.sh --max-rate-hz 1.0
+- Baseline bag-eval producer default remains max_rate_hz:=0.2 in launch files.
+- Other settings: replay -r 0.5, --duration 60 (bag timeline), --warmup 300, cleanup ON.

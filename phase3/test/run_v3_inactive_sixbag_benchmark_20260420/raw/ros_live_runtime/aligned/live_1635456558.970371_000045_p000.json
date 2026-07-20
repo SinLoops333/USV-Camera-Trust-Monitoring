@@ -1,0 +1,155 @@
+{
+  "frame_id": "live_1635456558.970371_000045",
+  "proposal_index": 0,
+  "bbox": {
+    "xyxy": [
+      414.980712890625,
+      329.308837890625,
+      442.1568298339844,
+      380.71990966796875
+    ],
+    "score": 0.4333709478378296,
+    "class_id": 719397,
+    "class_name": "antenna crane",
+    "logits": null,
+    "track_id": null,
+    "prev_frame_ref": null
+  },
+  "context": {
+    "schema_version": "1.0",
+    "branch_impl": "mask2former_swin_tiny_ade",
+    "frame_id": "live_1635456558.970371_000045",
+    "bag_id": "inactive_v3_sixbag",
+    "timestamp_sec": 1635456558.9703712,
+    "source_frame_path": "ros_live",
+    "mask": {
+      "path": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_v3_inactive_sixbag_benchmark_20260420/raw/ros_live_runtime/masks/live_1635456558.970371_000045_water.png",
+      "format": "png_u8",
+      "encoding": "mono8_water_255"
+    },
+    "summary": {
+      "water_area_frac": 0.540228271484375,
+      "otsu_thr": null,
+      "shoreline_row_approx": 467,
+      "dominant_non_water_frac": null,
+      "extra": {
+        "ade_top_class_fracs": [
+          [
+            26,
+            0.53984375
+          ],
+          [
+            2,
+            0.4073089599609375
+          ],
+          [
+            1,
+            0.041521453857421876
+          ],
+          [
+            93,
+            0.00679931640625
+          ],
+          [
+            76,
+            0.002767181396484375
+          ],
+          [
+            4,
+            0.001343536376953125
+          ],
+          [
+            21,
+            0.000384521484375
+          ],
+          [
+            103,
+            3.1280517578125e-05
+          ]
+        ]
+      }
+    },
+    "branch_meta": {
+      "hf_model_id": "facebook/mask2former-swin-tiny-ade-semantic",
+      "backend": "mask2former",
+      "ade_water_class_ids": [
+        21,
+        26,
+        60,
+        104,
+        109,
+        113,
+        128
+      ],
+      "mask_encoding": "mono8_water_255"
+    },
+    "semantic_class_histogram": [
+      [
+        26,
+        0.53984375
+      ],
+      [
+        2,
+        0.4073089599609375
+      ],
+      [
+        1,
+        0.041521453857421876
+      ],
+      [
+        93,
+        0.00679931640625
+      ],
+      [
+        76,
+        0.002767181396484375
+      ],
+      [
+        4,
+        0.001343536376953125
+      ],
+      [
+        21,
+        0.000384521484375
+      ],
+      [
+        103,
+        3.1280517578125e-05
+      ]
+    ]
+  },
+  "aligned": {
+    "water_frac_inside_box": 0.0,
+    "water_frac_in_expanded_roi": 0.0,
+    "iou_water_mask_box": 0.0,
+    "expanded_roi_xyxy": [
+      410.0,
+      320.0,
+      447.0,
+      390.0
+    ],
+    "shoreline_distance_px": 112.0,
+    "context_patch_path": null,
+    "tensor_placeholder_uri": null,
+    "feature_dict": {
+      "box_area_frac_of_frame": 0.0010711669921875
+    }
+  },
+  "pair_meta": {
+    "live_ros_producer": true,
+    "proposal_branch": "grounding_dino",
+    "context_branch": "mask2former_swin_tiny_ade",
+    "dino_proposal_cleanup_stats": {
+      "enabled": true,
+      "n_raw": 19,
+      "n_kept": 17,
+      "n_suppressed": 2,
+      "config": {
+        "require_same_class": true,
+        "contain_min_ratio": 0.92,
+        "duplicate_iou_min": 0.65,
+        "contain_min_area_px": 400.0
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+# Phase 5 PRIMARY: proposal-context reliability classification + MC dropout
+# See docs/PHASE_5_PLAN.md
+# Active stack: Grounding DINO + Mask2Former (see configs/paired_stack.yaml).
+# DINO + legacy_waterseg labels (baseline): generate with paired_stack_dino_legacy_waterseg_baseline.yaml + label path of your choice.
+#
+# Packaged deploy/eval default (PR-AUC checkpoint + validation-calibrated threshold, NOT 0.5):
+#   configs/active_reliability_operating_point.json
+#   docs/ACTIVE_RELIABILITY_OPERATING_POINT.md
+# Eval: PYTHONPATH=. python3 training/eval_reliability_operating_point.py
+
+project_root: "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart"
+
+# Optional pointer for tooling; training does not require this key.
+reliability_operating_point: "configs/active_reliability_operating_point.json"
+
+# Branch stack paths (manifest locations); override any key by setting it here explicitly.
+paired_stack_config: "configs/paired_stack.yaml"
+
+proposal_paired_manifest: null  # if null, loaded from paired_stack_config
+label_artifact: "data/labels/reliability_proxy_v2_dino_mask2former.jsonl"
+label_spec_path: "configs/label_spec_reliability_v2.yaml"
+
+val_bags:
+  - night_tanker
+  - move_pass_launch
+
+seed: 42
+batch_size: 32
+epochs: 60
+lr: 0.001
+hidden: 64
+dropout: 0.2   # active during train; keep on for MC eval
+device: "cpu"
+
+# MC dropout evaluation (validation / inference-style)
+mc_samples: 30
+mc_eval_every_epochs: 10
+
+output_dir: "outputs/phase5_reliability"

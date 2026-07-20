@@ -1,0 +1,11 @@
+data/frames/**/*.png
+outputs/**/*
+logs/*.log
+*.pt
+models/yolo_weights/*.pt
+__pycache__/
+.pytest_cache/
+
+# Paired pipeline regenerable artifacts (large)
+data/branch_outputs/
+data/paired/

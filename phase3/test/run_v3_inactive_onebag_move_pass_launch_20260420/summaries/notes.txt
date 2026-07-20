@@ -1,0 +1,37 @@
+INACTIVE V3 ONE-BAG DRY RUN — move_pass_launch
+
+active = false. metrics_suspicious = true. NOT for activation. NOT runtime tau.
+
+Summary
+- 94 v3 events on move_pass_launch at characterize protocol (rate 0.5, duration 60, max_rate 1 Hz).
+- v3 mean prob_reliable = 0.826 (min 0.659, max 0.918, median 0.864).
+- 54/94 = 57.4% accepted at offline characterization threshold 0.825.
+
+Compared to the v2 characterize reference for the same bag
+(test/run_characterize_sixbag_active_20260419/move_pass_launch/, 50 events):
+- v2 mean prob = 0.535, v2 packaged threshold 0.8823 accepted 0%, v2 characterization 0.5 accepted 50%.
+- v3 over-scores noticeably relative to v2 on this bag.
+
+Per-proposal-class findings
+- antenna crane (n=20): mean 0.867, 100% accepted at 0.825  — offline-suspicious pattern confirmed.
+- crane        (n=15): mean 0.864, 100% accepted at 0.825  — offline-suspicious pattern confirmed.
+- person       (n=16): mean 0.914, 100% accepted at 0.825  — plausibly useful.
+- building     (n=36): mean 0.758, 2.8% accepted at 0.825  — appropriately down-weighted.
+- mast antenna, tugboat, vessel tugboat, ship (n=1-2): low/mid scores. Small-n only.
+
+Interpretation
+- Plumbing works: inactive launch wrapper + runtime-schema shim correctly loaded v3 weights and tau=0.825 via the reliability node (banner confirmed).
+- Collector caveat: camera_phase3_bag_eval_collector_node loads decision_threshold and run_id from the ACTIVE operating-point JSON, so events.jsonl carries 0.8823 and run_interactfeat_v20_20260416 in those fields even though scoring used v3. The prob_reliable values ARE v3 outputs. The summarizer's characterization column (0.825) is the authoritative v3 acceptance fraction.
+- Over-permissive behavior predicted by offline validation shows up clearly on this bag: mean 0.826, 57% accepted, cranes always accepted.
+
+Safety
+- configs/active_reliability_operating_point.json  sha256 unchanged.
+- configs/paired_stack.yaml                        sha256 unchanged.
+- outputs/.../run_v3_enriched_v1_20260420/checkpoint_best_pr_auc.pt  sha256 unchanged.
+- outputs/.../run_interactfeat_v20_20260416/checkpoint_best_pr_auc.pt  sha256 unchanged.
+- inactive_v3_eval_package/inactive_v3_eval_config.yaml and inactive_v3_operating_point_candidates.json sha256 unchanged.
+- No rosbag writes, no image-level perturbation, no six-bag benchmark, no active deployment artifact created.
+
+Readiness
+- inactive_v3_onebag_dry_run_passed_ready_for_sixbag_inactive_benchmark (plumbing works)
+  with an annotation: v3 exhibits the expected offline-suspicious over-scoring on this bag.

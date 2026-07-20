@@ -1,0 +1,20 @@
+# Phase 5 AUXILIARY: heteroscedastic IoU regression (pretext / baseline)
+# See docs/PHASE_5_PLAN.md — primary task is reliability classification.
+
+project_root: "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart"
+paired_stack_config: "configs/paired_stack.yaml"
+proposal_paired_manifest: null
+
+val_bags:
+  - night_tanker
+  - move_pass_launch
+
+seed: 42
+batch_size: 32
+epochs: 60
+lr: 0.001
+hidden: 64
+dropout: 0.1
+device: "cpu"
+
+output_dir: "outputs/phase5_iou_baseline"

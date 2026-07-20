@@ -1,0 +1,26 @@
+review_id,human_label,bag_id,stratum,proposal_class_name,v2_bag_tier,v2_rule_philosophy_note,packaged_runtime_mismatch_with_human_useful
+DPG_POS_01,reliable_useful,dusk_party_glare,packaged_reliable,pier bridge,degraded,R3/R5/R4 apply; tier allows R4 weak-pair negatives; positives require joint score+IoU+wf,False
+DPG_POS_02,reliable_useful,dusk_party_glare,packaged_reliable,pier bridge,degraded,same,False
+DPG_POS_03,reliable_useful,dusk_party_glare,packaged_reliable,bridge,degraded,same,False
+DPG_POS_04,reliable_useful,dusk_party_glare,packaged_reliable,bridge,degraded,same,False
+NB_HI_01,ambiguous,night_bridge,high_midband,tugboat,degraded,R4 can force negatives when score+IoU weak together; high wf common — geometry unlike bridge positives,False
+NB_HI_02,ambiguous,night_bridge,high_midband,tugboat,degraded,same,False
+NB_HI_03,reliable_useful,night_bridge,high_midband,tugboat,degraded,same,True
+NB_HI_04,reliable_useful,night_bridge,high_midband,building,degraded,same,True
+NB_HI_05,reliable_useful,night_bridge,high_midband,building,degraded,same,True
+NB_HI_06,reliable_useful,night_bridge,high_midband,building,degraded,same,True
+MPL_LOW_01,reliable_useful,move_pass_launch,low_midband,building,nominal,R7 path possible if wf high and iou in moderate band; rope-like low IoU often misses R3,True
+MPL_LOW_02,reliable_useful,move_pass_launch,low_midband,person,nominal,same,True
+MPL_LOW_03,reliable_useful,move_pass_launch,low_midband,building,nominal,same,True
+MPL_LOW_04,reliable_useful,move_pass_launch,low_midband,person,nominal,same,True
+MPL_LOW_05,reliable_useful,move_pass_launch,low_midband,building,nominal,same,True
+DB_ROPE_01,reliable_useful,dusk_barge,low_score,rope,nominal,Thin rigging → low mask IoU; often R6 unless R5 fires; class not in rules → systematic mismatch risk,True
+DB_ROPE_02,reliable_useful,dusk_barge,low_score,rope,nominal,same,True
+DB_ROPE_03,reliable_useful,dusk_barge,low_score,rope,nominal,same,True
+DB_ROPE_04,reliable_useful,dusk_barge,low_score,rope,nominal,same,True
+NT_ROPE_01,reliable_useful,night_tanker,low_score,rope,degraded,R4 + low IoU regime; rope-heavy bags align with regime diagnosis “compressed scores”,True
+NT_ROPE_02,reliable_useful,night_tanker,low_score,rope,degraded,same,True
+NT_BLD_01,reliable_useful,night_tanker,low_score,building,degraded,same,True
+NT_BLD_02,reliable_useful,night_tanker,low_score,building,degraded,same,True
+DM_TAIL_01,reliable_useful,dusk_mooring,high_midband,tugboat,nominal,Nominal tier: no R4; R7/R5/R6 tradeoffs depend on iou+wf from manifest,True
+DM_TAIL_02,reliable_useful,dusk_mooring,low_midband,building,nominal,same,True

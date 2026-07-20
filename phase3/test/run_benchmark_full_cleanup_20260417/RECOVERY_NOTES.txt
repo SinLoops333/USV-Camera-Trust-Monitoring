@@ -1,0 +1,11 @@
+Operational note (2026-04-17)
+
+The first benchmark invocation logged events under ~/.ros/... because run_phase3_bag_eval.sh
+passed a relative --out path to roslaunch; the collector resolves output_dir from the ROS
+cwd. The script now normalizes --out to an absolute path before roslaunch.
+
+This bundle’s raw/events.jsonl was recovered from:
+  ~/.ros/test/run_benchmark_full_cleanup_20260417/raw/events.jsonl
+and matches the aligned JSON under raw/ros_live_runtime/ (see launch.log).
+
+Future runs write events directly under this run’s raw/ directory.

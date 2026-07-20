@@ -1,0 +1,365 @@
+# ============================================================================
+# Camera trust pipeline -- bag suite definitions
+#
+# Used by run_bag_suite.py to evaluate the trust pipeline on batches of bags.
+# Each suite defines a list of bags with labels and categories, plus optional
+# per-suite launch argument overrides.
+#
+# Paths support ~ (home) expansion.  Missing bags are skipped at runtime.
+# ============================================================================
+
+defaults:
+  playback_rate: 3.0
+  timeout_sec: 600
+  pre_play_settle_sec: 4.0
+  post_play_grace_sec: 2.0
+  launch_args:
+    phenomenon: newbags
+    calib_samples: 120
+    learn_enabled: false
+    enable_overlay: true
+    enable_metrics: true
+    enable_profile_manager: true
+    enable_trust: true
+    enable_safety: true
+    enable_drift_builder: false
+
+# --------------------------------------------------------------------------
+# Auxiliary ROS topics to log (rostopic echo -p) per bag.
+# Each entry: [topic_name, output_stem]  ->  aux_<stem>.csv
+# --------------------------------------------------------------------------
+aux_topics:
+  - ["/camera/active_profile",    "active_profile"]
+  - ["/camera/profile_switch",    "profile_switch"]
+  - ["/camera/curve_top_causes",  "curve_top_causes"]
+
+# ============================  SUITES  ====================================
+
+suites:
+
+  # ----- Minimal smoke test (section 9.3) ---------------------------------
+  smoke_test:
+    description: "Quick 2-bag sanity check (~2 min at 3x)"
+    bags:
+      - path: ~/bags/usv/newbags_2021/dusk_barge.bag
+        label: dusk_barge
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/night_bridge.bag
+        label: night_bridge
+        category: nominal
+
+  # ----- Nominal marine (5 clean USV bags) ---------------------------------
+  nominal_marine:
+    description: "Clean USV bags for baseline validation"
+    bags:
+      - path: ~/bags/usv/newbags_2021/dusk_barge.bag
+        label: dusk_barge
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/dusk_mooring.bag
+        label: dusk_mooring
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/move_pass_launch.bag
+        label: move_pass_launch
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/night_bridge.bag
+        label: night_bridge
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/night_tanker.bag
+        label: night_tanker
+        category: nominal
+
+  # ----- Natural stress (challenging but non-injected) ---------------------
+  natural_stress:
+    description: "Challenging but non-injected conditions"
+    bags:
+      - path: ~/bags/usv/newbags_2021/dusk_party_glare.bag
+        label: dusk_party_glare
+        category: natural_stress
+
+  # ----- Full regression (normal + glare + perturbation, section 9.3) ------
+  full_regression:
+    description: "Normal + glare + 3 perturbation bags for regression"
+    bags:
+      - path: ~/bags/usv/newbags_2021/dusk_barge.bag
+        label: dusk_barge
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/dusk_mooring.bag
+        label: dusk_mooring
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/move_pass_launch.bag
+        label: move_pass_launch
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/night_bridge.bag
+        label: night_bridge
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/night_tanker.bag
+        label: night_tanker
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/dusk_party_glare.bag
+        label: dusk_party_glare
+        category: natural_stress
+      - path: ~/bags/new_bags/out_uniform_batch/0good/33rain.bag
+        label: 33rain
+        category: rain
+      - path: ~/bags/new_bags/out_uniform_batch/0good/47fog.bag
+        label: 47fog
+        category: fog
+      - path: ~/bags/new_bags/out_uniform_batch/0good/28shake.bag
+        label: 28shake
+        category: shake
+
+  # ----- Phase-4 clean bags ------------------------------------------------
+  phase4_clean:
+    description: "Phase-4 bags identified as clean conditions"
+    bags:
+      - path: ~/bags/new_bags/out_uniform_batch/0good/70clear.bag
+        label: 70clear
+        category: nominal
+
+  # ----- Phase-4 perturbation (single-phenomenon) --------------------------
+  phase4_perturbation:
+    description: "Phase-4 bags with weather / motion perturbations"
+    bags:
+      # Rain
+      - path: ~/bags/new_bags/out_uniform_batch/0good/33rain.bag
+        label: 33rain
+        category: rain
+      - path: ~/bags/new_bags/out_uniform_batch/0good/37rain.bag
+        label: 37rain
+        category: rain
+      - path: ~/bags/new_bags/out_uniform_batch/0good/38rain.bag
+        label: 38rain
+        category: rain
+      - path: ~/bags/new_bags/out_uniform_batch/0good/43rain.bag
+        label: 43rain
+        category: rain
+      - path: ~/bags/new_bags/out_uniform_batch/0good/58rain.bag
+        label: 58rain
+        category: rain
+      - path: ~/bags/new_bags/out_uniform_batch/0good/60rain.bag
+        label: 60rain
+        category: rain
+      - path: ~/bags/new_bags/out_uniform_batch/0good/61rain.bag
+        label: 61rain
+        category: rain
+      # Fog
+      - path: ~/bags/new_bags/out_uniform_batch/0good/47fog.bag
+        label: 47fog
+        category: fog
+      - path: ~/bags/new_bags/out_uniform_batch/0good/64fog.bag
+        label: 64fog
+        category: fog
+      # Shake
+      - path: ~/bags/new_bags/out_uniform_batch/0good/28shake.bag
+        label: 28shake
+        category: shake
+      - path: ~/bags/new_bags/out_uniform_batch/0good/30shake.bag
+        label: 30shake
+        category: shake
+      - path: ~/bags/new_bags/out_uniform_batch/0good/54shake.bag
+        label: 54shake
+        category: shake
+      - path: ~/bags/new_bags/out_uniform_batch/0good/6shake.bag
+        label: 6shake
+        category: shake
+      - path: ~/bags/new_bags/out_uniform_batch/0good/65boat_shake.bag
+        label: 65boat_shake
+        category: shake
+      - path: ~/bags/new_bags/out_uniform_batch/0good/69shake.bag
+        label: 69shake
+        category: shake
+      - path: ~/bags/new_bags/out_uniform_batch/0good/99shake.bag
+        label: 99shake
+        category: shake
+      - path: ~/bags/new_bags/out_uniform_batch/0good/106shake.bag
+        label: 106shake
+        category: shake
+
+  # ----- Phase-4 compound perturbations ------------------------------------
+  phase4_compound:
+    description: "Compound perturbations (rain+shake, fog+shake, spray+boat, etc.)"
+    bags:
+      - path: ~/bags/new_bags/out_uniform_batch/0good/62rain_shake.bag
+        label: 62rain_shake
+        category: compound
+      - path: ~/bags/new_bags/out_uniform_batch/0good/32bump_rain.bag
+        label: 32bump_rain
+        category: compound
+      - path: ~/bags/new_bags/out_uniform_batch/0good/48shake_fog.bag
+        label: 48shake_fog
+        category: compound
+      - path: ~/bags/new_bags/out_uniform_batch/0good/49boat_fog.bag
+        label: 49boat_fog
+        category: compound
+      - path: ~/bags/new_bags/out_uniform_batch/0good/52spray_boat_shake.bag
+        label: 52spray_boat_shake
+        category: compound
+      - path: ~/bags/new_bags/out_uniform_batch/0good/53spray_boat.bag
+        label: 53spray_boat
+        category: compound
+      - path: ~/bags/new_bags/out_uniform_batch/0good/67spray_boat.bag
+        label: 67spray_boat
+        category: compound
+      - path: ~/bags/new_bags/out_uniform_batch/0good/68boat_spray.bag
+        label: 68boat_spray
+        category: compound
+
+  # ----- Ablation representative subset (8 bags spanning all categories) -----
+  ablation_representative:
+    description: "Representative subset for ablation experiments"
+    bags:
+      - path: ~/bags/usv/newbags_2021/dusk_barge.bag
+        label: dusk_barge
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/night_bridge.bag
+        label: night_bridge
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/dusk_party_glare.bag
+        label: dusk_party_glare
+        category: natural_stress
+      - path: ~/bags/new_bags/out_uniform_batch/0good/33rain.bag
+        label: 33rain
+        category: rain
+      - path: ~/bags/new_bags/out_uniform_batch/0good/47fog.bag
+        label: 47fog
+        category: fog
+      - path: ~/bags/new_bags/out_uniform_batch/0good/28shake.bag
+        label: 28shake
+        category: shake
+      - path: ~/bags/new_bags/out_uniform_batch/0good/62rain_shake.bag
+        label: 62rain_shake
+        category: compound
+      - path: ~/bags/new_bags/out_uniform_batch/0good/52spray_boat_shake.bag
+        label: 52spray_boat_shake
+        category: compound
+
+  # ----- Ablation 2.4: Disable confidence-aware fusion ----------------------
+  ablation_no_conf_fusion:
+    description: "Ablation: fixed beta (no confidence modulation)"
+    launch_args:
+      conf_fusion_enabled: false
+    bags:
+      - path: ~/bags/usv/newbags_2021/dusk_barge.bag
+        label: dusk_barge
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/night_bridge.bag
+        label: night_bridge
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/dusk_party_glare.bag
+        label: dusk_party_glare
+        category: natural_stress
+      - path: ~/bags/new_bags/out_uniform_batch/0good/33rain.bag
+        label: 33rain
+        category: rain
+      - path: ~/bags/new_bags/out_uniform_batch/0good/47fog.bag
+        label: 47fog
+        category: fog
+      - path: ~/bags/new_bags/out_uniform_batch/0good/28shake.bag
+        label: 28shake
+        category: shake
+      - path: ~/bags/new_bags/out_uniform_batch/0good/62rain_shake.bag
+        label: 62rain_shake
+        category: compound
+      - path: ~/bags/new_bags/out_uniform_batch/0good/52spray_boat_shake.bag
+        label: 52spray_boat_shake
+        category: compound
+
+  # ----- Ablation 2.5: Disable alarm persistence (frame-wise) ---------------
+  ablation_no_persistence:
+    description: "Ablation: frame-wise alarms (no N-of-M persistence)"
+    launch_args:
+      alarm_persist_window: 1
+      alarm_escalate_n: 1
+      alarm_deescalate_n: 1
+    bags:
+      - path: ~/bags/usv/newbags_2021/dusk_barge.bag
+        label: dusk_barge
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/night_bridge.bag
+        label: night_bridge
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/dusk_party_glare.bag
+        label: dusk_party_glare
+        category: natural_stress
+      - path: ~/bags/new_bags/out_uniform_batch/0good/33rain.bag
+        label: 33rain
+        category: rain
+      - path: ~/bags/new_bags/out_uniform_batch/0good/47fog.bag
+        label: 47fog
+        category: fog
+      - path: ~/bags/new_bags/out_uniform_batch/0good/28shake.bag
+        label: 28shake
+        category: shake
+      - path: ~/bags/new_bags/out_uniform_batch/0good/62rain_shake.bag
+        label: 62rain_shake
+        category: compound
+      - path: ~/bags/new_bags/out_uniform_batch/0good/52spray_boat_shake.bag
+        label: 52spray_boat_shake
+        category: compound
+
+  # ----- Ablation 2.6: Uniform metric weights --------------------------------
+  ablation_uniform_weights:
+    description: "Ablation: uniform metric weights (all 1.0)"
+    launch_args:
+      metric_weights_yaml: ""
+    bags:
+      - path: ~/bags/usv/newbags_2021/dusk_barge.bag
+        label: dusk_barge
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/night_bridge.bag
+        label: night_bridge
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/dusk_party_glare.bag
+        label: dusk_party_glare
+        category: natural_stress
+      - path: ~/bags/new_bags/out_uniform_batch/0good/33rain.bag
+        label: 33rain
+        category: rain
+      - path: ~/bags/new_bags/out_uniform_batch/0good/47fog.bag
+        label: 47fog
+        category: fog
+      - path: ~/bags/new_bags/out_uniform_batch/0good/28shake.bag
+        label: 28shake
+        category: shake
+      - path: ~/bags/new_bags/out_uniform_batch/0good/62rain_shake.bag
+        label: 62rain_shake
+        category: compound
+      - path: ~/bags/new_bags/out_uniform_batch/0good/52spray_boat_shake.bag
+        label: 52spray_boat_shake
+        category: compound
+
+  # ----- Experiment 2.8: Online adaptation test (optional) -------------------
+  adaptation_test:
+    description: "Online adaptation test (learn_enabled=true on nominal)"
+    launch_args:
+      learn_enabled: true
+    bags:
+      - path: ~/bags/usv/newbags_2021/dusk_barge.bag
+        label: dusk_barge
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/dusk_mooring.bag
+        label: dusk_mooring
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/move_pass_launch.bag
+        label: move_pass_launch
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/night_bridge.bag
+        label: night_bridge
+        category: nominal
+      - path: ~/bags/usv/newbags_2021/night_tanker.bag
+        label: night_tanker
+        category: nominal
+
+  # ----- Legacy original profiles (used for profile building) ---------------
+  legacy_profiles:
+    description: "Original bags used for baseline profile building"
+    bags:
+      - path: ~/bags/usv/basin.bag
+        label: basin
+        category: nominal
+      - path: ~/bags/usv/ferry.bag
+        label: ferry
+        category: nominal
+      - path: ~/bags/usv/sunset_ride.bag
+        label: sunset_ride
+        category: nominal

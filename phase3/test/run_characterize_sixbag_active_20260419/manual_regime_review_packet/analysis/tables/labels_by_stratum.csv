@@ -1,0 +1,5 @@
+stratum,n_total,ambiguous,reliable_useful
+packaged_reliable,4,0,4
+high_midband,7,2,5
+low_midband,6,0,6
+low_score,8,0,8

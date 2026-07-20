@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FusionInput",
+  "type": "object",
+  "required": ["schema_version", "pairs"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "fusion_meta": { "type": "object" },
+    "pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["frame_id", "proposal_index", "bbox", "context", "aligned"],
+        "properties": {
+          "frame_id": { "type": "string" },
+          "proposal_index": { "type": "integer" },
+          "bbox": { "type": "object" },
+          "context": { "type": "object" },
+          "aligned": {
+            "type": "object",
+            "required": [
+              "water_frac_inside_box",
+              "water_frac_in_expanded_roi",
+              "iou_water_mask_box",
+              "expanded_roi_xyxy"
+            ],
+            "properties": {
+              "water_frac_inside_box": { "type": "number" },
+              "water_frac_in_expanded_roi": { "type": "number" },
+              "iou_water_mask_box": { "type": "number" },
+              "expanded_roi_xyxy": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+              "shoreline_distance_px": { "type": ["number", "null"] },
+              "context_patch_path": { "type": ["string", "null"] },
+              "tensor_placeholder_uri": { "type": ["string", "null"] },
+              "feature_dict": { "type": "object" }
+            }
+          },
+          "pair_meta": { "type": "object" }
+        }
+      }
+    }
+  }
+}

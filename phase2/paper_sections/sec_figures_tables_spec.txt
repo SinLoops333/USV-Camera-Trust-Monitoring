@@ -1,0 +1,205 @@
+% ==========================================================================
+%  FIGURE AND TABLE SPECIFICATIONS
+%  Describes each figure/table the paper needs, data source, and
+%  how to generate it from Stage 2 experiment outputs.
+% ==========================================================================
+
+% ------------------------------------------------------------------
+% FIGURE 1: System Architecture Diagram
+% ------------------------------------------------------------------
+% Type: Block diagram / flow graph
+% Source: Manual Tikz/PGF or rendered Mermaid
+% Content:
+%   6 nodes with labeled edges showing topic names:
+%     Bag/Camera -> Overlay -> Metrics -> {Trust, ProfileMgr, DriftBuilder}
+%     ProfileMgr -> Trust (active_profile)
+%     Trust -> Safety (alarm_level)
+%     Trust -> ProfileMgr (alarm_level, alarm_reason)
+% Style: Clean box-and-arrow, consistent with ROS architecture conventions
+% Label: fig:architecture
+%
+% Mermaid source (convert to Tikz for paper):
+%   flowchart TD
+%     Bag["Bag / Live Camera<br>(CompressedImage)"]
+%       --> Overlay["camera_ai_overlay_node<br>(WaterSeg + YOLO)"]
+%     Overlay -->|"Image + mask"| Metrics["camera_ai_metrics_publisher_vec<br>(26 metrics/frame)"]
+%     Metrics -->|"schema + vec"| ProfileMgr["camera_baseline_adapt_manager<br>(fit scoring, switching)"]
+%     Metrics -->|"schema + vec"| Trust["camera_adaptive_trust_node_vec<br>(trust + alarms + CSV)"]
+%     Metrics -->|"schema + vec"| DriftBuilder["camera_drift_profile_builder<br>(optional, disabled)"]
+%     ProfileMgr -->|"active_profile"| Trust
+%     Trust -->|"alarm_level"| Safety["camera_safety_tier_policy<br>(speed_scale, fallback)"]
+%     Trust -->|"alarm_level,<br>alarm_reason"| ProfileMgr
+
+% ------------------------------------------------------------------
+% FIGURE 2: Trust Curve Sensitivity by Phenomenon and Level
+% ------------------------------------------------------------------
+% Type: Line plot with markers
+% Source: data/camera_trust_curve_by_level.csv
+% X-axis: Perturbation level (0, 20, 40, 60, 80, 100)
+% Y-axis: Trust curve score [0, 1]
+% Series: One line per phenomenon (base, drop, fog, rain, sunny)
+% Annotations: Alarm threshold line at 0.68
+% Label: fig:trust_sensitivity
+%
+% Generation:
+%   import pandas as pd
+%   import matplotlib.pyplot as plt
+%   df = pd.read_csv("data/camera_trust_curve_by_level.csv")
+%   for phen, grp in df.groupby("phenomenon"):
+%       plt.plot(grp["level"], grp["camera_trust_curve"], marker="o", label=phen)
+%   plt.axhline(0.68, ls="--", color="red", label="alarm threshold")
+
+% ------------------------------------------------------------------
+% FIGURE 3: Trust Time Series on Representative Bags
+% ------------------------------------------------------------------
+% Type: Multi-panel time series plot
+% Source: Stage 2 live CSVs (outputs/csv/live_*.csv or experiments/*/live.csv)
+% Panels: 3-4 panels showing trust_final, trust_curve, trust_ml, alarm_level
+%         for a nominal bag and a perturbation bag side by side
+% Recommended bags: dusk_barge (nominal), 33rain (perturbation)
+% Label: fig:trust_timeseries
+%
+% Generation: Use plotting/plot_adaptive_results.py as template
+%   or read live_*.csv and plot trust_final + alarm_level over frame index
+
+% ------------------------------------------------------------------
+% FIGURE 4: Trust Distribution Boxplots by Category
+% ------------------------------------------------------------------
+% Type: Grouped boxplot
+% Source: Stage 2 Experiment 2.2 combined CSVs
+% Groups: nominal, natural_stress, rain, fog, shake, compound
+% Y-axis: trust_final
+% Annotations: Alarm threshold at 0.68, hard threshold at 0.60
+% Label: fig:trust_boxplots
+%
+% Generation:
+%   Combine all per-bag CSVs from perturbation + nominal runs
+%   Group by category, plot boxplot of trust_final per category
+
+% ------------------------------------------------------------------
+% FIGURE 5: Alarm Persistence Effect
+% ------------------------------------------------------------------
+% Type: Dual-panel time series
+% Source: Stage 2 Experiment 2.5 (ablation_no_persistence vs baseline)
+% Panel A: raw_alarm_level (frame-wise) for a perturbation bag
+% Panel B: alarm_level (persisted) for the same bag
+% Shows: Chatter reduction visually
+% Label: fig:persistence_effect
+%
+% Alternative: Bar chart of alarm_transitions (baseline vs no-persistence)
+%   for each bag in the ablation set
+
+% ------------------------------------------------------------------
+% FIGURE 6: Metric Weight Bar Chart
+% ------------------------------------------------------------------
+% Type: Horizontal bar chart
+% Source: outputs/metric_weights_detail.csv
+% Bars: One per trust metric, ordered by weight
+% Values: weight column
+% Color-code: Segmentation metrics vs boat metrics
+% Label: fig:metric_weights
+%
+% Generation:
+%   df = pd.read_csv("outputs/metric_weights_detail.csv")
+%   df = df.sort_values("weight", ascending=True)
+%   plt.barh(df["metric"], df["weight"])
+
+% ------------------------------------------------------------------
+% FIGURE 7: Profile Fit Scores Over Time
+% ------------------------------------------------------------------
+% Type: Time series with colored regions
+% Source: Stage 2 aux_active_profile.csv and aux_profile_switch.csv
+% Shows: Active profile as colored background, fit scores as lines
+% Demonstrates: Dynamic profile selection responding to conditions
+% Label: fig:profile_switching
+%
+% Recommended bag: A back-to-back or long run that shows 1-2 switches
+
+% ------------------------------------------------------------------
+% TABLE 1: Nominal Results (tab:nominal_results)
+% ------------------------------------------------------------------
+% Already defined in sec_results.txt
+% Source: Stage 2 Experiment 2.1 regression_summary.csv
+% Columns: Bag, Category, Frames, Trust mu, Trust min, Alarm%, Hard%
+% Generate: analyze_stage2.py --latex -> regression_table.tex
+
+% ------------------------------------------------------------------
+% TABLE 2: Trust Curve by Level (tab:trust_curve_levels)
+% ------------------------------------------------------------------
+% Already defined in sec_results.txt
+% Source: data/camera_trust_curve_by_level.csv
+% Hard-coded from offline data (not experiment-dependent)
+
+% ------------------------------------------------------------------
+% TABLE 3: Perturbation Results (tab:perturbation_results)
+% ------------------------------------------------------------------
+% Already defined in sec_results.txt (placeholder)
+% Source: Stage 2 Experiment 2.2 perturbation_summary.csv
+% Columns: Category, N_bags, Trust mu, Trust sigma, Alarm Rate, Hard Rate
+% Generate: analyze_stage2.py --latex -> perturbation_table.tex
+
+% ------------------------------------------------------------------
+% TABLE 4: Profile Thresholds (tab:profile_thresholds)
+% ------------------------------------------------------------------
+% Already defined in sec_alarm_and_safety.txt
+% Source: outputs/profiles/*.json alarm_thresholds
+% Hard-coded from profile JSONs (not experiment-dependent)
+
+% ------------------------------------------------------------------
+% TABLE 5: Metric Weights (tab:metric_weights)
+% ------------------------------------------------------------------
+% Already defined in sec_metric_weighting.txt
+% Source: outputs/metric_weights_detail.csv
+% Hard-coded from offline computation (not experiment-dependent)
+
+% ------------------------------------------------------------------
+% TABLE 6: Trust Metrics and Polarity (in sec_trust_framework.txt)
+% ------------------------------------------------------------------
+% Hard-coded from code (lib/adaptive_trust_engine.py)
+% Not experiment-dependent
+
+% ------------------------------------------------------------------
+% TABLE 7-9: Ablation Tables (tab:ablation_conf/persist/weights)
+% ------------------------------------------------------------------
+% Already defined in sec_results.txt (placeholders)
+% Source: Stage 2 Experiments 2.4-2.6
+% Generate: analyze_stage2.py --latex -> ablation_table.tex
+
+% ------------------------------------------------------------------
+% TABLE 10: Safety Policy Mapping
+% ------------------------------------------------------------------
+% Already defined in sec_system_architecture.txt
+% Hard-coded from code (nodes/camera_safety_tier_policy.py)
+
+% ------------------------------------------------------------------
+% TABLE 11: System Parameters (optional appendix)
+% ------------------------------------------------------------------
+% Source: 00_paper_audit_report.txt Section 3 (Parameter Audit)
+% Lists all tunable parameters with code defaults, launch defaults,
+% and runtime values
+
+% ------------------------------------------------------------------
+% REGENERATION INSTRUCTIONS
+% ------------------------------------------------------------------
+%
+% After Stage 2 experiments are complete:
+%
+% 1. Run all experiments:
+%      cd src/camera/experiments
+%      ./run_stage2.py
+%
+% 2. Generate analysis tables (CSV + LaTeX):
+%      ./analyze_stage2.py --latex
+%
+% 3. Output files in experiments/stage2_analysis/:
+%      regression_summary.csv     -> Table 1
+%      perturbation_summary.csv   -> Table 3
+%      ablation_*.csv             -> Tables 7-9
+%      night_tanker_diagnosis.csv -> Night tanker discussion
+%      regression_table.tex       -> LaTeX for Table 1
+%      perturbation_table.tex     -> LaTeX for Table 3
+%      ablation_table.tex         -> LaTeX for Tables 7-9
+%      stage2_report.txt          -> Full text report
+%
+% 4. For figures, use the plotting scripts in plotting/ as templates,
+%    reading from the Stage 2 CSV outputs instead of the legacy paths.

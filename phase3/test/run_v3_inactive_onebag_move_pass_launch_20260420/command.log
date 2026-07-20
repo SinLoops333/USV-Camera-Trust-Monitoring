@@ -1,0 +1,9 @@
+[inactive_v3_onebag] starting roscore...
+[inactive_v3_onebag] operating_point=/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/outputs/phase5_reliability/run_v3_enriched_v1_20260420/inactive_v3_eval_package/inactive_v3_operating_point_RUNTIME_SCHEMA.json (INACTIVE v3)
+[inactive_v3_onebag] waiting up to 360s for models (see launch.log)...
+[inactive_v3_onebag] warning: 'models ready' not seen yet; continuing (first image triggers HF load)
+[inactive_v3_onebag] bag=move_pass_launch rate=0.5 duration=60 protocol=characterize max_rate_hz=1.0
+Phase 3 bag eval summary
+events: 94 bags: 1
+  move_pass_launch: n=94 mean_p=0.8256349449462079 packaged_frac=0.574468085106383 char@0.825=0.574468085106383 mean_dt=1.2108711786167596
+[inactive_v3_onebag] done -> /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_v3_inactive_onebag_move_pass_launch_20260420/raw

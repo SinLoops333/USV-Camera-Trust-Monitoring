@@ -1,0 +1,27 @@
+# Offline supplemental detector experiment — NOT part of the locked paired stack.
+# See README.md and SETUP_GROUNDING_DINO.md.
+
+project_root: "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart"
+frame_manifest: "data/frames/manifest.jsonl"
+
+supplemental:
+  branch_impl: "grounding_dino_supplement"
+  model_id: "IDEA-Research/grounding-dino-tiny"
+  device: "cuda"
+  box_threshold: 0.25
+  text_threshold: 0.25
+  max_proposals_per_frame: 50
+  # Phrase syntax for HF GroundingDINO: "a . b . c ."
+  text_prompt: >-
+    boat . ship . vessel . hull . barge . tugboat . ferry . yacht . sailboat .
+    buoy . channel marker . navigation aid . dock . pier . wharf . jetty .
+    mast . antenna . crane . bridge . tower . building . lighthouse .
+    person . bird . wake . rope . fender .
+
+outputs:
+  proposals_subdir: "experiments/detector_coverage_diagnostic/outputs/proposals_grounding_dino_supplement"
+  overlay_subdir: "experiments/detector_coverage_diagnostic/outputs/overlays_debug"
+
+# Baseline proposal JSONs (YOLO11) for comparison — default layout from paired export
+yolo11_proposals_subdir: "data/branch_outputs/proposal/yolo11"
+water_masks_glob: "data/branch_outputs/context/legacy_waterseg/masks/*_water.png"

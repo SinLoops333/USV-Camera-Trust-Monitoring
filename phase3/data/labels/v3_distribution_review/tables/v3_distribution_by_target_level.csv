@@ -1,0 +1,5 @@
+target_level,target_value,n,share
+useful_degraded,0.7,1813,0.4069
+ambiguous,0.4,1320,0.2962
+not_useful,0.0,1155,0.2592
+useful_clear,1.0,168,0.0377

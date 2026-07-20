@@ -1,0 +1,23 @@
+{
+  "schema_version": "phase3_cleanup_ab_slice_summary_v1",
+  "source_events_jsonl": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_characterize_sixbag_active_20260419/night_bridge/raw/events.jsonl",
+  "tau_characterization": 0.5,
+  "tau_packaged": 0.8823032379150391,
+  "low_high_cut": 0.65,
+  "n_scored_events": 90,
+  "prob_reliable_mean": 0.42796989977359773,
+  "prob_reliable_median": 0.4633830040693283,
+  "prob_reliable_min": 0.0,
+  "prob_reliable_max": 1.0,
+  "n_packaged_reliable": 17,
+  "n_suppressed_low_midband": 6,
+  "n_suppressed_high_midband": 19,
+  "midband_convention": "Unreliable events only; low_midband: [tau_char, 0.65), high_midband: [0.65, tau_packaged); exclusive of tau_packaged.",
+  "dino_cleanup_from_aligned_pair_meta": {
+    "n_events_with_stats": 90,
+    "mean_n_raw": 10.044444444444444,
+    "mean_n_kept": 7.944444444444445,
+    "mean_n_suppressed": 2.1,
+    "total_suppressed": 189
+  }
+}

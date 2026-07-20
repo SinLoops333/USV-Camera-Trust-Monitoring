@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ProposalBranchOutput",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "branch_impl",
+    "frame_id",
+    "bag_id",
+    "timestamp_sec",
+    "image_width",
+    "image_height",
+    "source_frame_path",
+    "proposals"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "branch_impl": { "type": "string", "description": "Adapter id, e.g. yolo11, yolo26" },
+    "frame_id": { "type": "string" },
+    "bag_id": { "type": "string" },
+    "timestamp_sec": { "type": "number" },
+    "image_width": { "type": "integer" },
+    "image_height": { "type": "integer" },
+    "source_frame_path": { "type": "string" },
+    "proposals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["proposal_index", "bbox"],
+        "properties": {
+          "proposal_index": { "type": "integer" },
+          "bbox": {
+            "type": "object",
+            "required": ["xyxy", "score", "class_id"],
+            "properties": {
+              "xyxy": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+              "score": { "type": "number" },
+              "class_id": { "type": "integer" },
+              "class_name": { "type": "string" },
+              "logits": { "type": "array", "items": { "type": "number" } },
+              "track_id": { "type": "integer" },
+              "prev_frame_ref": { "type": "string" }
+            }
+          },
+          "meta": { "type": "object" }
+        }
+      }
+    },
+    "branch_meta": { "type": "object" }
+  }
+}

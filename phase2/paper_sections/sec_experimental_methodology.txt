@@ -1,0 +1,174 @@
+% ==========================================================================
+%  SECTION: Experimental Methodology
+%  Ready for copy-paste into Overleaf.
+% ==========================================================================
+
+\subsection{Experimental Methodology}
+\label{sec:experiments}
+
+% ------------------------------------------------------------------
+\subsubsection{Evaluation Framework}
+\label{sec:eval_framework}
+
+All experiments are conducted using a YAML-driven bag-suite
+orchestrator that provides reproducible, batch evaluation of the
+trust pipeline.  Each experiment replays one or more ROS bag files
+through the full 6-node pipeline and records per-frame trust
+components, alarm levels, and diagnostic metadata as CSV files.
+
+The orchestrator supports:
+\begin{itemize}
+  \item \textbf{Suite definitions}: Named collections of bag files
+        with per-bag labels and category annotations (nominal, rain,
+        fog, shake, compound, natural stress).
+  \item \textbf{Launch argument overrides}: Per-suite parameter
+        overrides for ablation studies (e.g., disabling confidence
+        fusion or alarm persistence).
+  \item \textbf{Auxiliary topic logging}: Automatic capture of
+        profile switching events, fit scores, and trust curve
+        diagnostic causes alongside the main trust CSV\@.
+  \item \textbf{Automated summarisation}: Per-bag and per-suite
+        summary statistics including trust distribution quantiles,
+        alarm rates by tier, and alarm transition counts.
+  \item \textbf{Cross-run comparison}: Side-by-side comparison of
+        two experiment runs with optional \LaTeX{} table generation.
+\end{itemize}
+
+Default playback is at $3\times$ real time with a 4-second pre-play
+settling period to allow node initialisation and a 2-second post-play
+grace period for final processing.
+
+% ------------------------------------------------------------------
+\subsubsection{Bag Datasets}
+\label{sec:datasets}
+
+The evaluation uses three categories of bag data:
+
+\paragraph{Nominal USV bags (5 bags).}
+Real-world recordings from an unmanned surface vessel (USV)
+operating in harbour and coastal environments, representing clean
+operating conditions.  These span dusk, night, and moving-vessel
+scenarios:
+\begin{itemize}
+  \item \texttt{dusk\_barge}: Dusk lighting, harbour with barge
+  \item \texttt{dusk\_mooring}: Dusk, moored vessels (short, 18 post-calibration frames)
+  \item \texttt{move\_pass\_launch}: Vessel in motion, passing a boat ramp
+  \item \texttt{night\_bridge}: Night, bridge and harbour lights
+  \item \texttt{night\_tanker}: Night, tanker vessel passing
+\end{itemize}
+
+\paragraph{Natural stress bags (1 bag).}
+A real-world recording under genuinely challenging conditions
+(sun glare and party boat lights) without synthetic injection:
+\begin{itemize}
+  \item \texttt{dusk\_party\_glare}: Dusk with intense direct glare
+\end{itemize}
+
+\paragraph{Synthetic perturbation bags ($\sim$26 bags).}
+Programmatically generated from clean USV footage with controlled
+single-phenomenon or compound perturbations:
+\begin{itemize}
+  \item \textbf{Rain}: 7 bags with varying rain intensity
+  \item \textbf{Fog}: 2 bags with varying fog density
+  \item \textbf{Shake}: 8 bags with camera shake / boat motion perturbation
+  \item \textbf{Compound}: 8 bags combining rain+shake, fog+shake,
+        spray+boat, and other multi-phenomenon conditions
+\end{itemize}
+
+% ------------------------------------------------------------------
+\subsubsection{Offline Training Dataset}
+\label{sec:dataset}
+
+The Random Forest quality classifier (Section~\ref{sec:trust_ml})
+was trained on an offline dataset of 9{,}660 frames comprising:
+\begin{itemize}
+  \item 4 perturbation phenomena: fog, rain, frame-drop, and
+        sun-glare
+  \item 5 severity levels (20, 40, 60, 80, 100) plus a baseline
+        (level 0)
+  \item Each frame annotated with 26 raw metrics and a derived
+        health score
+\end{itemize}
+
+This dataset was constructed from synthetic injection on real USV
+footage.  No real-world perturbation data was included in the
+training set; the model's generalisation to actual maritime
+perturbations is evaluated through the bag-suite experiments.
+
+% ------------------------------------------------------------------
+\subsubsection{Experiment Plan}
+\label{sec:experiment_plan}
+
+The validation comprises eight experiments organised in four tiers:
+
+\paragraph{Tier 1 -- Regression baseline (Experiment~2.1).}
+The full regression suite (5 nominal + 1 natural stress + 1 rain +
+1 fog + 1 shake = 9 bags) establishes the post-fix trust and alarm
+behaviour on the corrected system.  This replaces all pre-fix
+results and provides the reference for ablation comparisons.
+
+\paragraph{Tier 2 -- Perturbation sweep (Experiment~2.2).}
+The single-phenomenon suite (18 bags) and compound suite (8 bags)
+characterise trust response across all perturbation types and
+severity levels, generating the per-category sensitivity analysis.
+
+\paragraph{Tier 3 -- Ablation studies (Experiments~2.4--2.6).}
+Three ablations isolate the contribution of individual system
+components using an 8-bag representative subset spanning all
+categories:
+
+\begin{itemize}
+  \item \textbf{Exp.~2.4 (Confidence-aware fusion)}: Disables
+        $\mathit{trust\_conf}$ modulation of $\beta$
+        ($\beta_{\mathrm{eff}} = \beta$ instead of
+        $\beta \cdot \mathit{trust\_conf}$).
+  \item \textbf{Exp.~2.5 (Alarm persistence)}: Sets persistence
+        window to 1 and thresholds to 1, reverting to frame-wise
+        alarming.
+  \item \textbf{Exp.~2.6 (Metric weights)}: Removes the
+        \texttt{metric\_weights.yaml} file, reverting to uniform
+        weights ($w_k = 1.0$ for all $k$).
+\end{itemize}
+
+Each ablation is compared against the ablation baseline (same 8
+bags with default configuration) to compute per-bag and aggregate
+deltas in trust mean, alarm rate, and alarm transitions.
+
+\paragraph{Tier 4 -- Diagnostics and verification (Experiments~2.3, 2.7, 2.8).}
+\begin{itemize}
+  \item \textbf{Exp.~2.3}: Night\_tanker false-alarm investigation---
+        diagnoses why this nominal bag produces non-zero alarm rates
+        and whether reclassification or threshold adjustment is needed.
+  \item \textbf{Exp.~2.7}: Per-profile threshold verification---
+        examines whether the current thresholds are appropriate by
+        analysing per-bag trust distributions under each active profile.
+  \item \textbf{Exp.~2.8} (optional): Online adaptation test---
+        runs nominal bags with \texttt{learn\_enabled=true} to measure
+        EMA drift and gating effectiveness.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\subsubsection{Evaluation Metrics}
+\label{sec:eval_metrics}
+
+Each bag run produces the following summary statistics:
+
+\begin{itemize}
+  \item $\mathit{trust\_mean}$, $\mathit{trust\_std}$: Mean and
+        standard deviation of $\mathit{trust\_final}$ over all
+        post-calibration frames.
+  \item $\mathit{trust\_min}$, $\mathit{trust\_q05}$,
+        $\mathit{trust\_q95}$: Minimum and quantile bounds.
+  \item \textbf{Alarm rate}: Fraction of frames with
+        $\ell_{\mathrm{persist}} > 0$.
+  \item \textbf{Hard-alarm rate}: Fraction with
+        $\ell_{\mathrm{persist}} = 3$.
+  \item \textbf{Alarm transitions}: Number of level changes in the
+        persisted alarm signal (lower is better, indicating stability).
+  \item \textbf{Persistence reduction}: $1 - T_{\mathrm{persist}} / T_{\mathrm{raw}}$,
+        comparing the transition count with and without persistence.
+\end{itemize}
+
+For ablation studies, per-bag deltas ($\Delta\mathit{trust\_mean}$,
+$\Delta\mathit{alarm\_rate}$) and aggregate means across the
+representative bag set are reported.

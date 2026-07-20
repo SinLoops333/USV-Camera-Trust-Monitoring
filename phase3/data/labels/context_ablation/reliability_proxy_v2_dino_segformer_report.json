@@ -1,0 +1,24 @@
+{
+  "schema_version": "reliability_label_run_report_v1",
+  "reliability_label_spec_version": "2.0",
+  "label_spec_sha256": "085b2ade11d408d2fb5e331fb3e05dd0bbf166d0937302c32561117a4e5e84be",
+  "n_labels": 4456,
+  "manifest_path": "data/paired/context_ablation_segformer/proposal_paired_manifest.jsonl",
+  "y_hist": {
+    "0": 4149,
+    "1": 307
+  },
+  "bag_tier_hist": {
+    "nominal": 2541,
+    "degraded": 1915
+  },
+  "rules_fired_hist": {
+    "R6_ambiguous_lean_unreliable": 1445,
+    "R2_hard_low_iou_and_water": 2422,
+    "R5_ambiguous_lean_reliable": 216,
+    "R7_nominal_moderate": 12,
+    "R3_high_consistency": 79,
+    "R4_degraded_weak_pair": 282
+  },
+  "generator_script": "training/labels/generate_reliability_labels.py"
+}

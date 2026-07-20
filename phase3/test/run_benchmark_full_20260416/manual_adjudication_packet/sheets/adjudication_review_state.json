@@ -1,0 +1,22 @@
+{
+  "schema_version": "adjudication_review_state_v1",
+  "updated_utc": "2026-04-17T03:35:40.525886+00:00",
+  "current_index": 14,
+  "ordered_adjudication_ids": [
+    "NB_HI_01",
+    "NB_HI_02",
+    "NB_HI_03",
+    "NB_HI_04",
+    "NB_HI_05",
+    "NB_HI_06",
+    "NB_HI_07",
+    "DM_HI_01",
+    "DPG_HI_01",
+    "NT_LO_01",
+    "NT_LO_02",
+    "NT_LO_03",
+    "MPL_LO_01",
+    "MPL_LO_02",
+    "MPL_LO_03"
+  ]
+}

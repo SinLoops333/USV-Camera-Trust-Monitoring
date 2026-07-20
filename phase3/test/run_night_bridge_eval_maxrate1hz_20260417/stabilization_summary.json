@@ -1,0 +1,34 @@
+{
+  "schema_version": "phase3_eval_protocol_stabilization_v1",
+  "intervention": "run_phase3_bag_eval.sh --max-rate-hz 1.0 (launch arg only; default launch remains 0.2 Hz)",
+  "bag": "/home/sinloops/bags/usv/newbags_2021/night_bridge.bag",
+  "replay_rate": 0.5,
+  "bag_timeline_duration_sec": 60,
+  "warmup_wall_sec": 300,
+  "paired_stack": "configs/paired_stack.yaml",
+  "metrics": {
+    "n_scored_events": 69,
+    "mean_prob_reliable": 0.48801259505748074,
+    "median_prob_reliable": 0.4677266776561737,
+    "packaged_n_reliable": 21,
+    "packaged_fraction_reliable": 0.30434782608695654,
+    "n_suppressed_low_midband": 1,
+    "n_suppressed_high_midband": 12,
+    "cleanup_mean_n_raw": 9.44927536231884,
+    "cleanup_mean_n_kept": 7.550724637681159,
+    "cleanup_mean_n_suppressed": 1.8985507246376812
+  },
+  "reference_sparse_protocol_max_rate_0p2": {
+    "note": "test/run_night_bridge_cleanup_variance_20260417 repeats",
+    "n_scored_events_range": [10, 13],
+    "mean_prob_reliable_range": [0.19290067553520202, 0.507102024096709],
+    "median_prob_reliable_range": [0.0, 0.4672500193119049],
+    "packaged_n_reliable_range": [1, 3]
+  },
+  "reference_full_six_bag_night_bridge_cleanup_on": {
+    "source": "run_benchmark_full_cleanup_20260417",
+    "n_scored_events": 17,
+    "mean_prob_reliable": 0.3822246667216806,
+    "packaged_n_reliable": 2
+  }
+}

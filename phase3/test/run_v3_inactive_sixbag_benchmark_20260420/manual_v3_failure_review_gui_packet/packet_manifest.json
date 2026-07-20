@@ -1,0 +1,37 @@
+{
+  "schema_version": "v3_failure_review_packet_v1",
+  "out_dir": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_v3_inactive_sixbag_benchmark_20260420/manual_v3_failure_review_gui_packet",
+  "run_dir_source": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_v3_inactive_sixbag_benchmark_20260420",
+  "total_candidates": 82,
+  "strata_counts": {
+    "A_high_score_suspicious_scene_clutter": 23,
+    "B_low_score_watercraft": 15,
+    "C_v3_accept_scene_vs_v2_reject": 10,
+    "D_degraded_scene_cases": 10,
+    "E_detector_segmenter_disagreement": 10,
+    "F_control_good_useful_cases": 7,
+    "G_control_bad_rejected_cases": 7
+  },
+  "quotas": {
+    "A": 23,
+    "B": 15,
+    "C": 10,
+    "D": 10,
+    "E": 10,
+    "F": 7,
+    "G": 7
+  },
+  "seed": 20260420,
+  "inactive_threshold": 0.825,
+  "v2_packaged_threshold_reference": 0.8823032379150391,
+  "missing_overlay_review_ids": [],
+  "missing_thumbnail_review_ids": [],
+  "label_sheet_path": "sheets/v3_failure_review_label_sheet.csv",
+  "candidate_json_path": "selected_events/review_candidates.json",
+  "candidate_csv_path": "selected_events/review_candidates.csv",
+  "notes": [
+    "This packet targets the diagnostic failure cases of inactive v3 on the six-bag benchmark.",
+    "Strata A/B/C/D/E/F/G described in REVIEW_GUIDE.md.",
+    "Overlays are lightweight PIL renders of nearest static frames from data/frames/<bag>/ with bbox + water-mask tint. They are diagnostic, not a full DINO re-inference overlay."
+  ]
+}

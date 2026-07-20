@@ -1,0 +1,166 @@
+% ==========================================================================
+%  SECTION: Empirical Threshold Calibration
+%  Based on multivariate analysis pipeline outputs.
+%  Ready for copy-paste into Overleaf.
+% ==========================================================================
+
+\subsubsection{Empirical Threshold Calibration}
+\label{sec:threshold_calibration}
+
+A limitation of the current alarm policy (Section~\ref{sec:limitations})
+is that per-profile alarm thresholds were set manually or propagated
+from global defaults, without a formal mapping from trust score to
+operational false-alarm rate.  This subsection establishes such a
+mapping using the offline scoring dataset and multivariate analysis.
+
+% ------------------------------------------------------------------
+\paragraph{Methodology.}
+
+We compute a \emph{Mahalanobis distance} for each frame in the
+offline scoring dataset to provide a statistically principled
+anomaly score alongside the existing trust curve.  Let $\mathbf{x}_t
+\in \mathbb{R}^d$ denote the $d=6$ trust-metric vector at frame $t$
+(the same metrics used for the trust curve:
+\texttt{mask\_iou\_prev}, \texttt{mask\_flip\_frac},
+\texttt{shore\_std\_ema}, \texttt{water\_edge\_density},
+\texttt{boat\_best\_conf}, \texttt{boat\_track\_iou\_prev}).
+
+From the $N=328$ nominal (baseline) frames, we estimate a robust
+location vector $\hat{\boldsymbol{\mu}}$ and covariance matrix
+$\hat{\boldsymbol{\Sigma}}$ using the Ledoit--Wolf shrinkage
+estimator~\cite{ledoit2004well}, which is well-suited to the moderate
+$N/d$ ratio.  The Mahalanobis distance is:
+
+\begin{equation}
+  D_M(\mathbf{x}_t)
+  = \sqrt{(\mathbf{x}_t - \hat{\boldsymbol{\mu}})^\top
+          \hat{\boldsymbol{\Sigma}}^{-1}
+          (\mathbf{x}_t - \hat{\boldsymbol{\mu}})}
+  \label{eq:mahalanobis}
+\end{equation}
+
+Under a multivariate Gaussian assumption, $D_M^2 \sim \chi^2_d$.
+This provides a \emph{calibrated} false-alarm rate: the probability
+that a truly nominal frame exceeds a given $D_M$ threshold equals the
+survival function $P(\chi^2_d > D_M^2)$.
+
+% ------------------------------------------------------------------
+\paragraph{False-alarm calibration.}
+
+Table~\ref{tab:chi2_calibration} compares the expected and observed
+false-alarm rates on nominal frames at standard significance levels.
+
+\begin{table}[htbp]
+\centering
+\caption{Nominal false-alarm rates under $\chi^2_6$ calibration.
+         \emph{Expected} assumes multivariate Gaussian; \emph{observed}
+         is the empirical rate on $N=328$ nominal frames.}
+\label{tab:chi2_calibration}
+\begin{tabular}{ccc}
+\toprule
+Significance $\alpha$ & Expected rate & Observed rate \\
+\midrule
+0.10 & 10.0\% & 5.8\% \\
+0.05 &  5.0\% & 3.0\% \\
+0.01 &  1.0\% & 0.3\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The observed rates are \emph{below} the expected Gaussian rates,
+indicating that the nominal telemetry is more concentrated than a
+multivariate Gaussian---a conservative property for false-alarm
+control.  A $D_M$ threshold set at $\alpha = 0.05$ would produce
+fewer false alarms than the nominal 5\%, providing a safety margin.
+
+% ------------------------------------------------------------------
+\paragraph{Connecting trust score to false-alarm semantics.}
+
+The diagonal trust curve of Section~\ref{sec:trust_curve} does not
+natively provide false-alarm rate semantics: the mapping from
+$\mathit{trust\_final}$ to an expected false-positive rate depends on
+the empirical trust distribution of nominal data under each profile.
+The current threshold calibration procedure
+(Section~\ref{sec:results_thresholds}) uses the 5th percentile of
+nominal trust to set the alarm boundary, which implicitly targets a
+$\sim$5\% false-alarm rate on the calibration set.
+
+The Mahalanobis $\chi^2$ framework provides a complementary route: by
+setting $D_M^{*} = \sqrt{\chi^2_{d,\alpha}}$ for a desired
+$\alpha$, the threshold is derived from the data's covariance
+structure rather than from a quantile of a trust score distribution
+whose shape depends on all downstream processing.  For $d=6$ and
+$\alpha = 0.05$, this gives $D_M^{*} \approx 3.55$.
+
+% ------------------------------------------------------------------
+\paragraph{Separation between nominal and stress conditions.}
+
+Table~\ref{tab:separation} summarises the score distributions for
+nominal versus stress frames across all scoring methods.
+
+\begin{table}[htbp]
+\centering
+\caption{Score distributions on nominal vs.\ stress frames.
+         Higher $D_M$/diagonal distance indicates more anomalous;
+         higher trust curve indicates healthier.}
+\label{tab:separation}
+\begin{tabular}{llccc}
+\toprule
+Score & Condition & Mean & Median & P95 \\
+\midrule
+$D_M$ (Mahalanobis)
+  & Nominal & 1.53 & 1.33 & 3.36 \\
+  & Stress  & 3.95 & 1.82 & 4.19 \\
+\addlinespace
+Diagonal distance
+  & Nominal & 1.39 & 1.08 & --- \\
+  & Stress  & 3.79 & 1.81 & --- \\
+\addlinespace
+Trust curve (replica)
+  & Nominal & 0.925 & --- & --- \\
+  & Stress  & 0.760 & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All three scores show clear separation between conditions.  The
+overlap region (stress frames with low $D_M$) corresponds primarily
+to mild perturbations (level~20 rain and frame-drop) that produce
+minimal telemetry disruption, consistent with the trust curve's
+monotonic sensitivity analysis (Table~\ref{tab:trust_curve_levels}).
+
+% ------------------------------------------------------------------
+\paragraph{Discriminative performance.}
+
+Treating nominal frames as the negative class and stress frames as
+positive, Table~\ref{tab:roc_pr} reports the area under the ROC curve
+(AUC-ROC) and average precision (AUC-PR) for each scoring method.
+
+\begin{table}[htbp]
+\centering
+\caption{Stress-detection performance (binary: nominal vs.\ stress).}
+\label{tab:roc_pr}
+\begin{tabular}{lcc}
+\toprule
+Score & AUC-ROC & AUC-PR \\
+\midrule
+$D_M$ (Mahalanobis)        & 0.638 & 0.888 \\
+Diagonal distance           & 0.688 & 0.898 \\
+GMM log-likelihood ($K=2$)  & 0.719 & 0.924 \\
+Trust curve (directional)   & 0.741 & 0.919 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The polarity-aware trust curve achieves the highest AUC-ROC (0.741),
+confirming that the directional bad-deviation formulation
+(Equation~\ref{eq:bad_deviation}) provides discrimination that
+symmetric distance measures do not capture.  The GMM log-likelihood
+is competitive (0.719), suggesting that density-based scoring captures
+complementary structure.
+
+This analysis validates the current trust curve as an effective
+stress discriminator while identifying GMM likelihood as a potential
+augmentation signal.  It also establishes $\chi^2$-calibrated
+Mahalanobis distance as a principled route to false-alarm rate
+control, independent of the specific trust-score formula.

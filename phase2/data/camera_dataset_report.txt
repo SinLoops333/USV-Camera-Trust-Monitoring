@@ -1,0 +1,76 @@
+Camera dataset build report
+Root: /home/sinloops/catkin_ws/src/4WD_description/src/camera
+
+Loaded files:
+phenomenon, level, rows, path
+base, 0, 600, /home/sinloops/catkin_ws/src/4WD_description/src/camera/base.xlsx
+rain, 100, 390, /home/sinloops/catkin_ws/src/4WD_description/src/camera/rain/100.xlsx
+rain, 20, 450, /home/sinloops/catkin_ws/src/4WD_description/src/camera/rain/20.xlsx
+rain, 40, 480, /home/sinloops/catkin_ws/src/4WD_description/src/camera/rain/40.xlsx
+rain, 60, 420, /home/sinloops/catkin_ws/src/4WD_description/src/camera/rain/60.xlsx
+rain, 80, 420, /home/sinloops/catkin_ws/src/4WD_description/src/camera/rain/80.xlsx
+fog, 100, 330, /home/sinloops/catkin_ws/src/4WD_description/src/camera/fog/100.xlsx
+fog, 20, 330, /home/sinloops/catkin_ws/src/4WD_description/src/camera/fog/20.xlsx
+fog, 40, 330, /home/sinloops/catkin_ws/src/4WD_description/src/camera/fog/40.xlsx
+fog, 80, 330, /home/sinloops/catkin_ws/src/4WD_description/src/camera/fog/80.xlsx
+drop, 100, 360, /home/sinloops/catkin_ws/src/4WD_description/src/camera/drop/100.xlsx
+drop, 20, 570, /home/sinloops/catkin_ws/src/4WD_description/src/camera/drop/20.xlsx
+drop, 40, 540, /home/sinloops/catkin_ws/src/4WD_description/src/camera/drop/40.xlsx
+drop, 60, 540, /home/sinloops/catkin_ws/src/4WD_description/src/camera/drop/60.xlsx
+drop, 80, 450, /home/sinloops/catkin_ws/src/4WD_description/src/camera/drop/80.xlsx
+sunny, 100, 600, /home/sinloops/catkin_ws/src/4WD_description/src/camera/sunny/100.xlsx
+sunny, 20, 540, /home/sinloops/catkin_ws/src/4WD_description/src/camera/sunny/20.xlsx
+sunny, 40, 600, /home/sinloops/catkin_ws/src/4WD_description/src/camera/sunny/40.xlsx
+sunny, 60, 570, /home/sinloops/catkin_ws/src/4WD_description/src/camera/sunny/60.xlsx
+sunny, 80, 540, /home/sinloops/catkin_ws/src/4WD_description/src/camera/sunny/80.xlsx
+
+Counts by phenomenon and level:
+phenomenon  level  rows
+      base      0   600
+      drop     20   570
+      drop     40   540
+      drop     60   540
+      drop     80   450
+      drop    100   360
+       fog     20   330
+       fog     40   330
+       fog     80   330
+       fog    100   330
+      rain     20   450
+      rain     40   480
+      rain     60   420
+      rain     80   420
+      rain    100   390
+     sunny     20   540
+     sunny     40   600
+     sunny     60   570
+     sunny     80   540
+     sunny    100   600
+
+Columns:
+phenomenon, level, run_id, source_path, ros_time, frame_dt_ms, img_w, img_h, water_frac, nonwater_frac, shore_y, shore_valid, shore_std_ema, water_largest_cc_frac, water_cc_count, water_edge_density, mask_iou_prev, mask_flip_frac, mask_ms, yolo_ms, det_total, det_boat, boat_best_conf, boat_best_area_frac, boat_best_cx_norm, boat_best_cy_norm, boat_center_dist_norm, boat_best_aspect, boat_best_water_overlap, boat_track_iou_prev
+
+Missing value fraction per column (top 20):
+phenomenon                 0.0
+level                      0.0
+boat_best_water_overlap    0.0
+boat_best_aspect           0.0
+boat_center_dist_norm      0.0
+boat_best_cy_norm          0.0
+boat_best_cx_norm          0.0
+boat_best_area_frac        0.0
+boat_best_conf             0.0
+det_boat                   0.0
+det_total                  0.0
+yolo_ms                    0.0
+mask_ms                    0.0
+mask_flip_frac             0.0
+mask_iou_prev              0.0
+water_edge_density         0.0
+water_cc_count             0.0
+water_largest_cc_frac      0.0
+shore_std_ema              0.0
+shore_valid                0.0
+
+Wrote CSV: /home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase2/camera_all_runs.csv
+Parquet not written (install pyarrow or fastparquet if needed). CSV is available.

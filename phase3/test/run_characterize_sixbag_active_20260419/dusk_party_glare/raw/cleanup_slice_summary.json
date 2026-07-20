@@ -1,0 +1,23 @@
+{
+  "schema_version": "phase3_cleanup_ab_slice_summary_v1",
+  "source_events_jsonl": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_characterize_sixbag_active_20260419/dusk_party_glare/raw/events.jsonl",
+  "tau_characterization": 0.5,
+  "tau_packaged": 0.8823032379150391,
+  "low_high_cut": 0.65,
+  "n_scored_events": 41,
+  "prob_reliable_mean": 0.9679732947814755,
+  "prob_reliable_median": 1.0,
+  "prob_reliable_min": 0.6446384787559509,
+  "prob_reliable_max": 1.0,
+  "n_packaged_reliable": 35,
+  "n_suppressed_low_midband": 1,
+  "n_suppressed_high_midband": 5,
+  "midband_convention": "Unreliable events only; low_midband: [tau_char, 0.65), high_midband: [0.65, tau_packaged); exclusive of tau_packaged.",
+  "dino_cleanup_from_aligned_pair_meta": {
+    "n_events_with_stats": 41,
+    "mean_n_raw": 18.975609756097562,
+    "mean_n_kept": 16.341463414634145,
+    "mean_n_suppressed": 2.6341463414634148,
+    "total_suppressed": 108
+  }
+}

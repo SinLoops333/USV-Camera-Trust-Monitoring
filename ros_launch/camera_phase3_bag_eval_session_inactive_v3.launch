@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<!--
+  INACTIVE v3 variant of camera_phase3_bag_eval_session.launch.
+
+  Purpose: let a controlled INACTIVE v3 one-bag dry run load the v3 reliability
+  weights and the characterization-only threshold (0.825) via an explicit
+  operating_point JSON, WITHOUT modifying the active runtime path
+  (configs/active_reliability_operating_point.json).
+
+  This is NOT a runtime path. It is NOT an active launch. It must only be
+  invoked by scripts/run_inactive_v3_onebag_eval.sh as part of an inactive bag
+  dry run. It is structurally identical to camera_phase3_bag_eval_session.launch
+  except it:
+    - adds an `operating_point` arg (required; no default to force explicit
+      specification) and forwards it to the reliability node so the v3
+      operating-point shim JSON is used instead of the packaged active one;
+    - bypasses camera_phase3_bag_e2e.launch -> camera_phase3_live_e2e.launch
+      and instead directly starts camera_phase3_reliability.launch (with the
+      override) + the live aligned producer, because the existing
+      live_e2e / bag_e2e launches do not forward `operating_point`.
+
+  The active runtime `camera_phase3_bag_eval_session.launch` is UNCHANGED.
+-->
+<launch>
+  <arg name="phase3_project_root"
+       default="$(find 4WD_description)/src/camera/camera_phase3_restart"/>
+  <arg name="output_dir" default="$(arg phase3_project_root)/outputs/bag_eval/run"/>
+  <arg name="live_bag_id" default="bag_eval_session"/>
+  <arg name="max_rate_hz" default="0.2"/>
+  <arg name="inference_device" default=""/>
+  <arg name="paired_stack_yaml" default="configs/paired_stack.yaml"/>
+  <arg name="runtime_subdir" default="outputs/ros_live_runtime"/>
+
+  <!-- Required override: absolute path to the v3 runtime-schema shim JSON.
+       Must be an INACTIVE operating-point (active=false). -->
+  <arg name="operating_point"/>
+
+  <arg name="image_transport" default="compressed"/>
+  <arg name="image_topic" default="/center_camera/image_color/compressed"/>
+  <arg name="aligned_record_path_topic" default="/camera/phase3/aligned_record_path"/>
+  <arg name="proposal_policy" default="best"/>
+  <arg name="save_context_patches" default="false"/>
+
+  <!-- Reliability node with an explicit operating_point override (v3, inactive). -->
+  <include file="$(find 4WD_description)/launch/camera_phase3_reliability.launch">
+    <arg name="phase3_project_root" value="$(arg phase3_project_root)"/>
+    <arg name="aligned_record_path_topic" value="$(arg aligned_record_path_topic)"/>
+    <arg name="operating_point" value="$(arg operating_point)"/>
+  </include>
+
+  <!-- Live aligned producer (same as live_e2e); proposal_policy/max_rate_hz passed. -->
+  <node pkg="4WD_description" type="camera_phase3_live_aligned_producer_node.py"
+        name="camera_phase3_live_aligned_producer_node" output="screen">
+    <param name="phase3_project_root" value="$(arg phase3_project_root)"/>
+    <param name="paired_stack_yaml" value="$(arg paired_stack_yaml)"/>
+    <param name="image_transport" value="$(arg image_transport)"/>
+    <param name="image_topic" value="$(arg image_topic)"/>
+    <param name="aligned_record_path_topic" value="$(arg aligned_record_path_topic)"/>
+    <param name="inference_device" value="$(arg inference_device)"/>
+    <param name="max_rate_hz" value="$(arg max_rate_hz)"/>
+    <param name="proposal_policy" value="$(arg proposal_policy)"/>
+    <param name="save_context_patches" value="$(arg save_context_patches)"/>
+    <param name="live_bag_id" value="$(arg live_bag_id)"/>
+    <param name="runtime_subdir" value="$(arg runtime_subdir)"/>
+  </node>
+
+  <!-- Event collector (same node/topic as the active session launch). -->
+  <node pkg="4WD_description" type="camera_phase3_bag_eval_collector_node.py"
+        name="camera_phase3_bag_eval_collector" output="screen">
+    <param name="phase3_project_root" value="$(arg phase3_project_root)"/>
+    <param name="output_dir" value="$(arg output_dir)"/>
+  </node>
+</launch>

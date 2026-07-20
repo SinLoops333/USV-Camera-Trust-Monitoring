@@ -1,0 +1,40 @@
+{
+  "schema_version": "cross_modal_audit_v1",
+  "run_directory": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_characterize_sixbag_active_20260419",
+  "n_events": 379,
+  "tau_packaged": 0.8823032379150391,
+  "heuristic_note": "consistency/uncertainty/diagnostics are v1 heuristics; see CROSS_MODAL_AUDIT_FINDINGS.md",
+  "skip_mask_png": false,
+  "counts_by_primary_diagnostic": {
+    "detector_cluttered": 13,
+    "proxy_semantics_gap_candidate": 107,
+    "cross_modal_conflict": 152,
+    "segmenter_weak": 30,
+    "detector_segmenter_agree_high_trust": 54,
+    "plausible_moderate_mismatch": 23
+  },
+  "counts_by_bag": {
+    "dusk_barge": 57,
+    "dusk_mooring": 41,
+    "dusk_party_glare": 41,
+    "move_pass_launch": 50,
+    "night_bridge": 90,
+    "night_tanker": 100
+  },
+  "counts_by_score_stratum": {
+    "low_score": 241,
+    "low_midband": 58,
+    "packaged_reliable": 54,
+    "high_midband": 26
+  },
+  "human_joined_events": 25,
+  "counts_human_label_on_joined": {
+    "reliable_useful": 23,
+    "ambiguous": 2
+  },
+  "counts_human_vs_model_case": {
+    "human_useful_model_low": 19,
+    "model_high_human_useful": 4,
+    "human_ambiguous_model_mid": 2
+  }
+}

@@ -1,0 +1,24 @@
+# Manual scoring: YOLO11 vs Grounding DINO (uses existing diagnostic outputs only).
+
+project_root: "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart"
+
+# Reuse paths from detector_coverage_diagnostic
+diagnostic_config: "../detector_coverage_diagnostic/config.yaml"
+
+frame_paired_manifest: "data/paired/frame_paired_manifest.jsonl"
+
+# Subset generation (reproducible)
+stratify:
+  seed: 42
+  # Max samples taken per category (after shuffling within category with seed)
+  per_category: 12
+
+# Output layout (under this experiment folder)
+output_dir: "output"
+subset_manifest_name: "subset_manifest.json"
+labels_jsonl_name: "labels/manual_scores.jsonl"
+labels_csv_name: "labels/manual_scores.csv"
+
+# Display
+display:
+  max_panel_height: 960

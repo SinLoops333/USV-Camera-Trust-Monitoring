@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<!--
+  Bag-driven Phase 3 E2E: replay a USV benchmark bag into the live aligned producer plus packaged
+  reliability node. Same stack as camera_phase3_live_e2e.launch; defaults match newbags_2021
+  (CompressedImage on /center_camera/image_color/compressed).
+
+  Prerequisites: roscore (own terminal is fine).
+
+  Terminal A, Phase 3 stack (GPU recommended; first frame loads HF models, often ~1 to 3 min):
+    source /opt/ros/noetic/setup.bash
+    source ~/catkin_ws/devel/setup.bash
+    roslaunch 4WD_description camera_phase3_bag_e2e.launch live_bag_id:=dusk_barge
+
+  Terminal B, replay (topic-filtered helper script). In bash use rospack find, not roslaunch $(find ...):
+    source /opt/ros/noetic/setup.bash
+    source ~/catkin_ws/devel/setup.bash
+    $(rospack find 4WD_description)/src/camera/camera_phase3_restart/scripts/rosbag_play_center_camera.sh \\
+      ~/bags/usv/newbags_2021/dusk_barge.bag 0.5
+
+  Optional: add rosbag clock publishing only if another node needs /clock. The live producer
+  uses wall time for throttling and does not require sim time.
+
+  Verify bag topics: rosbag info PATH_TO_BAG and check center_camera compressed stream.
+
+  Outputs:
+    std_msgs/String path on /camera/phase3/aligned_record_path
+    std_msgs/Float32 on /camera/phase3/prob_reliable
+    std_msgs/Bool on /camera/phase3/reliable
+    JSON under phase3_project_root/outputs/ros_live_runtime/aligned/
+
+  Reduce load: lower rosbag rate -r and/or adjust producer ~max_rate_hz (default 0.2 Hz).
+-->
+<launch>
+  <arg name="phase3_project_root"
+       default="$(find 4WD_description)/src/camera/camera_phase3_restart"/>
+  <arg name="paired_stack_yaml" default="configs/paired_stack.yaml"/>
+  <arg name="image_transport" default="compressed"/>
+  <arg name="image_topic" default="/center_camera/image_color/compressed"/>
+  <arg name="aligned_record_path_topic" default="/camera/phase3/aligned_record_path"/>
+  <arg name="inference_device" default=""/>
+  <arg name="max_rate_hz" default="0.2"/>
+  <arg name="proposal_policy" default="best"/>
+  <arg name="save_context_patches" default="false"/>
+  <!-- Short name for this replay run (stored in aligned record metadata). Default if unset. -->
+  <arg name="live_bag_id" default="bag_replay"/>
+  <arg name="runtime_subdir" default="outputs/ros_live_runtime"/>
+
+  <include file="$(find 4WD_description)/launch/camera_phase3_live_e2e.launch">
+    <arg name="phase3_project_root" value="$(arg phase3_project_root)"/>
+    <arg name="paired_stack_yaml" value="$(arg paired_stack_yaml)"/>
+    <arg name="image_transport" value="$(arg image_transport)"/>
+    <arg name="image_topic" value="$(arg image_topic)"/>
+    <arg name="aligned_record_path_topic" value="$(arg aligned_record_path_topic)"/>
+    <arg name="inference_device" value="$(arg inference_device)"/>
+    <arg name="max_rate_hz" value="$(arg max_rate_hz)"/>
+    <arg name="proposal_policy" value="$(arg proposal_policy)"/>
+    <arg name="save_context_patches" value="$(arg save_context_patches)"/>
+    <arg name="live_bag_id" value="$(arg live_bag_id)"/>
+    <arg name="runtime_subdir" value="$(arg runtime_subdir)"/>
+  </include>
+</launch>

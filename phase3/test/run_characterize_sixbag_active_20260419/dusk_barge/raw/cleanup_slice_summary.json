@@ -1,0 +1,23 @@
+{
+  "schema_version": "phase3_cleanup_ab_slice_summary_v1",
+  "source_events_jsonl": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_characterize_sixbag_active_20260419/dusk_barge/raw/events.jsonl",
+  "tau_characterization": 0.5,
+  "tau_packaged": 0.8823032379150391,
+  "low_high_cut": 0.65,
+  "n_scored_events": 57,
+  "prob_reliable_mean": 0.4626374809365523,
+  "prob_reliable_median": 0.4492102563381195,
+  "prob_reliable_min": 0.44207534193992615,
+  "prob_reliable_max": 0.6242691874504089,
+  "n_packaged_reliable": 0,
+  "n_suppressed_low_midband": 5,
+  "n_suppressed_high_midband": 0,
+  "midband_convention": "Unreliable events only; low_midband: [tau_char, 0.65), high_midband: [0.65, tau_packaged); exclusive of tau_packaged.",
+  "dino_cleanup_from_aligned_pair_meta": {
+    "n_events_with_stats": 57,
+    "mean_n_raw": 20.771929824561404,
+    "mean_n_kept": 17.771929824561404,
+    "mean_n_suppressed": 3,
+    "total_suppressed": 171
+  }
+}

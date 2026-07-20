@@ -1,0 +1,27 @@
+# Grouping for YOLO outputs (COCO class ids by default). Extend or override per deployment.
+# priority_weight scales contribution to det_marine_weighted_score (sum of conf * priority per det).
+
+groups:
+  - id: marine_vessel
+    label: boat_ship
+    priority_weight: 1.0
+    coco_class_ids: [8]
+    name_keywords: ["boat", "ship", "vessel", "kayak", "surfboard"]
+
+  - id: navigation_mark
+    label: buoy_mark
+    priority_weight: 0.85
+    coco_class_ids: []
+    name_keywords: ["buoy"]
+
+  - id: harbor_structure
+    label: dock_pier
+    priority_weight: 0.75
+    coco_class_ids: []
+    name_keywords: ["dock", "pier", "marina", "harbor", "harbour", "wharf"]
+
+  - id: general
+    label: other
+    priority_weight: 0.15
+    coco_class_ids: []
+    name_keywords: []

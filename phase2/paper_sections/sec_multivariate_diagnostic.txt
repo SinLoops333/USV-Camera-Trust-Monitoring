@@ -1,0 +1,221 @@
+% ==========================================================================
+%  SECTION: Multivariate Diagnostic Analysis
+%  Positions the covariance / Mahalanobis / GMM analysis relative to the
+%  existing diagonal trust framework.  Ready for copy-paste into Overleaf.
+% ==========================================================================
+
+\subsection{Multivariate Diagnostic Analysis}
+\label{sec:multivariate_diagnostic}
+
+The trust computation framework of Section~\ref{sec:trust_framework}
+treats each metric independently: robust z-scores are computed per
+metric and aggregated with a weighted mean.  This \emph{diagonal}
+structure---equivalent to assuming zero correlation between
+metrics---is intentional for interpretability but limits the system's
+ability to model \emph{joint} telemetry behaviour.
+
+This section presents an offline multivariate diagnostic that
+(i)~characterises the covariance structure of nominal telemetry,
+(ii)~quantifies anomaly severity using Mahalanobis distance, and
+(iii)~explores whether the nominal data is better described by a
+Gaussian mixture.  The analysis serves as a \emph{validation layer}
+for the existing trust outputs and informs the design of potential
+future multivariate trust components.
+
+% ------------------------------------------------------------------
+\subsubsection{Diagonal vs.\ Joint Covariance Structure}
+\label{sec:diag_vs_joint}
+
+Let $\mathbf{x} \in \mathbb{R}^d$ be the $d = 6$ trust-metric
+vector.  The current system implicitly models the nominal metric
+distribution as:
+
+\begin{equation}
+  \mathbf{x} \sim
+  \mathcal{F}\!\left(\widetilde{\mathbf{m}},\;
+                      \boldsymbol{\Sigma}_{\mathrm{diag}}\right),
+  \qquad
+  \boldsymbol{\Sigma}_{\mathrm{diag}}
+  = \operatorname{diag}(s_1^2, \ldots, s_d^2)
+  \label{eq:diag_model}
+\end{equation}
+
+where $\widetilde{\mathbf{m}}$ is the vector of per-metric medians
+and $s_k^2 \propto \mathrm{IQR}_k^2$ are the per-metric scales.
+The distributional family $\mathcal{F}$ is unspecified; only the
+location and scale enter the z-score computation.  Critically, the
+off-diagonal entries of $\boldsymbol{\Sigma}$ are set to zero,
+meaning all cross-metric correlation is discarded.
+
+A full multivariate model retains the off-diagonal structure:
+
+\begin{equation}
+  \mathbf{x} \sim
+  \mathcal{N}\!\left(\hat{\boldsymbol{\mu}},\;
+                      \hat{\boldsymbol{\Sigma}}\right)
+  \label{eq:joint_model}
+\end{equation}
+
+with $\hat{\boldsymbol{\mu}}$ and $\hat{\boldsymbol{\Sigma}}$
+estimated from the $N = 328$ nominal frames using a Ledoit--Wolf
+shrinkage estimator.  This allows the Mahalanobis distance
+(Equation~\ref{eq:mahalanobis}) to account for correlated deviations:
+a joint excursion along a direction of high nominal covariance is
+penalised less than an equivalent excursion along a low-variance
+direction.
+
+% ------------------------------------------------------------------
+\subsubsection{Eigenanalysis of Nominal Covariance}
+\label{sec:eigenanalysis}
+
+Table~\ref{tab:eigenanalysis} reports the eigenvalues and cumulative
+explained-variance ratios of $\hat{\boldsymbol{\Sigma}}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Eigenanalysis of the Ledoit--Wolf covariance matrix estimated
+         from $N=328$ nominal frames across $d=6$ trust metrics.}
+\label{tab:eigenanalysis}
+\begin{tabular}{crr}
+\toprule
+Component & Eigenvalue & Cumulative Var.\ (\%) \\
+\midrule
+PC1 & 0.3603 & 87.2 \\
+PC2 & 0.0389 & 96.6 \\
+PC3 & 0.0117 & 99.5 \\
+PC4 & 0.0007 & 99.6 \\
+PC5 & 0.0007 & 99.8 \\
+PC6 & 0.0007 & 100.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two features are notable.  First, the first principal component
+captures 87.2\% of variance, and the top two together capture
+96.6\%.  This indicates that the six trust metrics are
+\emph{effectively low-dimensional} in the nominal regime: the
+majority of frame-to-frame variation lies along a single axis in
+metric space.  Second, no pair of trust metrics exhibits strong
+off-diagonal correlation ($|r_{ij}| > 0.3$) in the Ledoit--Wolf
+estimate, meaning the current diagonal treatment is a reasonable
+approximation for this dataset and metric set.
+
+The strong dominance of PC1 reflects the fact that one metric
+(\texttt{shore\_std\_ema}) has substantially larger absolute variance
+than the others, driving the principal direction.  In a deployed
+system with additional metrics or richer cross-correlations, the
+gap between diagonal and joint models may widen.
+
+% ------------------------------------------------------------------
+\subsubsection{Gaussian Mixture Analysis}
+\label{sec:gmm_analysis}
+
+To assess whether the nominal data contains sub-populations that a
+single Gaussian would smooth over, we fit Gaussian mixture models
+(GMMs) with $K = 1, 2, 3$ components using the EM algorithm with full
+covariance matrices.
+
+\begin{table}[htbp]
+\centering
+\caption{GMM model selection on $N=328$ nominal frames.}
+\label{tab:gmm_bic}
+\begin{tabular}{crrc}
+\toprule
+$K$ & BIC & AIC & Converged \\
+\midrule
+1 & $-10898$ & $-11001$ & Yes \\
+2 & $\mathbf{-11133}$ & $-11342$ & Yes \\
+3 & $-11063$ & $-11378$ & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+BIC selects $K = 2$, with mixing weights $\pi_1 = 0.16$ and
+$\pi_2 = 0.84$.  The minority component (16\% of nominal frames)
+likely captures a transient sub-regime---for example, frames near
+the boundary of calibration or brief intervals of atypical boat
+configuration.  The GMM log-likelihood achieves an AUC-ROC of
+0.719 for stress detection
+(Table~\ref{tab:roc_pr}), outperforming the symmetric Mahalanobis
+distance (0.638) and approaching the directional trust curve (0.741).
+
+This result suggests that mixture-based density scoring captures
+complementary information to the trust curve.  In particular, it
+could serve as a second-opinion signal: frames flagged as anomalous
+by both the trust curve \emph{and} the GMM likelihood carry higher
+confidence than either alone.
+
+% ------------------------------------------------------------------
+\subsubsection{Validation of Existing Trust Outputs}
+\label{sec:trust_validation}
+
+To validate the existing system, we compute the rank correlation
+between the Mahalanobis distance and the trust curve at the run level
+(20~runs spanning 5 perturbation phenomena at multiple severity
+levels).  The Spearman correlation between $D_M$ and the existing
+offline trust curve is $\rho = -0.806$ ($p < 10^{-4}$), and between
+$D_M$ and a per-frame trust-curve replica is $\rho = -0.984$.
+
+The strong negative correlation confirms that the diagonal trust
+curve's rank-ordering of runs closely agrees with the multivariate
+Mahalanobis ranking, despite the trust curve's additional
+directional constraints.  Discrepancies primarily occur on
+sun-glare conditions (levels~60--100), where the massive
+mask disruption produces extreme Mahalanobis distances
+($D_M > 100$) that dwarf all other perturbations, while the
+trust curve's exponential decay saturates near zero.
+
+% ------------------------------------------------------------------
+\subsubsection{Limitations and Future Directions}
+\label{sec:multi_limitations}
+
+\paragraph{Sample size.}
+The multivariate baseline is estimated from $N = 328$ nominal
+frames drawn from a single source bag.  For $d = 6$ metrics, the
+effective ratio $N/d \approx 55$ is sufficient for a single
+Gaussian model with shrinkage, but may be marginal for $K = 2$ GMM
+components with full covariance (27 parameters per component).
+Broader validation on repeated nominal runs across environments
+is needed before the multivariate model can replace the current
+per-profile diagonal baselines.
+
+\paragraph{Directionality.}
+Mahalanobis distance is symmetric: it penalises upward and downward
+deviations equally.  The trust curve's polarity-aware bad-deviation
+(Equation~\ref{eq:bad_deviation}) captures domain knowledge that,
+for example, \emph{decreasing} mask IoU is concerning while
+\emph{increasing} mask IoU is benign.  This directional semantics
+contributes to the trust curve's superior AUC-ROC (0.741 vs.\
+0.638) and should be preserved in any multivariate extension.
+
+\paragraph{Profile conditioning.}
+The current analysis pools all nominal frames into a single
+distribution.  The deployed system maintains five environment
+profiles, each with its own baseline.  A per-profile multivariate
+baseline would require sufficient nominal data under each profile
+separately, which the current dataset does not provide.
+
+\paragraph{Recommended integration path.}
+Based on the diagnostic findings, we recommend the following
+incremental approach:
+\begin{enumerate}
+  \item \textbf{Offline validation} (completed): use Mahalanobis
+        distance and GMM likelihood as cross-checks on existing
+        trust outputs.
+  \item \textbf{Threshold calibration}: use the $\chi^2_d$
+        false-alarm mapping (Section~\ref{sec:threshold_calibration})
+        to provide statistical grounding for per-profile alarm
+        thresholds.
+  \item \textbf{Data collection}: gather repeated nominal and
+        degraded boat runs to support per-profile multivariate
+        baseline estimation and GMM validation.
+  \item \textbf{Augmentation}: if repeated-run data confirms
+        multi-modal nominal structure or significant cross-metric
+        correlations, consider adding GMM log-likelihood as a
+        supplementary trust component, fused alongside the existing
+        curve and ML predictor.
+\end{enumerate}
+
+This path preserves the interpretable, directional trust curve as the
+primary signal while progressively incorporating multivariate
+statistical structure where the data supports it.

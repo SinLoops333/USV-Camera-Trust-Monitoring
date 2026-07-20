@@ -1,0 +1,7 @@
+proposal_class_name,n_total,ambiguous,reliable_useful
+bridge,2,0,2
+building,9,0,9
+person,2,0,2
+pier bridge,2,0,2
+rope,6,0,6
+tugboat,4,2,2

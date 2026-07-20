@@ -1,0 +1,7 @@
+primary_diagnostic_category,n,y_reliable_0,y_reliable_1,v2_missing
+cross_modal_conflict,8,8,0,0
+detector_cluttered,2,2,0,0
+detector_segmenter_agree_high_trust,4,2,2,0
+plausible_moderate_mismatch,3,0,3,0
+proxy_semantics_gap_candidate,6,4,2,0
+segmenter_weak,2,2,0,0

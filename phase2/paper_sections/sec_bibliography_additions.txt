@@ -1,0 +1,104 @@
+% ==========================================================================
+%  BIBLIOGRAPHY ADDITIONS
+%  BibTeX entries that the paper may need to cite.
+%  Add these to your .bib file if not already present.
+% ==========================================================================
+
+% WaterSeg / LinkNet architecture
+@inproceedings{chaurasia2017linknet,
+  title     = {{LinkNet}: Exploiting Encoder Representations for Efficient Semantic Segmentation},
+  author    = {Chaurasia, Abhishek and Culurciello, Eugenio},
+  booktitle = {IEEE Visual Communications and Image Processing (VCIP)},
+  year      = {2017},
+  doi       = {10.1109/VCIP.2017.8305148}
+}
+
+% MobileNetV2 backbone
+@inproceedings{sandler2018mobilenetv2,
+  title     = {{MobileNetV2}: Inverted Residuals and Linear Bottlenecks},
+  author    = {Sandler, Mark and Howard, Andrew and Zhu, Menglong and Zhmoginov, Andrey and Chen, Liang-Chieh},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2018},
+  doi       = {10.1109/CVPR.2018.00474}
+}
+
+% YOLOv8
+@misc{jocher2023yolov8,
+  title     = {{Ultralytics YOLOv8}},
+  author    = {Jocher, Glenn and Chaurasia, Ayush and Qiu, Jing},
+  year      = {2023},
+  howpublished = {\url{https://github.com/ultralytics/ultralytics}},
+  note      = {Accessed: 2026-03-29}
+}
+
+% Random Forest (if not already cited via scikit-learn)
+@article{breiman2001random,
+  title     = {Random Forests},
+  author    = {Breiman, Leo},
+  journal   = {Machine Learning},
+  volume    = {45},
+  number    = {1},
+  pages     = {5--32},
+  year      = {2001},
+  doi       = {10.1023/A:1010933404324}
+}
+
+% scikit-learn
+@article{pedregosa2011scikit,
+  title     = {Scikit-learn: Machine Learning in {Python}},
+  author    = {Pedregosa, F. and Varoquaux, G. and Gramfort, A. and Michel, V. and Thirion, B. and others},
+  journal   = {Journal of Machine Learning Research},
+  volume    = {12},
+  pages     = {2825--2830},
+  year      = {2011}
+}
+
+% MAD (Median Absolute Deviation) -- foundational reference
+@article{hampel1974influence,
+  title     = {The Influence Curve and Its Role in Robust Estimation},
+  author    = {Hampel, Frank R.},
+  journal   = {Journal of the American Statistical Association},
+  volume    = {69},
+  number    = {346},
+  pages     = {383--393},
+  year      = {1974},
+  doi       = {10.1080/01621459.1974.10482962}
+}
+
+% Spearman rank correlation
+@article{spearman1904proof,
+  title     = {The Proof and Measurement of Association Between Two Things},
+  author    = {Spearman, Charles},
+  journal   = {American Journal of Psychology},
+  volume    = {15},
+  number    = {1},
+  pages     = {72--101},
+  year      = {1904}
+}
+
+% ROS
+@inproceedings{quigley2009ros,
+  title     = {{ROS}: An Open-Source Robot Operating System},
+  author    = {Quigley, Morgan and Conley, Ken and Gerkey, Brian and Faust, Josh and Foote, Tully and others},
+  booktitle = {ICRA Workshop on Open Source Software},
+  year      = {2009}
+}
+
+% EMA / exponential smoothing (classic reference)
+@article{brown1961fundamental,
+  title     = {Fundamental Theorem of Exponential Smoothing},
+  author    = {Brown, Robert G. and Meyer, Richard F.},
+  journal   = {Operations Research},
+  volume    = {9},
+  number    = {5},
+  pages     = {673--685},
+  year      = {1961},
+  doi       = {10.1287/opre.9.5.673}
+}
+
+% N-of-M detection logic (general concept from signal processing)
+% No single canonical reference; cite the persistence mechanism
+% inline and reference general alarm filtering literature if needed.
+
+% NOTE: Check your existing .bib file before adding these.
+% Some may already be present under different keys.

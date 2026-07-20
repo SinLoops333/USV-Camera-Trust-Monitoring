@@ -1,0 +1,57 @@
+# Git ignore — keep the paper repo lean
+
+# Cursor / editor tooling (never publish)
+.cursor/
+.cursorignore
+*.cursor*
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Large / regenerable Phase 3 artifacts
+phase3/data/frames/
+phase3/data/branch_outputs/
+phase3/data/paired/
+phase3/logs/*.log
+phase3/models/yolo_weights/*.pt
+phase3/models/yolo_weights/*.onnx
+
+# Eval overlays / images (summaries and JSON stay tracked)
+phase3/test/**/*.png
+phase3/test/**/*.jpg
+phase3/test/**/*.jpeg
+
+# Do not re-add bulk outputs; small checkpoints under outputs/phase5_reliability are committed intentionally
+phase3/outputs/**
+!phase3/outputs/
+!phase3/outputs/phase5_reliability/
+!phase3/outputs/phase5_reliability/**
+phase3/outputs/phase5_reliability/**/plots/
+phase3/outputs/phase5_reliability/**/*.png
+
+# Phase 2 heavy assets
+phase2/WaterSegNets/trained_models/
+phase2/WaterSegNets/dataset*/
+phase2/WaterSegNets/random_dataset/
+phase2/WaterSegNets/onnx_files/
+phase2/WaterSegNets/mlmodel_files/
+phase2/WaterSegNets/results/
+phase2/**/*.pt
+phase2/**/*.onnx
+phase2/**/*.weights
+phase2/plotting/**/*.png
+phase2/outputs/
+
+# OS / misc
+.DS_Store
+*.swp
+*~
+.env
+*.bag

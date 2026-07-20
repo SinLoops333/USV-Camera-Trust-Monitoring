@@ -1,0 +1,240 @@
+{
+  "schema": "v3_generator_support_summary_v1",
+  "task_type": "generator_support_implementation_only",
+  "spec_status_after_task": {
+    "path": "configs/label_spec_reliability_v3.yaml",
+    "status": "draft_inactive",
+    "active": false,
+    "generator_support_in_code": "implemented",
+    "generator_support_field_in_spec": "not_implemented_intentionally_unchanged",
+    "rule_order_length": 13
+  },
+  "files_changed": [
+    "training/labels/generate_reliability_labels.py"
+  ],
+  "files_added": [
+    "scripts/validate_v3_generator_on_reviewed_crosswalk.py",
+    "test/run_characterize_sixbag_active_20260419/v3_generator_support_review/V3_GENERATOR_SUPPORT_FINDINGS.md",
+    "test/run_characterize_sixbag_active_20260419/v3_generator_support_review/v3_generator_support_summary.json",
+    "test/run_characterize_sixbag_active_20260419/v3_generator_support_review/tables/v3_reviewed_crosswalk_generator_check.csv",
+    "test/run_characterize_sixbag_active_20260419/v3_generator_support_review/tables/v3_dry_run_rule_counts.csv"
+  ],
+  "new_cli_flags": ["--spec", "--dry-run", "--limit"],
+  "new_public_api": {
+    "function": "training.labels.generate_reliability_labels.assign_proxy_label_v3",
+    "returns_keys": [
+      "target_level", "target_value", "sample_weight", "rule_id",
+      "rules_fired", "class_group", "scene_tier", "missing_fields"
+    ]
+  },
+  "v2_backward_compatibility": {
+    "preserved": true,
+    "evidence": "v2 dry-run over first 50 manifest rows produces R1..R7 distribution unchanged; assign_proxy_label(row, v2_spec) return shape unchanged."
+  },
+  "missing_field_policy_implementation": {
+    "required_missing_behavior": {
+      "dry_run": "row skipped, n_rows_missing_required_fields incremented, no invention",
+      "write_mode": "RuntimeError raised with row index and missing field list"
+    },
+    "reserved_missing_behavior": {
+      "atomic_in_conjunction": "clause returns None -> rule does not fire via that clause",
+      "atomic_in_and_any_disjunction": "branch skipped; rule can still fire from another branch; only fails if all branches missing",
+      "downgrade_when_all": "missing required clause -> False (no silent downgrade)",
+      "prefer_plus_or_pair_in_R5": "both branches may be None without failing the rule (optional OR lane)",
+      "logging": "all missing / skipped field tokens recorded in provenance.missing_fields_used_or_skipped"
+    }
+  },
+  "spec_validator": {
+    "command": "python3 scripts/validate_label_spec_v3.py",
+    "exit_code": 0,
+    "rules": 13
+  },
+  "reviewed_crosswalk_generator_check": {
+    "command": "python3 scripts/validate_v3_generator_on_reviewed_crosswalk.py",
+    "exit_code": 0,
+    "n_events": 25,
+    "matched": 25,
+    "mismatch": 0,
+    "rules_fired_on_reviewed_rows": {
+      "R3_structure_over_water_strong": 4,
+      "R4_structure_over_water_night_degraded": 3,
+      "R5_thin_structure_low_iou_expected": 6,
+      "R6b_watercraft_nominal_context_degraded": 1,
+      "R8_shoreline_context_plausible": 9,
+      "R9_human_or_dock_context_harbor": 2
+    },
+    "output_csv": "test/run_characterize_sixbag_active_20260419/v3_generator_support_review/tables/v3_reviewed_crosswalk_generator_check.csv"
+  },
+  "live_manifest_dry_run": {
+    "command": "python3 training/labels/generate_reliability_labels.py --spec configs/label_spec_reliability_v3.yaml --dry-run --limit 200",
+    "n_rows_processed": 200,
+    "n_rows_missing_required_fields_after_enrichment": 0,
+    "target_level_hist": {"useful_clear": 8, "useful_degraded": 90, "ambiguous": 36, "not_useful": 66},
+    "rules_fired_hist": {
+      "R2_hard_not_useful_no_support": 66,
+      "R5_thin_structure_low_iou_expected": 11,
+      "R6_watercraft_useful": 8,
+      "R6b_watercraft_nominal_context_degraded": 15,
+      "R8_shoreline_context_plausible": 64,
+      "R12_default_ambiguous": 36
+    },
+    "class_group_hist": {
+      "structure_over_water": 5,
+      "watercraft": 39,
+      "thin_structure": 11,
+      "shoreline_context": 64,
+      "generic_other": 81
+    },
+    "scene_tier_hist": {"nominal": 200},
+    "missing_field_tokens": {
+      "reserved_missing:class_overlap_bucket": 11,
+      "reserved_missing:cross_modal_consistency_score": 11,
+      "reserved_missing:cross_modal_conflict": 64,
+      "reserved_missing:primary_diagnostic_category": 36
+    },
+    "dry_run": true,
+    "wrote_jsonl": false
+  },
+  "manifest_field_gaps_in_live_paired_manifest": {
+    "required_fields_reachable_via_enrichment": [
+      "proposal_class_name (<- row.class_name)",
+      "frame_water_area_frac (<- aligned_record.context.summary.water_area_frac)",
+      "box_area_frac_of_frame (<- aligned_record.aligned.feature_dict.box_area_frac_of_frame)"
+    ],
+    "reserved_fields_not_yet_exported_into_paired_manifest": [
+      "class_overlap_bucket",
+      "agreement_bucket",
+      "cross_modal_consistency_score",
+      "cross_modal_uncertainty_score",
+      "event_instability_score",
+      "primary_diagnostic_category",
+      "diagnostic_flags",
+      "useful_degraded_scene",
+      "cross_modal_conflict",
+      "thin_structure_low_iou_expected",
+      "proxy_semantics_gap_candidate",
+      "nearest_manifest_distance"
+    ]
+  },
+  "output_filename_safety": {
+    "v3_output_must_start_with_prefix": "reliability_proxy_v3_",
+    "banned_overwrite_paths": [
+      "data/labels/reliability_proxy_v2_dino_mask2former.jsonl"
+    ]
+  },
+  "things_not_done": {
+    "v3_label_jsonl_generated": false,
+    "v2_labels_modified": false,
+    "training_run_started": false,
+    "phase5_reliability_run_folder_created_for_v3": false,
+    "active_operating_point_changed": false,
+    "packaged_threshold_changed": false,
+    "cleanup_knobs_changed": false,
+    "v3_spec_made_active": false,
+    "evidence_bundles_overwritten": false
+  },
+  "readiness_decision": "generator_support_ready_for_label_generation_review",
+  "readiness_justification": "v3 dispatch reproduces post-edit spec-review expectations 25/25 on reviewed rows; live dry-run distributions are internally coherent; missing_field_policy honored without invention; v2 behaviour preserved; no write paths exercised; all immutability contracts held.",
+  "next_technical_move": "Review this generator-support change (findings + summary + per-event check + code diff). Then, as a separate explicit task, either (a) export reserved cross-modal fields into the paired manifest so R5/R8/R10 can use them at full strength before generating v3 labels, or (b) generate a first v3 JSONL with reserved branches skipped (filename must start with 'reliability_proxy_v3_'); no training and no active-stack change in either case.",
+  "evidence_refs": [
+    "configs/label_spec_reliability_v3.yaml",
+    "scripts/validate_label_spec_v3.py",
+    "scripts/validate_v3_generator_on_reviewed_crosswalk.py",
+    "training/labels/generate_reliability_labels.py",
+    "test/run_characterize_sixbag_active_20260419/v3_spec_review/V3_SPEC_REVIEW_FINDINGS.md",
+    "test/run_characterize_sixbag_active_20260419/v3_spec_review/tables/v3_rule_pressure_test.csv",
+    "test/run_characterize_sixbag_active_20260419/v2_human_cross_modal_crosswalk/tables/reviewed_event_crosswalk.csv"
+  ],
+  "independent_review_gate_20260419": {
+    "role": "Second-pass independent review of the generator-support implementation. Re-ran checks, re-verified safety invariants, confirmed scientific alignment. No files generated, no training, no operating-point / cleanup / paired-stack / v2 mutation.",
+    "commands_rerun": [
+      {
+        "cmd": "python3 scripts/validate_label_spec_v3.py",
+        "exit_code": 0,
+        "notes": "18/18 top-level keys, status=draft_inactive, active=False, 13 rules, 12 lit refs."
+      },
+      {
+        "cmd": "python3 scripts/validate_v3_generator_on_reviewed_crosswalk.py",
+        "exit_code": 0,
+        "matched": 25,
+        "mismatch": 0,
+        "notes": "Reproduced the implementer's 25/25 match on the reviewed-crosswalk rows."
+      },
+      {
+        "cmd": "python3 training/labels/generate_reliability_labels.py --spec configs/label_spec_reliability_v3.yaml --dry-run --limit 200",
+        "exit_code": 0,
+        "label_spec_sha256": "3a362116b014de139b064422a69c300c2178a65f4c6289c54d1d2922115c62f4",
+        "n_rows_processed": 200,
+        "n_rows_missing_required_fields": 0,
+        "wrote_jsonl": false,
+        "target_level_hist_identical_to_prior_log": true,
+        "rules_fired_hist_identical_to_prior_log": true,
+        "missing_field_tokens_identical_to_prior_log": true
+      },
+      {
+        "cmd": "python3 training/labels/generate_reliability_labels.py --dry-run --limit 50",
+        "exit_code": 0,
+        "label_spec_sha256": "085b2ade11d408d2fb5e331fb3e05dd0bbf166d0937302c32561117a4e5e84be",
+        "reliability_label_spec_version": "2.0",
+        "wrote_jsonl": false,
+        "y_hist": {"1": 3, "0": 47},
+        "rules_fired_hist": {
+          "R2_hard_low_iou_and_water": 36,
+          "R3_high_consistency": 1,
+          "R6_ambiguous_lean_unreliable": 11,
+          "R7_nominal_moderate": 2
+        },
+        "backward_compatibility_verdict": "preserved"
+      }
+    ],
+    "safety_invariants_verified": {
+      "no_v3_jsonl_exists": true,
+      "no_new_v3_training_folder": true,
+      "v2_jsonl_sha256_unchanged": "6b5d0d9776b7a1828aa34fc7a29100a9779c0f473866939b4cadfbb6d6ba406b",
+      "v2_jsonl_report_sha256_unchanged": "116f1bf2d446c53dad21f7bf9d0a7ac33675518737b4c26139dd7c162cc45780",
+      "active_operating_point_json_unchanged": true,
+      "paired_stack_yaml_unchanged": true,
+      "v3_spec_yaml_unchanged_vs_implementer_step": true,
+      "packaged_threshold_unchanged_0_8823": true,
+      "cleanup_on_unchanged": true,
+      "active_checkpoint_unchanged": "outputs/phase5_reliability/run_interactfeat_v20_20260416/checkpoint_best_pr_auc.pt"
+    },
+    "scientific_alignment_check": {
+      "original_paper_anchor": "Feng2020 uncertainty-aware multimodal fusion",
+      "analog_mapping": {
+        "proposal_branch": "Grounding DINO",
+        "context_branch": "Mask2Former",
+        "proposal_context_alignment": "regional fusion analog via aligned-record feature dict + water mask IoU",
+        "graded_v3_labels": "maritime usefulness/degradation target; training-time only in this phase",
+        "runtime_calibration": "deferred; packaged tau=0.8823 frozen until a new v3 model is trained and calibrated"
+      },
+      "literature_methods_represented": {
+        "modality_quality_aware_fusion": ["v3 scene_tiers", "R4", "R7"],
+        "cross_task_consistency": ["reserved: cross_modal_consistency_score", "reserved: primary_diagnostic_category", "reserved: class_overlap_bucket"],
+        "aleatoric_vs_epistemic_uncertainty": ["R4/R7 rationale cite KendallGal2017"],
+        "class_conditioned_calibration": ["class_groups", "R2 restricted to generic_other", "R5 thin-structure low-IoU expected"],
+        "maritime_usv_perception": ["R3/R6b/R8/R9 scene-water OR-branches"]
+      },
+      "still_not_implemented": [
+        "detection regression variance",
+        "class-logit variance",
+        "full fusion posterior / ensemble uncertainty",
+        "runtime calibration for a v3 model (no v3 model exists yet)",
+        "human-ground-truth labels (v3 remains proxy)"
+      ],
+      "honesty_disclaimers": [
+        "v3 is not a full reproduction of Feng et al. 2020",
+        "v3 labels are proxy, not human ground truth",
+        "generator support in code does not validate v3 runtime performance"
+      ]
+    },
+    "readiness_decision_review_gate": "generator_support_ready_for_v3_label_generation_task",
+    "readiness_review_justification": "All three checks re-executed cleanly (spec validator exit 0, reviewed-crosswalk 25/25, v3 dry-run 200 rows with identical histograms and spec sha to the prior logged run, v2 backward-compat unchanged). No forbidden artifacts exist. All immutability invariants hold. Scientific alignment with the uncertainty-aware fusion literature is consistent with project intent and the spec's reserved-field hooks.",
+    "recommended_next_step_review_gate": "Decide reserved-field export vs skip-then-generate in a SEPARATE explicit task: (a) export reserved cross-modal fields into the paired manifest first and then generate a first v3 JSONL at data/labels/reliability_proxy_v3_<tag>.jsonl; OR (b) generate a first v3 JSONL now with reserved branches skipped via missing_field_policy. Filename must start with 'reliability_proxy_v3_'. No training, no threshold change, no cleanup change, no active-stack change in either path.",
+    "review_artifacts": [
+      "test/run_characterize_sixbag_active_20260419/v3_generator_support_review/V3_GENERATOR_SUPPORT_FINDINGS.md (appended section 9 'Independent review gate — 2026-04-19')",
+      "test/run_characterize_sixbag_active_20260419/v3_generator_support_review/v3_generator_support_summary.json (this block)",
+      "test/run_characterize_sixbag_active_20260419/v3_generator_support_review/tables/v3_generator_safety_checks.csv"
+    ]
+  }
+}

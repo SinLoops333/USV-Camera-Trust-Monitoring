@@ -1,0 +1,292 @@
+{
+  "schema_version": "v3_distribution_review_summary_v1",
+  "inputs": {
+    "v3_path": "data/labels/reliability_proxy_v3_dino_mask2former_enriched_v1.jsonl",
+    "v2_path": "data/labels/reliability_proxy_v2_dino_mask2former.jsonl",
+    "enriched_manifest_path": "data/paired/dino_mask2former/v3_label_inputs/proposal_paired_manifest_v3_enriched.jsonl",
+    "crosswalk_path": "test/run_characterize_sixbag_active_20260419/v2_human_cross_modal_crosswalk/tables/reviewed_event_crosswalk.csv",
+    "review_sheet_path": "test/run_characterize_sixbag_active_20260419/manual_regime_review_packet/sheets/regime_review_label_sheet.csv"
+  },
+  "row_count": 4456,
+  "distribution": {
+    "target_level_hist": {
+      "useful_degraded": 1813,
+      "not_useful": 1155,
+      "ambiguous": 1320,
+      "useful_clear": 168
+    },
+    "target_value_hist": {
+      "0.0": 1155,
+      "0.4": 1320,
+      "0.7": 1813,
+      "1.0": 168
+    },
+    "rule_hist": {
+      "R5_thin_structure_low_iou_expected": 203,
+      "R2_hard_not_useful_no_support": 1153,
+      "R8_shoreline_context_plausible": 1176,
+      "R12_default_ambiguous": 1316,
+      "R6b_watercraft_nominal_context_degraded": 173,
+      "R6_watercraft_useful": 78,
+      "R9_human_or_dock_context_harbor": 53,
+      "R10_cross_modal_conflict_irrelevant": 2,
+      "R3_structure_over_water_strong": 90,
+      "R4_structure_over_water_night_degraded": 203,
+      "R7_watercraft_night_degraded": 7,
+      "R11_generic_other_not_useful": 2
+    },
+    "class_group_hist": {
+      "thin_structure": 203,
+      "generic_other": 2025,
+      "shoreline_context": 1181,
+      "structure_over_water": 233,
+      "watercraft": 711,
+      "human_or_dock_context": 103
+    },
+    "scene_tier_hist": {
+      "nominal": 2541,
+      "degraded_night_or_glare": 1915
+    },
+    "bag_hist": {
+      "dusk_barge": 808,
+      "dusk_mooring": 898,
+      "dusk_party_glare": 769,
+      "move_pass_launch": 835,
+      "night_bridge": 380,
+      "night_tanker": 766
+    },
+    "sample_weight_hist": {
+      "0.45": 1320,
+      "0.9": 1813,
+      "1.0": 1323
+    },
+    "class_group_x_target_level": {
+      "generic_other|ambiguous": 870,
+      "generic_other|not_useful": 1155,
+      "human_or_dock_context|ambiguous": 52,
+      "human_or_dock_context|useful_degraded": 51,
+      "shoreline_context|ambiguous": 5,
+      "shoreline_context|useful_degraded": 1176,
+      "structure_over_water|ambiguous": 112,
+      "structure_over_water|useful_clear": 90,
+      "structure_over_water|useful_degraded": 31,
+      "thin_structure|useful_degraded": 203,
+      "watercraft|ambiguous": 281,
+      "watercraft|useful_clear": 78,
+      "watercraft|useful_degraded": 352
+    },
+    "rows_with_missing_field_tokens": 0
+  },
+  "manual_review_cross_check": {
+    "reviewed_events": 25,
+    "matched_in_v3": 25,
+    "unmatched_in_v3": 0,
+    "reviewer_label_hist": {
+      "reliable_useful": 23,
+      "ambiguous": 2
+    },
+    "human_reliable_useful_v3_target_level_hist": {
+      "useful_clear": 6,
+      "useful_degraded": 17
+    },
+    "human_reliable_useful_v2_y_reliable_hist": {
+      "0": 18,
+      "1": 5
+    },
+    "human_reliable_useful_mapped_to_v3_not_useful": []
+  },
+  "v2_v3_shift": {
+    "shift_counts": {
+      "v2=1,v3=useful_degraded": 103,
+      "v2=0,v3=not_useful": 1154,
+      "v2=0,v3=useful_degraded": 1710,
+      "v2=0,v3=ambiguous": 1160,
+      "v2=1,v3=useful_clear": 61,
+      "v2=1,v3=ambiguous": 160,
+      "v2=0,v3=useful_clear": 107,
+      "v2=1,v3=not_useful": 1
+    },
+    "v2_positive_to_v3_useful": 164,
+    "v2_positive_to_v3_ambiguous": 160,
+    "v2_positive_to_v3_not_useful": 1,
+    "v2_negative_to_v3_useful": 1817,
+    "v2_negative_to_v3_ambiguous": 1160,
+    "v2_negative_to_v3_not_useful": 1154
+  },
+  "r2_audit": {
+    "n_r2_rows": 1153,
+    "r2_class_group_hist": {
+      "generic_other": 1153
+    },
+    "r2_class_name_top15": {
+      "tower lighthouse": 397,
+      "antenna": 150,
+      "mast antenna": 110,
+      "sailboat": 92,
+      "mast": 61,
+      "antenna crane": 45,
+      "tower": 39,
+      "lighthouse": 33,
+      "barge": 26,
+      "##boat": 24,
+      "crane": 23,
+      "bird": 23,
+      "building lighthouse": 20,
+      "tower building lighthouse": 14,
+      "##boat sailboat": 14
+    },
+    "r2_score_hist": {
+      "0.25-0.40": 1045,
+      "0.40-0.60": 108
+    },
+    "r2_iou_hist": {
+      "<0.001": 1147,
+      "0.001-0.008": 6
+    },
+    "r2_water_frac_hist": {
+      "<0.02": 1153
+    },
+    "r2_frame_water_frac_hist": {
+      ">=0.50": 981,
+      "0.35-0.50": 101,
+      "0.20-0.35": 43,
+      "0.10-0.20": 5,
+      "<0.10": 23
+    },
+    "r2_suspicious_row_count": 989,
+    "r2_suspicious_reasons_hist": {
+      "high_frame_water_0.55": 165,
+      "high_frame_water_0.54": 90,
+      "high_frame_water_0.56": 41,
+      "high_frame_water_0.53": 35,
+      "high_frame_water_0.57": 73,
+      "high_frame_water_0.58": 148,
+      "high_frame_water_0.59": 125,
+      "high_frame_water_0.60": 112,
+      "high_frame_water_0.61": 61,
+      "high_frame_water_0.51": 65,
+      "high_frame_water_0.52": 21,
+      "high_frame_water_0.50": 45,
+      "high_score_0.53": 4,
+      "high_score_0.51": 5,
+      "high_score_0.52": 1,
+      "high_score_0.54": 2,
+      "high_score_0.55": 1
+    }
+  },
+  "r12_audit": {
+    "n_r12_rows": 1316,
+    "r12_class_group_hist": {
+      "structure_over_water": 112,
+      "generic_other": 868,
+      "watercraft": 281,
+      "human_or_dock_context": 50,
+      "shoreline_context": 5
+    },
+    "r12_class_name_top15": {
+      "sailboat": 182,
+      "boat": 106,
+      "vessel": 96,
+      "pier bridge": 60,
+      "ship": 58,
+      "##boat sailboat": 57,
+      "bridge": 52,
+      "barge": 51,
+      "person": 50,
+      "buoy": 48,
+      "##boat": 33,
+      "wake": 33,
+      "barge ferry yacht": 33,
+      "ferry yacht": 28,
+      "jetty": 28
+    },
+    "r12_bag_hist": {
+      "dusk_barge": 125,
+      "dusk_mooring": 473,
+      "dusk_party_glare": 120,
+      "move_pass_launch": 189,
+      "night_bridge": 141,
+      "night_tanker": 268
+    },
+    "r12_score_hist": {
+      "0.25-0.40": 1251,
+      "0.40-0.60": 64,
+      "0.60-0.80": 1
+    },
+    "r12_suspicious_row_count": 448,
+    "r12_suspicious_reasons_hist": {
+      "useful_class_group:structure_over_water": 112,
+      "useful_class_group:watercraft": 281,
+      "useful_class_group:human_or_dock_context": 50,
+      "useful_class_group:shoreline_context": 5
+    }
+  },
+  "training_readiness": {
+    "checks": [
+      {
+        "check": "row_count_matches_enriched_manifest",
+        "pass": "yes",
+        "detail": "v3_rows=4456, expected=4456"
+      },
+      {
+        "check": "keys_unique_and_match_v2_keys",
+        "pass": "yes",
+        "detail": "v3_unique_keys=4456, v2_unique_keys=4456, intersection=4456"
+      },
+      {
+        "check": "no_missing_required_fields",
+        "pass": "yes",
+        "detail": "rows_with_missing_field_tokens=0"
+      },
+      {
+        "check": "no_UNMATCHED_FALLBACK",
+        "pass": "yes",
+        "detail": "unmatched=0"
+      },
+      {
+        "check": "R2_only_generic_other",
+        "pass": "yes",
+        "detail": "R2_rows=1153, non_generic=0"
+      },
+      {
+        "check": "thin_structure_never_not_useful",
+        "pass": "yes",
+        "detail": "thin_structure_not_useful_count=0"
+      },
+      {
+        "check": "human_reliable_useful_rows_not_mapped_to_not_useful",
+        "pass": "yes",
+        "detail": "n_human_reliable_useful_to_v3_not_useful=0"
+      },
+      {
+        "check": "majority_of_human_reliable_useful_in_useful_bucket",
+        "pass": "yes",
+        "detail": "human_reliable_useful_hist={'useful_clear': 6, 'useful_degraded': 17} (useful_clear+useful_degraded=23/23)"
+      },
+      {
+        "check": "v3_recovers_v2_suppressed_human_useful_rows",
+        "pass": "yes",
+        "detail": "of 23 human-reliable_useful rows, v2_positive=5, v3_useful(clear+degraded)=23"
+      },
+      {
+        "check": "no_suspicious_R2_rows_with_non_generic_class_group",
+        "pass": "yes",
+        "detail": "non_generic_in_R2=0"
+      },
+      {
+        "check": "ambiguous_share_in_reasonable_range",
+        "pass": "yes",
+        "detail": "ambiguous_share=0.2962"
+      }
+    ],
+    "any_check_failed": false
+  },
+  "caveats": [
+    "v3 labels are proxy labels, not human ground truth.",
+    "v3 is INACTIVE. v2.0 remains canonical.",
+    "No v3 model exists; no threshold/calibration change.",
+    "Runtime \u03c4 remains the packaged v2 threshold \u2248 0.8823, frozen until a v3 model and its own calibration exist.",
+    "Enriched manifest cross-modal fields are heuristic, not full Bayesian uncertainty.",
+    "The user has a premade real-world / image-level perturbation script for robustness testing AFTER v3 model + calibration; it is NOT superseded by the prior synthetic rule-system audit and must NOT be run in this review step."
+  ]
+}

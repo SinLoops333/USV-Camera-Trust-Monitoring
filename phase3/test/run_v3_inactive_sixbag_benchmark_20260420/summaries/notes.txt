@@ -1,0 +1,140 @@
+Inactive v3 six-bag benchmark — findings
+========================================
+
+Scope
+-----
+Controlled INACTIVE six-bag diagnostic benchmark of the v3 reliability head
+(run_v3_enriched_v1_20260420 checkpoint_best_pr_auc.pt) against the canonical
+newbags_2021 corpus. Characterization-only threshold τ=0.825 (from the
+offline max_min(P,R) candidate). This is NOT runtime τ, NOT an activation,
+NOT a calibration-promotion step. Active runtime (v2 packaged τ≈0.8823) is
+unchanged.
+
+Evidence folder: test/run_v3_inactive_sixbag_benchmark_20260420/
+Reference: test/run_characterize_sixbag_active_20260419/ (v2 characterize).
+
+Invocation
+----------
+scripts/run_inactive_v3_sixbag_benchmark.sh (new, non-runtime) ->
+launch/camera_phase3_bag_eval_session_inactive_v3.launch (existing from the
+one-bag dry run) with the v3 runtime-schema shim
+  outputs/phase5_reliability/run_v3_enriched_v1_20260420/inactive_v3_eval_package/inactive_v3_operating_point_RUNTIME_SCHEMA.json
+
+Protocol: characterize, max_rate_hz=1.0, replay rate=0.5, per-bag duration=60s
+bag-timeline, warmup=360s. Six bags replayed sequentially in one roslaunch
+session so HF models load once. Matches the v2 characterize sixbag reference
+for like-for-like per-bag comparison.
+
+Six-bag headline
+----------------
+total events: 390
+v3 prob_reliable: min=~5.6e-7, mean=0.8195, median=0.8644, max=1.0
+v3 accepted at τ=0.825: 273/390 = 70.0%
+v2 reference (characterize sixbag, tau_packaged=0.8823): ~16% reliable aggregate
+v2 reference (same data, tau_char=0.5)                 : ~34% aggregate
+
+Per-bag comparison (v3 τ=0.825 vs v2 characterize sixbag)
+---------------------------------------------------------
+                          v3_n  v3_mean  v3@0.825   v2_n  v2_mean  v2@0.8823  v2@0.5
+dusk_barge                  53    0.828     0.736     57    0.463      0.000   0.088
+dusk_mooring                54    0.778     0.778     41    0.502      0.049   0.098
+dusk_party_glare            67    0.881     0.881     41    0.968      0.854   1.000
+move_pass_launch            76    0.829     0.592     50    0.535      0.000   0.500
+night_bridge                76    0.798     0.618     90    0.428      0.189   0.467
+night_tanker                64    0.797     0.641    100    0.451      0.000   0.210
+
+v3 is substantially more permissive than v2 on every bag except
+dusk_party_glare (where v2 was also high, so the two roughly agree). The
+over-permissiveness is systemic, not a move_pass_launch artifact.
+
+Class-level systemic pattern
+----------------------------
+Classes v3 accepts at τ=0.825 (n≥4):
+  rope            n=72   mean=0.873  frac=1.000
+  bridge          n=70   mean=0.996  frac=0.986
+  person          n=11   mean=0.914  frac=1.000
+  antenna crane   n=18   mean=0.867  frac=1.000
+  crane           n=17   mean=0.864  frac=1.000
+  pier bridge     n=43   mean=0.804  frac=0.767
+  building        n=97   mean=0.801  frac=0.495
+  tower lighthouse n=10  mean=0.796  frac=0.200
+
+Classes v3 rejects at τ=0.825 (n≥3):
+  tugboat         n=18   mean=0.379  frac=0.000
+  bird            n=4    mean=0.765  frac=0.000
+  sailboat        n=3    mean=0.511  frac=0.000
+  buoy            n=3    mean=0.737  frac=0.000
+  ferry yacht     n=3    mean=0.074  frac=0.000
+  tugboat ferry   n=3    mean=0.160  frac=0.000
+
+This is the offline "metrics suspicious" pattern generalized to bag evidence:
+- background/infrastructure/clutter classes (bridge, rope, crane, antenna
+  crane, building, person) are accepted as "reliable";
+- watercraft-like proposals (tugboat, sailboat, barge, ferry/yacht, ship) are
+  rejected.
+
+For a reliability head that is supposed to mark useful-for-USV-navigation
+objects, this acceptance/rejection pattern is inverted relative to the intent.
+The v2 head on the same bags shows the opposite behavior (dominant class
+acceptance on useful targets, low acceptance on generics).
+
+Collector caveat (documented in run_manifest + metadata)
+---------------------------------------------------------
+events.jsonl reports decision_threshold=0.8823032379150391 and
+run_id=run_interactfeat_v20_20260416 because
+camera_phase3_bag_eval_collector_node.py hardcodes those fields from
+configs/active_reliability_operating_point.json. The reliability-node startup
+banner in raw/launch.log confirms v3 loading with τ=0.825 and
+run_id=run_v3_enriched_v1_20260420:
+
+  [phase3_reliability] PackagedReliabilityRuntime startup
+    operating_point: .../inactive_v3_eval_package/inactive_v3_operating_point_RUNTIME_SCHEMA.json
+    decision_threshold: 0.825
+    run_id: run_v3_enriched_v1_20260420
+
+So events.prob_reliable and events.reliable ARE the v3 outputs; only the
+metadata fields inherit the active v2 strings. summaries/aggregate_summary.json
+recomputes acceptance explicitly against τ=0.825 (and also reports what v3
+would look like above the v2 τ=0.8823 line, for reference).
+
+Overlay / evidence review
+-------------------------
+aligned_samples/ contains 25 representative aligned JSONs grouped as:
+  top_<bag>        — two highest v3 scores per bag
+  suspicious_<cls> — v3-accepted non-watercraft scene classes
+  lowscore_<cls>   — lowest v3 watercraft scores
+
+Sanity check: accepted proposals are predominantly bridges, ropes, antenna
+cranes, buildings, and person. Watercraft ride the bottom of the distribution.
+This matches the class-level statistics above rather than any useful-target
+prior.
+
+Interpretation
+--------------
+The suspicious offline behavior (over-scored not_useful/generic_other, top
+reliability bin non-monotonic) is confirmed systemic in bag evidence: the v3
+head does not invert to useful-target scoring once deployed on DINO proposals.
+Across six bags it mostly labels infrastructure and clutter as "reliable"
+while suppressing watercraft. This is consistent across dusk and night bags
+(dusk_party_glare is the only bag where v3 and v2 roughly agree, and that is
+because v2 is also high there).
+
+This is NOT a "v3 is safe" result. v3 should not be advanced toward
+calibration or active-threshold planning. The next step is a diagnosis of v3
+(model / feature / label / negatives) before any further bag evaluation.
+
+Readiness
+---------
+inactive_v3_sixbag_confirms_overpermissive_failure
+
+Safety
+------
+configs/active_reliability_operating_point.json   — unchanged (sha matches)
+configs/paired_stack.yaml                         — unchanged (sha matches)
+active v2 checkpoint                              — unchanged (sha matches)
+v3 checkpoint, v3 shim, v2 labels, v3 labels      — unchanged (sha matches)
+No active deployment artifact was created.
+No image-level/real-world perturbation script was run.
+The user's premade real-world perturbation script remains reserved for later,
+after v3 is fixed/replaced, calibrated, and passes a clean inactive bag
+evaluation.

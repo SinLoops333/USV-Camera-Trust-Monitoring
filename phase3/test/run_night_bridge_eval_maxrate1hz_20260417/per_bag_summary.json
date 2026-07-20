@@ -1,0 +1,28 @@
+{
+  "schema_version": "phase3_per_bag_summary_v2",
+  "source_events_jsonl": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_night_bridge_eval_maxrate1hz_20260417/events.jsonl",
+  "total_events": 69,
+  "dual_threshold_reporting": {
+    "packaged_threshold_role": "actual runtime decision policy (matches events.reliable)",
+    "characterization_threshold": 0.5,
+    "characterization_role": "analysis/reporting only; not used by live reliability node"
+  },
+  "bags": {
+    "night_bridge": {
+      "n_scored_events": 69,
+      "mean_prob_reliable": 0.48801259505748074,
+      "median_prob_reliable": 0.4677266776561737,
+      "fraction_reliable": 0.30434782608695654,
+      "decision_threshold": 0.8823032379150391,
+      "run_id": "run_interactfeat_v20_20260416",
+      "mean_event_interval_wall_s": 1.6045338721836315,
+      "median_event_interval_wall_s": 1.1541694402694702,
+      "packaged_threshold": 0.8823032379150391,
+      "packaged_n_reliable": 21,
+      "packaged_fraction_reliable": 0.30434782608695654,
+      "characterization_threshold": 0.5,
+      "characterization_n_reliable": 34,
+      "characterization_fraction_reliable": 0.4927536231884058
+    }
+  }
+}

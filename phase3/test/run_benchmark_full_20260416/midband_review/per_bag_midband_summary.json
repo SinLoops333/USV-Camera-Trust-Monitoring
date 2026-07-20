@@ -1,0 +1,93 @@
+{
+  "schema_version": "phase3_midband_review_v1",
+  "run_directory": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_20260416",
+  "rule": "reliable == false AND prob_reliable >= characterization_threshold",
+  "packaged_threshold": 0.8823032379150391,
+  "characterization_threshold": 0.5,
+  "n_midband_total": 25,
+  "n_events_total_in_run": 90,
+  "per_bag": {
+    "dusk_barge": {
+      "n_midband_events": 1,
+      "prob_min": 0.581434965133667,
+      "prob_max": 0.581434965133667,
+      "prob_mean": 0.581434965133667,
+      "prob_median": 0.581434965133667,
+      "proposal_class_counts": {
+        "tower lighthouse": 1
+      },
+      "water_area_frac_mean": 0.5518638610839843
+    },
+    "dusk_mooring": {
+      "n_midband_events": 2,
+      "prob_min": 0.6480244398117065,
+      "prob_max": 0.7713051438331604,
+      "prob_mean": 0.7096647918224335,
+      "prob_median": 0.7096647918224335,
+      "proposal_class_counts": {
+        "tugboat": 1,
+        "building": 1
+      },
+      "water_area_frac_mean": 0.57335205078125
+    },
+    "dusk_party_glare": {
+      "n_midband_events": 3,
+      "prob_min": 0.5757409334182739,
+      "prob_max": 0.829257607460022,
+      "prob_mean": 0.6785144209861755,
+      "prob_median": 0.6305447220802307,
+      "proposal_class_counts": {
+        "pier bridge": 3
+      },
+      "water_area_frac_mean": 0.5871327718098959
+    },
+    "move_pass_launch": {
+      "n_midband_events": 5,
+      "prob_min": 0.5020017623901367,
+      "prob_max": 0.6251856088638306,
+      "prob_mean": 0.5698939800262451,
+      "prob_median": 0.5709415078163147,
+      "proposal_class_counts": {
+        "building": 4,
+        "person": 1
+      },
+      "water_area_frac_mean": 0.4849185180664063
+    },
+    "night_bridge": {
+      "n_midband_events": 7,
+      "prob_min": 0.7168937921524048,
+      "prob_max": 0.7975706458091736,
+      "prob_mean": 0.7763622743742806,
+      "prob_median": 0.7951205968856812,
+      "proposal_class_counts": {
+        "tugboat": 5,
+        "building": 2
+      },
+      "water_area_frac_mean": 0.5340082441057478
+    },
+    "night_tanker": {
+      "n_midband_events": 7,
+      "prob_min": 0.5022681355476379,
+      "prob_max": 0.5285239815711975,
+      "prob_mean": 0.51552586044584,
+      "prob_median": 0.5171465873718262,
+      "proposal_class_counts": {
+        "building": 7
+      },
+      "water_area_frac_mean": 0.6026841299874443
+    }
+  },
+  "aggregate_midband": {
+    "proposal_class_counts": {
+      "tower lighthouse": 1,
+      "tugboat": 6,
+      "building": 14,
+      "pier bridge": 3,
+      "person": 1
+    },
+    "prob_min": 0.5020017623901367,
+    "prob_max": 0.829257607460022,
+    "prob_mean": 0.6371597862243652,
+    "prob_stdev": 0.11658894355495035
+  }
+}

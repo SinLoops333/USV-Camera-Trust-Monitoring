@@ -1,0 +1,12 @@
+check,pass,detail
+row_count_matches_enriched_manifest,yes,"v3_rows=4456, expected=4456"
+keys_unique_and_match_v2_keys,yes,"v3_unique_keys=4456, v2_unique_keys=4456, intersection=4456"
+no_missing_required_fields,yes,rows_with_missing_field_tokens=0
+no_UNMATCHED_FALLBACK,yes,unmatched=0
+R2_only_generic_other,yes,"R2_rows=1153, non_generic=0"
+thin_structure_never_not_useful,yes,thin_structure_not_useful_count=0
+human_reliable_useful_rows_not_mapped_to_not_useful,yes,n_human_reliable_useful_to_v3_not_useful=0
+majority_of_human_reliable_useful_in_useful_bucket,yes,"human_reliable_useful_hist={'useful_clear': 6, 'useful_degraded': 17} (useful_clear+useful_degraded=23/23)"
+v3_recovers_v2_suppressed_human_useful_rows,yes,"of 23 human-reliable_useful rows, v2_positive=5, v3_useful(clear+degraded)=23"
+no_suspicious_R2_rows_with_non_generic_class_group,yes,non_generic_in_R2=0
+ambiguous_share_in_reasonable_range,yes,ambiguous_share=0.2962

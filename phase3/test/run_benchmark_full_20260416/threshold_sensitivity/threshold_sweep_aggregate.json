@@ -1,0 +1,210 @@
+{
+  "meta": {
+    "schema_version": "phase3_threshold_sensitivity_v1",
+    "source_events_jsonl": "/home/sinloops/catkin_ws/src/4WD_description/src/camera/camera_phase3_restart/test/run_benchmark_full_20260416/raw/events.jsonl",
+    "n_events_total": 90,
+    "tau_grid": {
+      "min": 0.5,
+      "max": 0.95,
+      "step": 0.02,
+      "values": [
+        0.5,
+        0.52,
+        0.54,
+        0.56,
+        0.58,
+        0.6,
+        0.62,
+        0.64,
+        0.66,
+        0.68,
+        0.7,
+        0.72,
+        0.74,
+        0.76,
+        0.78,
+        0.8,
+        0.82,
+        0.84,
+        0.86,
+        0.88,
+        0.9,
+        0.92,
+        0.94,
+        0.95
+      ]
+    },
+    "packaged_threshold_used_in_original_run": 0.8823032379150391,
+    "cli_packaged_threshold_override": null
+  },
+  "aggregate_all_bags_pooled": [
+    {
+      "tau": 0.5,
+      "n_scored_events": 90,
+      "n_reliable": 41,
+      "fraction_reliable": 0.45555555555555555,
+      "mean_prob_given_reliable": 0.7758857302549409
+    },
+    {
+      "tau": 0.52,
+      "n_scored_events": 90,
+      "n_reliable": 36,
+      "fraction_reliable": 0.4,
+      "mean_prob_given_reliable": 0.8132145752509435
+    },
+    {
+      "tau": 0.54,
+      "n_scored_events": 90,
+      "n_reliable": 33,
+      "fraction_reliable": 0.36666666666666664,
+      "mean_prob_given_reliable": 0.8394130956042897
+    },
+    {
+      "tau": 0.56,
+      "n_scored_events": 90,
+      "n_reliable": 32,
+      "fraction_reliable": 0.35555555555555557,
+      "mean_prob_given_reliable": 0.8483216445893049
+    },
+    {
+      "tau": 0.58,
+      "n_scored_events": 90,
+      "n_reliable": 30,
+      "fraction_reliable": 0.3333333333333333,
+      "mean_prob_given_reliable": 0.8666536728541057
+    },
+    {
+      "tau": 0.6,
+      "n_scored_events": 90,
+      "n_reliable": 28,
+      "fraction_reliable": 0.3111111111111111,
+      "mean_prob_given_reliable": 0.8864704902682986
+    },
+    {
+      "tau": 0.62,
+      "n_scored_events": 90,
+      "n_reliable": 28,
+      "fraction_reliable": 0.3111111111111111,
+      "mean_prob_given_reliable": 0.8864704902682986
+    },
+    {
+      "tau": 0.64,
+      "n_scored_events": 90,
+      "n_reliable": 26,
+      "fraction_reliable": 0.28888888888888886,
+      "mean_prob_given_reliable": 0.9063632075603192
+    },
+    {
+      "tau": 0.66,
+      "n_scored_events": 90,
+      "n_reliable": 25,
+      "fraction_reliable": 0.2777777777777778,
+      "mean_prob_given_reliable": 0.9166967582702636
+    },
+    {
+      "tau": 0.68,
+      "n_scored_events": 90,
+      "n_reliable": 25,
+      "fraction_reliable": 0.2777777777777778,
+      "mean_prob_given_reliable": 0.9166967582702636
+    },
+    {
+      "tau": 0.7,
+      "n_scored_events": 90,
+      "n_reliable": 25,
+      "fraction_reliable": 0.2777777777777778,
+      "mean_prob_given_reliable": 0.9166967582702636
+    },
+    {
+      "tau": 0.72,
+      "n_scored_events": 90,
+      "n_reliable": 24,
+      "fraction_reliable": 0.26666666666666666,
+      "mean_prob_given_reliable": 0.9250218818585078
+    },
+    {
+      "tau": 0.74,
+      "n_scored_events": 90,
+      "n_reliable": 23,
+      "fraction_reliable": 0.25555555555555554,
+      "mean_prob_given_reliable": 0.9330970074819482
+    },
+    {
+      "tau": 0.76,
+      "n_scored_events": 90,
+      "n_reliable": 23,
+      "fraction_reliable": 0.25555555555555554,
+      "mean_prob_given_reliable": 0.9330970074819482
+    },
+    {
+      "tau": 0.78,
+      "n_scored_events": 90,
+      "n_reliable": 22,
+      "fraction_reliable": 0.24444444444444444,
+      "mean_prob_given_reliable": 0.9404511831023477
+    },
+    {
+      "tau": 0.8,
+      "n_scored_events": 90,
+      "n_reliable": 17,
+      "fraction_reliable": 0.18888888888888888,
+      "mean_prob_given_reliable": 0.9830339936649098
+    },
+    {
+      "tau": 0.82,
+      "n_scored_events": 90,
+      "n_reliable": 17,
+      "fraction_reliable": 0.18888888888888888,
+      "mean_prob_given_reliable": 0.9830339936649098
+    },
+    {
+      "tau": 0.84,
+      "n_scored_events": 90,
+      "n_reliable": 16,
+      "fraction_reliable": 0.17777777777777778,
+      "mean_prob_given_reliable": 0.9926450178027153
+    },
+    {
+      "tau": 0.86,
+      "n_scored_events": 90,
+      "n_reliable": 16,
+      "fraction_reliable": 0.17777777777777778,
+      "mean_prob_given_reliable": 0.9926450178027153
+    },
+    {
+      "tau": 0.88,
+      "n_scored_events": 90,
+      "n_reliable": 16,
+      "fraction_reliable": 0.17777777777777778,
+      "mean_prob_given_reliable": 0.9926450178027153
+    },
+    {
+      "tau": 0.9,
+      "n_scored_events": 90,
+      "n_reliable": 15,
+      "fraction_reliable": 0.16666666666666666,
+      "mean_prob_given_reliable": 0.9997390548388163
+    },
+    {
+      "tau": 0.92,
+      "n_scored_events": 90,
+      "n_reliable": 15,
+      "fraction_reliable": 0.16666666666666666,
+      "mean_prob_given_reliable": 0.9997390548388163
+    },
+    {
+      "tau": 0.94,
+      "n_scored_events": 90,
+      "n_reliable": 15,
+      "fraction_reliable": 0.16666666666666666,
+      "mean_prob_given_reliable": 0.9997390548388163
+    },
+    {
+      "tau": 0.95,
+      "n_scored_events": 90,
+      "n_reliable": 15,
+      "fraction_reliable": 0.16666666666666666,
+      "mean_prob_given_reliable": 0.9997390548388163
+    }
+  ]
+}
